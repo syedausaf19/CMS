@@ -24,13 +24,13 @@
     var sb = opts.sb, t = opts.t || function (k) { return k; };
     var state = { url: opts.value || "", type: isVideoUrl(opts.value) ? "video" : (opts.value ? "image" : "") };
     el.innerHTML =
-      '<div class="mu-drop" tabindex="0" role="button" style="border:2px dashed #0a7d4f;border-radius:14px;padding:18px;text-align:center;cursor:pointer;background:#f7fbf8;">' +
+      '<div class="mu-drop" tabindex="0" role="button" style="border:2px dashed var(--cms-btn,#0a7d4f);border-radius:14px;padding:18px;text-align:center;cursor:pointer;background:var(--cms-soft,#f7fbf8);">' +
         '<div style="font-size:26px;line-height:1;">⬆</div>' +
         '<b>' + esc(t("mu_upload")) + '</b>' +
         '<div class="meta">' + esc(t("mu_drop")) + '</div>' +
       '</div>' +
       '<input type="file" class="mu-file" accept="image/*,video/*" style="display:none;">' +
-      '<div class="mu-prog" style="display:none;height:10px;background:#e8f6ef;border-radius:6px;overflow:hidden;margin-top:8px;"><div class="mu-bar" style="height:100%;width:0%;background:#0a7d4f;transition:width .2s;"></div></div>' +
+      '<div class="mu-prog" style="display:none;height:10px;background:var(--cms-soft,#e8f6ef);border-radius:6px;overflow:hidden;margin-top:8px;"><div class="mu-bar" style="height:100%;width:0%;background:var(--cms-btn,#0a7d4f);transition:width .2s;"></div></div>' +
       '<div class="mu-msg meta" style="margin-top:6px;"></div>' +
       '<div class="mu-prev" style="margin-top:8px;"></div>' +
       '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">' +

@@ -77,11 +77,11 @@
     return '<div class="logo-card" data-ww="'+c[0]+'" style="border:'+(main?"2px solid #0a7d4f":"1px solid #e0e0e0")+';border-radius:12px;padding:18px;background:'+(main?"#e8f6ef":"#fafafa")+';">'
       + '<img src="https://www.google.com/s2/favicons?domain='+c[2]+'&sz=128" alt="'+esc(c[1])+'" width="48" height="48" style="border-radius:12px;"> '
       + '<b style="font-size:17px;">'+esc(c[1])+'</b> '+badge()
-      + (main?' <span style="display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:bold;background:#0a7d4f;color:#fff;" data-i18n="ww_main">⭐ Main in your country</span>':"")
+      + (main?' <span style="display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:bold;background:var(--cms-btn,#0a7d4f);color:#fff;" data-i18n="ww_main">⭐ Main in your country</span>':"")
       + '<p class="meta" style="margin:8px 0 4px;">🌍 '+esc(c[3])+'</p>'
       + '<p class="meta" style="margin:0 0 4px;">'+esc(pol)+'</p>'
       + '<p class="meta" style="margin:0 0 12px;">'+esc(c[5])+'</p>'
-      + '<button onclick="window.wwInfo&&window.wwInfo()" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;background:#0a7d4f;">Connect '+esc(c[1])+'</button></div>';
+      + '<button onclick="window.wwInfo&&window.wwInfo()" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;background:var(--cms-btn,#0a7d4f);">Connect '+esc(c[1])+'</button></div>';
   }
   window.wwInfo = function(){
     var t = "Coming Soon / On Demand";
@@ -89,7 +89,7 @@
     if (window.say) { try{ say(m); }catch(e){} }
     var d=document.createElement("div");
     d.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;";
-    d.innerHTML='<div style="background:#fff;border-radius:16px;max-width:440px;width:100%;padding:28px;text-align:center;color:#222"><div style="font-size:40px">🌍</div><h2 style="margin:10px 0">'+t+'</h2><p style="color:#555;line-height:1.6">'+m+'</p><button style="padding:12px 28px;border:none;border-radius:10px;background:#0a7d4f;color:#fff;font-weight:bold;cursor:pointer">OK</button></div>';
+    d.innerHTML='<div style="background:#fff;border-radius:16px;max-width:440px;width:100%;padding:28px;text-align:center;color:#222"><div style="font-size:40px">🌍</div><h2 style="margin:10px 0">'+t+'</h2><p style="color:#555;line-height:1.6">'+m+'</p><button style="padding:12px 28px;border:none;border-radius:10px;background:var(--cms-btn,#0a7d4f);color:#fff;font-weight:bold;cursor:pointer">OK</button></div>';
     d.querySelector("button").onclick=function(){d.remove();};
     d.onclick=function(e){if(e.target===d)d.remove();};
     document.body.appendChild(d);

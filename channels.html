@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="/manifest.json?v=cmsv15"><link rel="icon" href="/favicon.ico?v=cmsv15" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v15"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v15"><script src="/lang.js?v=cms15"></script><title>Customer channels — CMS</title><meta http-equiv="refresh" content="8;url=/customers.html"><style id="cms13-icon-fix">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="/manifest.json?v=cmsv17"><link rel="icon" href="/favicon.ico?v=cmsv17" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v17"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v17"><script src="/lang.js?v=cms17"></script><title>Customer channels — CMS</title><meta http-equiv="refresh" content="8;url=/customers.html"><style id="cms13-icon-fix">
 .sidebar a{display:flex!important;align-items:center!important;gap:10px!important}
 .sidebar a .rail-ic,.sidebar svg.rail-ic{width:22px!important;height:22px!important;max-width:22px!important;max-height:22px!important;flex:0 0 22px!important}
 .rail-label{min-width:0;overflow-wrap:anywhere}
@@ -6,13 +6,171 @@ button .btn-ic,.btn .btn-ic,a .btn-ic{width:18px!important;height:18px!important
 button:has(>.btn-ic),.btn:has(>.btn-ic){display:inline-flex!important;align-items:center!important;justify-content:center!important}
 .h-ic{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:36px!important;height:36px!important;border-radius:10px;background:rgba(10,125,79,.12);margin-inline-end:10px;vertical-align:middle;flex:0 0 36px}
 .h-ic svg{width:20px!important;height:20px!important;max-width:20px!important;max-height:20px!important;margin:0!important}
-.stat-ic{display:flex!important;justify-content:center!important;margin-bottom:6px;color:#0a7d4f}
+.stat-ic{display:flex!important;justify-content:center!important;margin-bottom:6px;color:var(--cms-primary)}
 .stat-ic svg{width:24px!important;height:24px!important;max-width:24px!important;max-height:24px!important;margin:0!important}
-.empty-ic{display:flex!important;justify-content:center!important;margin-bottom:8px;color:#0a7d4f}
+.empty-ic{display:flex!important;justify-content:center!important;margin-bottom:8px;color:var(--cms-primary)}
 .empty-ic svg{width:36px!important;height:36px!important;max-width:36px!important;max-height:36px!important;margin:0!important}
 .lang-wrap{display:inline-flex!important;align-items:center!important;gap:6px!important}
 .lang-wrap>svg{width:18px!important;height:18px!important;max-width:18px!important;max-height:18px!important;flex:0 0 18px!important}
-#railTip{position:fixed;z-index:9999;background:#123528;color:#fff;padding:6px 10px;border-radius:8px;font:600 13px system-ui,sans-serif;pointer-events:none;opacity:0;transition:opacity .15s;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+#railTip{position:fixed;z-index:9999;background:var(--cms-sidebar);color:#fff;padding:6px 10px;border-radius:8px;font:600 13px system-ui,sans-serif;pointer-events:none;opacity:0;transition:opacity .15s;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 #railTip.on{opacity:1}
 @media(max-width:760px){.sidebar a{gap:7px!important}.sidebar a .rail-ic{width:20px!important;height:20px!important;flex-basis:20px!important}}
-</style></head><body style="font-family:system-ui,sans-serif;max-width:720px;margin:60px auto;padding:24px;line-height:1.6"><h1>Customer channels — CMS</h1><p>CMS records which channel each customer agreed to (WhatsApp, email, SMS) and their opt-in. Sending campaigns is done from SCMS after calculation and approval.</p><p><a href="/customers.html" style="display:inline-block;padding:12px 22px;background:#0a7d4f;color:#fff;border-radius:10px;text-decoration:none;font-weight:700">Open Customers & Consent →</a></p><p><a href="/dashboard.html">← Dashboard</a> · <a href="/hub.html">⬢ Branleash Hub</a></p><script>if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js").catch(function(){});}</script></body></html>
+</style><style id="cms17-theme-css">
+/* CMS v16 shared theme — identical on every page. Owner theme (lm_theme/settings)
+   + dark mode (lm_dark) drive every surface; semantic colours stay semantic. */
+:root{--cms-primary:#0a7d4f;--cms-sidebar:#0a7d4f;--cms-btn:#0a7d4f;--cms-heading:#0a7d4f;
+--cms-bg1:#e8f5ee;--cms-bg2:#ffffff;--cms-card:#ffffff;--cms-soft:#e8f5ee;--cms-input:#ffffff;
+--cms-text:#1c2b24;--cms-body-text:#1c2b24;--cms-muted:#4d5a53;--cms-border:#cfdcd3;
+--cms-on-primary:#ffffff;--cms-on-sidebar:#ffffff;--cms-on-btn:#ffffff;
+--cms-danger:#b71c1c;--cms-info:#1565c0;--cms-warn:#9a5b00;--cms-ok:#0a7d4f}
+html,body{overflow-x:hidden}
+body{background:linear-gradient(135deg,var(--cms-bg1),var(--cms-bg2) 60%,var(--cms-bg1))!important;color:var(--cms-body-text)!important}
+.main{padding-bottom:90px!important}
+h1,h2,h3,h4,summary{color:var(--cms-heading)!important}
+a{color:var(--cms-heading)}
+p,li,td,label{color:inherit}
+.meta,.sub,.desc,.note,.empty,.time,.per,.brandsub{color:var(--cms-muted)!important}
+.sidebar .brandsub,.topbar .brandsub{color:var(--cms-on-sidebar)!important;opacity:.85}
+.card,.panel,.box,.stat,.svc,.plan,.biz,.order,.cartrow,.review,.contact,.campaign,.template,.tpl,
+.typecard,.logo-card,.faq-item,.chatlist,.conversation,.approval,.pop,.modal,.dialog,.pricebox,
+.calc,.codebox,.spellbox,.ai-plan,.step,.chatitem,#cms4ws,#bhPanel,.sb-panel{background:var(--cms-card)!important;color:var(--cms-text)!important;border-color:var(--cms-border)!important}
+.stat{border-top:4px solid var(--cms-btn)!important}
+.stat b,.price,.bigprice{color:var(--cms-heading)!important}
+.sidebar{background:var(--cms-sidebar)!important;color:var(--cms-on-sidebar)!important}
+.sidebar a,.sidebar .brand,.sidebar label{color:var(--cms-on-sidebar)!important}
+.sidebar a:hover{background:rgba(255,255,255,.15)!important;background:color-mix(in srgb,var(--cms-on-sidebar) 16%,transparent)!important}
+.sidebar a.active{background:var(--cms-card)!important;color:var(--cms-heading)!important}
+.logout{background:transparent!important;color:var(--cms-on-sidebar)!important;border-color:var(--cms-on-sidebar)!important}
+.topbar{background:var(--cms-sidebar)!important;color:var(--cms-on-sidebar)!important}
+.topbar a,.topbar h1,.topbar h2,.topbar h3,.topbar .logo{color:var(--cms-on-sidebar)!important}
+.hero,.cta{background:linear-gradient(135deg,var(--cms-primary),var(--cms-sidebar))!important;color:var(--cms-on-primary)!important}
+.hero h1,.hero h2,.hero h3,.hero p,.cta h1,.cta h2,.cta h3,.cta p{color:var(--cms-on-primary)!important}
+footer{background:var(--cms-sidebar)!important;color:var(--cms-on-sidebar)!important}
+footer a,footer h1,footer h2,footer h3,footer p{color:var(--cms-on-sidebar)!important}
+button,.btn,.mainbtn,.cmdbtn,.linkbtn,.actions a,.svc a.btn,.stepnum{background:var(--cms-btn)!important;color:var(--cms-on-btn)!important;border-color:var(--cms-btn)!important}
+button:disabled{opacity:.55;cursor:not-allowed}
+.ghost,.btn.ghost,.toolbtn,.refreshbtn,.varbtn,.styleBtn,.tabs button,.toggle button,.sb-chips button,
+.prevnext a,.btn.white,.rowbtns button,.addrow button{background:var(--cms-card)!important;color:var(--cms-heading)!important;border:2px solid var(--cms-btn)!important}
+.tabs button.active,.toggle button.on,.styleBtn.on,button[id^="tab_"]:not(.tab-off),
+button[id^="reptab_"]:not(.tab-off){background:var(--cms-btn)!important;color:var(--cms-on-btn)!important;border-color:var(--cms-btn)!important}
+.btn.outline{background:transparent!important;color:var(--cms-on-primary)!important;border:2px solid var(--cms-on-primary)!important}
+.danger,.rejectbtn,.cancelbtn,#cms4ws .danger{background:var(--cms-card)!important;color:var(--cms-danger)!important;border:2px solid var(--cms-danger)!important}
+.pausebtn{background:var(--cms-card)!important;color:var(--cms-warn)!important;border:2px solid var(--cms-warn)!important}
+.resumebtn{background:var(--cms-card)!important;color:var(--cms-info)!important;border:2px solid var(--cms-info)!important}
+.sb-head button,#lmGuideBar button,.modal .close,.dialog .close{background:transparent!important;color:inherit!important;border-color:transparent!important}
+.chip,.badge,.pill,.optin,.live{background:var(--cms-soft)!important;color:var(--cms-heading)!important;border-color:var(--cms-btn)!important}
+.badge.bad,.bad,.nooptin,.down,.no{color:var(--cms-danger)!important}
+.badge.warn,.warn,.pending,.soon,.maint{color:var(--cms-warn)!important}
+.ok,.sent,.scheduled{color:var(--cms-ok)!important}
+input:not([type=color]):not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),
+select,textarea{background:var(--cms-input)!important;color:var(--cms-text)!important;border-color:var(--cms-border)!important}
+input::placeholder,textarea::placeholder{color:var(--cms-muted)!important;opacity:1}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--cms-btn)!important;outline-offset:1px;border-color:var(--cms-btn)!important}
+:focus-visible{outline:3px solid var(--cms-btn);outline-offset:2px}
+table{color:var(--cms-text)!important}
+th{background:var(--cms-soft)!important;color:var(--cms-heading)!important;border-color:var(--cms-border)!important}
+td{border-color:var(--cms-border)!important}
+.modal-bg{background:rgba(0,0,0,.55)!important}
+.toast,#toast,.save-note{background:var(--cms-sidebar)!important;color:var(--cms-on-sidebar)!important;border-color:var(--cms-sidebar)!important}
+.msg{color:var(--cms-heading)!important}
+.barfill,.bar-fill,.strengthfill,.mu-bar{background:var(--cms-btn)!important}
+.barwrap,.bar-track,.mu-prog{background:var(--cms-soft)!important}
+.h-ic{background:var(--cms-soft)!important;color:var(--cms-heading)!important}
+.stat-ic,.empty-ic{color:var(--cms-heading)!important}
+#railTip{background:var(--cms-sidebar)!important;color:var(--cms-on-sidebar)!important}
+#bhBtn{background:var(--cms-btn)!important;color:var(--cms-on-btn)!important}
+#bhPanel a{color:var(--cms-heading)!important}
+#bhLock>div{background:var(--cms-card)!important;color:var(--cms-text)!important}
+#bhLock a[href*="subscription"]{background:var(--cms-btn)!important;color:var(--cms-on-btn)!important}
+.sb-btn{background:var(--cms-btn)!important;color:var(--cms-on-btn)!important}
+.sb-head{background:var(--cms-sidebar)!important;color:var(--cms-on-sidebar)!important}
+.sb-head a{color:var(--cms-on-sidebar)!important}
+.sb-msgs{background:var(--cms-soft)!important}
+.sb-bot{background:var(--cms-card)!important;color:var(--cms-text)!important}
+.sb-user{background:var(--cms-btn)!important;color:var(--cms-on-btn)!important}
+.bubble{background:var(--cms-soft)!important;color:var(--cms-text)!important}
+#cms4ws{border:2px solid var(--cms-btn)!important}
+#cms4ws h2,#cms4ws h3{color:var(--cms-heading)!important}
+.mu-drop{border-color:var(--cms-btn)!important;background:var(--cms-soft)!important;color:var(--cms-text)!important}
+#lmGuideBar{background:var(--cms-sidebar)!important;color:var(--cms-on-sidebar)!important}
+#lmGuideBar a{color:var(--cms-on-sidebar)!important}
+[style*="background:#0a7d4f"],[style*="background: #0a7d4f"],[style*="background:#096b43"],[style*="background: #096b43"]{background:var(--cms-btn)!important;color:var(--cms-on-btn)!important}
+[style*="color:#0a7d4f"],[style*="color: #0a7d4f"]{color:var(--cms-heading)!important}
+[style*="background:#e8f5ee"],[style*="background:#e8f6ef"],[style*="background: #e8f5ee"],[style*="background: #e8f6ef"]{background:var(--cms-soft)!important;color:var(--cms-text)!important}
+[style*="background:#fafafa"],[style*="background: #fafafa"]{background:var(--cms-soft)!important;color:var(--cms-text)!important}
+[style*="background:#fff8e1"],[style*="background:#fff3cd"]{background:var(--cms-soft)!important;color:var(--cms-warn)!important}
+[style*="background:#ffebee"],[style*="background:#fdecea"]{background:var(--cms-soft)!important;color:var(--cms-danger)!important}
+[style*="background:#e3f2fd"]{background:var(--cms-soft)!important;color:var(--cms-info)!important}
+[style*="background:#eee"],[style*="background:#f1f1f1"]{background:var(--cms-soft)!important;color:var(--cms-text)!important}
+[style*="background:#0b2a4a"]{background:var(--cms-sidebar)!important;color:var(--cms-on-sidebar)!important}
+[style*="background:#086a43"],[style*="background:#22a35b"]{background:var(--cms-btn)!important;color:var(--cms-on-btn)!important}
+.soon,.pending{background:var(--cms-soft)!important;color:var(--cms-warn)!important}
+</style>
+<script id="cms17-theme">
+/* CMS v16 shared theme: same key (lm_theme) + dark key (lm_dark) on 100% pages,
+   applied synchronously in <head> before paint; settings sync refreshes it. */
+(function(){
+  var D={color:'#0a7d4f',sidebar:'#0a7d4f',button:'#0a7d4f',heading:'#0a7d4f',bg1:'#e8f5ee',bg2:'#ffffff',card:'#ffffff'};
+  function ok(h){return typeof h==='string'&&/^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(h.trim());}
+  function pick(v,f){return ok(v)?v.trim():f;}
+  function lum(h){h=h.replace('#','');if(h.length===3)h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+    var c=[0,2,4].map(function(i){var v=parseInt(h.substr(i,2),16)/255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);});
+    return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2];}
+  function on(h){return lum(h)>0.25?'#1a1a1a':'#ffffff';}
+  function ink(h,bg){var l=lum(h),b=lum(bg);
+    if(b>0.25&&l>0.25)return '#1a1a1a';
+    if(b<=0.25&&l<0.03)return '#e8ecec';
+    return h;}
+  function apply(t){
+    t=t||{};var dark=false;try{dark=localStorage.getItem('lm_dark')==='1';}catch(e){}
+    var primary=pick(t.color,D.color),sidebar=pick(t.sidebar,primary),btn=pick(t.button,primary),
+        heading=pick(t.heading,primary),bg1=pick(t.bg1,D.bg1),bg2=pick(t.bg2,D.bg2),card=pick(t.card,D.card);
+    var v={'--cms-primary':primary,'--cms-sidebar':sidebar,'--cms-btn':btn,
+      '--cms-on-primary':on(primary),'--cms-on-sidebar':on(sidebar),'--cms-on-btn':on(btn)};
+    if(dark){
+      v['--cms-bg1']='#12181a';v['--cms-bg2']='#12181a';v['--cms-card']='#1c2426';v['--cms-soft']='#232d2f';
+      v['--cms-input']='#232d2f';v['--cms-text']='#e8ecec';v['--cms-body-text']='#e8ecec';
+      v['--cms-muted']='#b7c4bd';v['--cms-border']='#3a4744';v['--cms-heading']=ink(heading,'#1c2426');
+      v['--cms-danger']='#ff9e94';v['--cms-info']='#90caf9';v['--cms-warn']='#ffb74d';v['--cms-ok']='#7fd6ae';
+    }else{
+      v['--cms-bg1']=bg1;v['--cms-bg2']=bg2;v['--cms-card']=card;v['--cms-soft']=bg1;v['--cms-input']=card;
+      v['--cms-text']=on(card);v['--cms-body-text']=on(bg1);
+      v['--cms-muted']=lum(card)>0.25?'#4d5a53':'#b7c4bd';
+      v['--cms-border']=lum(card)>0.25?'#cfdcd3':'#3a4744';
+      v['--cms-heading']=ink(heading,card);
+      v['--cms-danger']='#b71c1c';v['--cms-info']='#1565c0';v['--cms-warn']='#9a5b00';v['--cms-ok']='#0a7d4f';
+    }
+    var r=document.documentElement;
+    Object.keys(v).forEach(function(k){r.style.setProperty(k,v[k]);});
+    r.setAttribute('data-cms-theme',dark?'dark':'light');
+    var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=primary;
+  }
+  function local(){try{return JSON.parse(localStorage.getItem('lm_theme')||'{}');}catch(e){return{};}}
+  apply(local());
+  window.CMS16Theme={apply:apply,refresh:function(){apply(local());}};
+  window.addEventListener('storage',function(e){
+    if(e.key==='lm_theme'||e.key==='lm_dark')apply(local());});
+  /* Refresh from owner settings when Supabase is on the page. Only apply when
+     colour rows actually return — never wipe a saved theme with defaults. */
+  var tries=0;
+  var iv=setInterval(function(){
+    tries++;
+    try{
+      if(typeof sb!=='undefined'&&sb&&sb.from){
+        clearInterval(iv);
+        sb.from('settings').select('key,value').then(function(res){
+          var rows=(res&&res.data)||[];if(!rows.length)return;
+          var s={};rows.forEach(function(r){s[r.key]=r.value;});
+          if(!s.brand_color&&!s.color_sidebar&&!s.color_button&&!s.color_heading)return;
+          var t={color:s.brand_color,sidebar:s.color_sidebar,button:s.color_button,
+                 heading:s.color_heading,bg1:s.color_bg1,bg2:s.color_bg2,card:s.color_card,
+                 style:s.theme_style};
+          try{localStorage.setItem('lm_theme',JSON.stringify(t));}catch(e){}
+          apply(t);
+        }).catch(function(){});
+      }else if(tries>20){clearInterval(iv);}
+    }catch(e){if(tries>20)clearInterval(iv);}
+  },250);
+})();
+</script>
+</head><body style="font-family:system-ui,sans-serif;max-width:720px;margin:60px auto;padding:24px;line-height:1.6"><h1>Customer channels — CMS</h1><p>CMS records which channel each customer agreed to (WhatsApp, email, SMS) and their opt-in. Sending campaigns is done from SCMS after calculation and approval.</p><p><a href="/customers.html" style="display:inline-block;padding:12px 22px;background:var(--cms-primary);color:#fff;border-radius:10px;text-decoration:none;font-weight:700">Open Customers & Consent →</a></p><p><a href="/dashboard.html">← Dashboard</a> · <a href="/hub.html">⬢ Branleash Hub</a></p><script>if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js").catch(function(){});}</script><script src="/cms17.js?v=cms17" defer></script></body></html>

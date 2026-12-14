@@ -2629,10 +2629,10 @@ window.SUPPORT_KB = [
         + "button:has(>.btn-ic),.btn:has(>.btn-ic){display:inline-flex!important;align-items:center!important;justify-content:center!important}"
         + ".h-ic{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:36px!important;height:36px!important;border-radius:10px;background:rgba(10,125,79,.12);margin-inline-end:10px;vertical-align:middle;flex:0 0 36px}"
         + ".h-ic svg{width:20px!important;height:20px!important;margin:0!important}"
-        + ".stat-ic{display:flex!important;justify-content:center!important;margin-bottom:6px;color:#0a7d4f}.stat-ic svg{width:24px!important;height:24px!important;margin:0!important}"
-        + ".empty-ic{display:flex!important;justify-content:center!important;margin-bottom:8px;color:#0a7d4f}.empty-ic svg{width:36px!important;height:36px!important;margin:0!important}"
+        + ".stat-ic{display:flex!important;justify-content:center!important;margin-bottom:6px;color:var(--cms-heading,#0a7d4f)}.stat-ic svg{width:24px!important;height:24px!important;margin:0!important}"
+        + ".empty-ic{display:flex!important;justify-content:center!important;margin-bottom:8px;color:var(--cms-heading,#0a7d4f)}.empty-ic svg{width:36px!important;height:36px!important;margin:0!important}"
         + ".lang-wrap{display:inline-flex!important;align-items:center!important;gap:6px!important}.lang-wrap>svg{width:18px!important;height:18px!important;flex:0 0 18px!important}"
-        + "#railTip{position:fixed;z-index:9999;background:#123528;color:#fff;padding:6px 10px;border-radius:8px;font:600 13px system-ui,sans-serif;pointer-events:none;opacity:0;transition:opacity .15s;box-shadow:0 6px 18px rgba(0,0,0,.25)}#railTip.on{opacity:1}";
+        + "#railTip{position:fixed;z-index:9999;background:var(--cms-sidebar,#123528);color:#fff;padding:6px 10px;border-radius:8px;font:600 13px system-ui,sans-serif;pointer-events:none;opacity:0;transition:opacity .15s;box-shadow:0 6px 18px rgba(0,0,0,.25)}#railTip.on{opacity:1}";
       (document.head || document.documentElement).appendChild(_ic);
     }
   } catch(e){}
