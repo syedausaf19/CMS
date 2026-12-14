@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><link rel="manifest" href="/manifest.json?v=cmsv9"><link rel="icon" href="/favicon.ico?v=cmsv9" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v9"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v9"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v9">
+<head><link rel="manifest" href="/manifest.json?v=cmsv12"><link rel="icon" href="/favicon.ico?v=cmsv12" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v12"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v12"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v12">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Your Cart — Branleash CMS — Branleash CMS by HiFive Matrix. Customers, pipeline, follow-ups, tickets and reports in your own language.">
@@ -9,11 +9,11 @@
   <meta name="theme-color" content="#0a7d4f">
   
 <title>Your Cart — Branleash CMS</title>
-<script src="/lang.js?v=cms9"></script>
-<script src="/conn.js?v=cms9"></script>
-<script src="/media.js?v=cms9"></script>
-<script src="/world-channels.js?v=cms9"></script>
-<script src="/cms.js?v=cms9"></script>
+<script src="/lang.js?v=cms12"></script>
+<script src="/conn.js?v=cms12"></script>
+<script src="/media.js?v=cms12"></script>
+<script src="/world-channels.js?v=cms12"></script>
+<script src="/cms.js?v=cms12"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   * { box-sizing: border-box; }
@@ -152,7 +152,7 @@ button:has(>img[src*="s2/favicons"]) img{width:20px!important;height:20px!import
 h1 img[src*="s2/favicons"],h3 img[src*="s2/favicons"],b img[src*="s2/favicons"]{vertical-align:-4px!important}
 label img[src*="s2/favicons"]{vertical-align:-3px!important}
 </style>
-<style id="cms9-polish">html,body{overflow-x:hidden}img,video{max-width:100%}button:disabled{opacity:.55;cursor:not-allowed}:focus-visible{outline:3px solid #0a7d4f;outline-offset:2px}</style>
+<style id="cms12-polish">html,body{overflow-x:hidden}img,video{max-width:100%}button:disabled{opacity:.55;cursor:not-allowed}:focus-visible{outline:3px solid #0a7d4f;outline-offset:2px}</style>
 </head>
 <body>
 <div class="layout">
@@ -162,7 +162,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <a href="/dashboard.html">🏠 Dashboard</a>
     <a href="/command.html">🎯 Command Center</a>
     <a href="/customers.html">👥 Customers</a>
-    <a href="/contacts.html">👥 Contacts</a>
+    
     <a href="/sources.html">📥 Contact Sources</a>
     <a href="/deals.html">📊 Pipeline</a>
     <a href="/tasks.html">✅ Tasks</a>
@@ -173,11 +173,11 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <a href="/folder.html">📁 Customer Folder</a>
     <a href="/assistant.html">🤖 AI Assistant</a>
     <a href="/inbox.html">💬 Inbox</a>
-    <a href="/social_inbox.html">💬 Social Inbox</a>
+    
     <a href="/templates.html">📝 Templates</a>
     <a href="/approvals.html">✅ Approvals</a>
     <a href="/forms.html">📝 Lead Forms</a>
-    <a href="/channels.html">📈 Channels</a>
+    
     <a href="/reports.html">📊 Reports</a>
     <a href="/reviews.html">⭐ Reviews</a>
     <a href="/services.html">🛒 Services</a>
@@ -188,7 +188,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <a href="/integrations.html">🔌 Integrations</a>
     <a href="/guide.html">📖 User Guide</a>
     <a href="/faq.html">❓ FAQs</a>
-    <button class="logout" onclick="logout()" data-i18n="logout">Logout</button>
+    <button type="button" class="logout" onclick="logout()" data-i18n="logout">Logout</button>
   </div>
 
 
@@ -205,7 +205,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     </style>
     <div class="topbar">
       <h1 data-i18n="page_cart">🧺 Your Cart</h1>
-      <select id="langSelect" onchange="setLang(this.value)">
+      <select id="langSelect" onchange="setLang(this.value)" aria-label="lang Select">
         <option value="en">English</option>
         <option value="ur">اردو (Urdu)</option>
         <option value="ar">العربية (Arabic)</option>
@@ -233,8 +233,8 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <div class="panel">
       <h3 data-i18n="orderSummary">🧾 Order Summary</h3>
       <div class="toggle">
-        <button id="btnMonthly" class="on" onclick="setBilling('monthly')" data-i18n="monthly">Monthly</button>
-        <button id="btnYearly" onclick="setBilling('yearly')" data-i18n="yearly">Yearly</button>
+        <button type="button" id="btnMonthly" class="on" onclick="setBilling('monthly')" data-i18n="monthly">Monthly</button>
+        <button type="button" id="btnYearly" onclick="setBilling('yearly')" data-i18n="yearly">Yearly</button>
       </div>
       <div id="cartList"><p style="color:#888">Loading your cart…</p></div>
       <div class="row"><span>Subtotal</span><b id="subTotal">$0</b></div>
@@ -246,7 +246,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
       <div class="row total"><span>Total</span><span id="grandTotal">$0</span></div>
       <div style="margin-top:12px;display:flex;gap:8px;">
         <input id="couponInput" type="text" placeholder="Coupon code (e.g. EID20)" data-i18n-ph="ph_coupon" style="flex:1;padding:11px;border:1px solid #ccc;border-radius:8px;font-size:15px;">
-        <button class="btn" style="width:auto;padding:11px 18px;" onclick="applyCoupon()" data-i18n="apply">Apply</button>
+        <button type="button" class="btn" style="width:auto;padding:11px 18px;" onclick="applyCoupon()" data-i18n="apply">Apply</button>
       </div>
       <p class="msg" id="couponMsg"></p>
     </div>
@@ -266,7 +266,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
         🔒 When live, your card details are entered only on the payment processor's secure page — never on this website. That is the international safety standard.
       </div>
       <br>
-      <button class="btn" onclick="placeOrder()" data-i18n="placeOrder">✅ Place Order</button>
+      <button type="button" class="btn" onclick="placeOrder()" data-i18n="placeOrder">✅ Place Order</button>
       <p class="msg" id="msg"></p>
       <p style="color:#888;font-size:13px;">On payment, your services activate immediately. A confirmation email will be sent automatically once the email service is connected.</p>
     </div>
@@ -299,20 +299,17 @@ async function logout(){
 }
 function setLang(l){ var cur = localStorage.getItem("lang") || "en"; localStorage.setItem("lang", l); if (cur !== l) location.reload(); }
 const SERVICES = [
-  { id:"whatsapp", name:"WhatsApp Marketing", key:"price_whatsapp", def:29 },
-  { id:"email", name:"Email Marketing", key:"price_email", def:9 },
-  { id:"sms", name:"SMS Marketing", key:"price_sms", def:9 },
-  { id:"composer", name:"AI Message Composer", key:"price_composer", def:9 },
-  { id:"designer", name:"AI Campaign Designer", key:"price_designer", def:15 },
-  { id:"chatbot", name:"24/7 AI Chatbot", key:"price_chatbot", def:29 },
-  { id:"inbox", name:"Smart Inbox", key:"price_inbox", def:9 },
-  { id:"reports", name:"ROI Reports", key:"price_reports", def:5 },
-  { id:"contacts", name:"Contacts + Free Data Cleaning", key:"price_contacts", def:9 },
-  { id:"planner", name:"Social Media Planner", key:"price_planner", def:19 },
-  { id:"seat", name:"Extra Team Seat", desc:"One more login for your employee — Manager, Agent or Viewer role. Billed per seat, per month.", key:"price_seat", def:5, icon:"🧑‍🤝‍🧑" },
-  { id:"extra_business", name:"Extra Business", desc:"Run one more business from the same account (max 5). Separate contacts, campaigns, wallet and team.", key:"price_extra_business", def:19, icon:"🏪" },
-  { id:"agency_client", name:"Agency Client Account", desc:"One client workspace for agencies — manage that client's marketing separately. Billed per client account.", key:"price_agency_client", def:29, icon:"🏢" },
-  { id:"scheduling", name:"Scheduling & Automation", key:"price_scheduling", def:9 }
+  { id:"customer360", name:"Customer 360 + Consent", key:"price_customer360", def:9 },
+  { id:"pipeline", name:"Pipeline + Weighted Forecast", key:"price_pipeline", def:9 },
+  { id:"followups", name:"Follow-up Tasks + Reminders", key:"price_followups", def:5 },
+  { id:"tickets", name:"Tickets + SLA", key:"price_tickets", def:9 },
+  { id:"segments", name:"Segments + Lead Scoring", key:"price_segments", def:9 },
+  { id:"forms", name:"Lead Forms", key:"price_forms", def:5 },
+  { id:"automation", name:"Automation Rules", key:"price_automation", def:9 },
+  { id:"templates", name:"Message Templates", key:"price_templates", def:5 },
+  { id:"reports", name:"Reports + CSV Export", key:"price_reports", def:5 },
+  { id:"extra_business", name:"Extra Business", key:"price_extra_business", def:19 },
+  { id:"agency_client", name:"Agency Client Account", key:"price_agency_client", def:29 }
 ];
 const BUNDLES = [
   { id:"base", name:"Base Plan", key:"subscription_price_usd", def:72 },
@@ -381,8 +378,8 @@ function renderCart(){
   box.innerHTML = cart.map(c => {
     const it = findItem(c); if (!it) return "";
     const one = unitPrice(it);
-    const qtyCtl = ["seat","extra_business","agency_client"].includes(c.id)
-      ? ' <button onclick="changeQty(\'' + c.id + '\',-1)">−</button> ' + (c.qty || 1) + ' <button onclick="changeQty(\'' + c.id + '\',1)">+</button>' : "";
+    const qtyCtl = ["extra_business","agency_client"].includes(c.id)
+      ? ' <button type="button" onclick="changeQty(\'' + c.id + '\',-1)">−</button> ' + (c.qty || 1) + ' <button type="button" onclick="changeQty(\'' + c.id + '\',1)">+</button>' : "";
     return '<div class="cartrow"><span><b>' + escHtml(it.name) + '</b>' + (c.kind === "bundle" ? ' <span style="color:#888">(bundle)</span>' : '') + qtyCtl + '</span>' +
       '<span>$' + (one * (c.qty || 1)) + ' <a href="#" onclick="removeItem(\'' + c.id + '\');return false;" style="color:#c0392b;">Remove</a></span></div>';
   }).join("");
@@ -446,7 +443,7 @@ async function placeOrder(){
     const ex = addons.find(a => a.id === c.id);
     const base = ex && ex.expires_at && new Date(ex.expires_at) > new Date() ? new Date(ex.expires_at) : new Date();
     const exp = new Date(base.getTime() + _days * 86400000).toISOString();
-    if (ex){ if (["seat","extra_business","agency_client"].includes(c.id)) ex.qty = (ex.qty || 1) + (c.qty || 1); ex.expires_at = exp; }
+    if (ex){ if (["extra_business","agency_client"].includes(c.id)) ex.qty = (ex.qty || 1) + (c.qty || 1); ex.expires_at = exp; }
     else addons.push({ id: c.id, kind: c.kind, qty: c.qty || 1, expires_at: exp });
   });
   const upd = { addons: addons };
@@ -465,7 +462,7 @@ async function placeOrder(){
   try { await sb.rpc("award_referral_points", { p_business_id: myBusiness.id }); } catch(e) {}
   cart = []; saveCart();
   document.getElementById("confirmBox").style.display = "block";
-  document.getElementById("confirmText").innerHTML = "✅ <b>Order confirmed!</b> Order #" + (ord && ord.id ? String(ord.id).slice(0, 8) : "") + " — $" + total + " (" + billing + ").<br>Your services are now active (test mode — no card charged). A confirmation email will be sent automatically once the email service is connected.";
+  document.getElementById("confirmText").innerHTML = "✅ <b>Order confirmed!</b> Order #" + (ord && ord.id ? String(ord.id).slice(0, 8) : "") + " — $" + total + " (" + billing + ").<br>Your order is saved (test mode — no card charged, nothing is charged until the payment processor is connected). A confirmation email will be sent automatically once the email service is connected.";
   msg.textContent = "";
   renderCart(); loadOrders(); loadActiveServices();
 }
@@ -478,7 +475,7 @@ async function loadOrders(){
     '<div class="order"><b>' + escHtml(o.type || "") + '</b> — $' + escHtml(o.amount_usd || 0) +
     ' &nbsp;<span class="pill ' + (o.status === "paid" ? "paid" : "") + '">' + escHtml(o.status || "pending") + '</span>' +
     '<br><span style="color:#888">' + new Date(o.created_at).toLocaleString() + '</span> ' +
-    '<button onclick="downloadInvoice(\'' + o.id + '\',\'' + (o.type||"") + '\',' + (o.amount_usd||0) + ',\'' + (o.status||"") + '\',\'' + o.created_at + '\')" style="width:auto;padding:6px 12px;">🧾 Invoice</button></div>').join("");
+    '<button type="button" onclick="downloadInvoice(\'' + o.id + '\',\'' + (o.type||"") + '\',' + (o.amount_usd||0) + ',\'' + (o.status||"") + '\',\'' + o.created_at + '\')" style="width:auto;padding:6px 12px;">🧾 Invoice</button></div>').join("");
 }
 function loadActiveServices(){
   const box = document.getElementById("activeList");
@@ -593,7 +590,7 @@ loadCart();
   }catch(e){}
 })();
 </script>
-<script src="/support.js?v=cms9"></script>
+<script src="/support.js?v=cms12"></script>
 <script>
 // PWA: register service worker + Install App button
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("/sw.js").catch(function(){}); }
@@ -638,7 +635,7 @@ function downloadInvoice(id, type, amount, status, created){
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){
       e.preventDefault();
       if (document.getElementById("lmSearch")) return;
-      const tabs = [["Dashboard","dashboard"],["Command Center","command"],["Customers","customers"],["Contacts","contacts"],["Contact Sources","sources"],["Pipeline","deals"],["Tasks","tasks"],["Timeline","timeline"],["Tickets","tickets"],["Segments","segments"],["Automation","automation"],["Customer Folder","folder"],["AI Assistant","assistant"],["Inbox","inbox"],["Social Inbox","social_inbox"],["Templates","templates"],["Approvals","approvals"],["Lead Forms","forms"],["Channels","channels"],["Reports","reports"],["Reviews","reviews"],["Services","services"],["Subscription","subscription"],["Checkout","checkout"],["Team","team"],["Agency","agency"],["Integrations","integrations"],["User Guide","guide"],["FAQs","faq"],["Cart","cart"]];
+      const tabs = [["Dashboard","dashboard"],["Command Center","command"],["Customers","customers"],["Contact Sources","sources"],["Pipeline","deals"],["Tasks","tasks"],["Timeline","timeline"],["Tickets","tickets"],["Segments","segments"],["Automation","automation"],["Customer Folder","folder"],["AI Assistant","assistant"],["Inbox","inbox"],["Templates","templates"],["Approvals","approvals"],["Lead Forms","forms"],["Reports","reports"],["Reviews","reviews"],["Services","services"],["Subscription","subscription"],["Checkout","checkout"],["Team","team"],["Agency","agency"],["Integrations","integrations"],["User Guide","guide"],["FAQs","faq"],["Cart","cart"]];
       const ov = document.createElement("div"); ov.id = "lmSearch";
       ov.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10000;display:flex;align-items:flex-start;justify-content:center;padding:60px 16px";
       ov.innerHTML = '<div style="background:#fff;border-radius:14px;max-width:480px;width:100%;padding:16px;color:#222"><input id="lmSearchIn" placeholder="🔍 Tab ya feature dhundein..." style="width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:16px"><div id="lmSearchList" style="margin-top:10px;max-height:320px;overflow:auto"></div></div>';
@@ -704,7 +701,7 @@ function downloadInvoice(id, type, amount, status, created){
   })();
 })();
 </script>
-<script>/* CMS v9 double-submit guard: one tap = one action on mutating buttons. */
+<script>/* CMS v12 double-submit guard: one tap = one action on mutating buttons. */
 (function(){var FNS=/^(?:CMS4\.(?:addCustomer|delCustomer|addNote|toggleOptin|addDeal|moveDeal|delDeal|addSegment|delSegment|approveSegment|decide|addForm|addField|delForm|submitForm|addRule|toggleRule|delRule|runRule|addTask|doneTask|snoozeTask|delTask|addTicket|cycleTicket|delTicket|addTimeline|addTemplate|delTemplate|importCsv|confirmImport|cancelImport|mergeDuplicates|recalcScores)|confirmOrder|placeOrder|signIn|signUp|saveKyc|submitReview|registerPartner|loginPartner|sendReply|sendSiReply|saveCustomer|createDeal|createTask|addTicket|addForm|addSegment|addRule|addTemplate|addStage|inviteMember|addClient|addContact|saveContact|createSegment|saveTemplate|decidePost|decideAi|deleteMyAccount|addBusiness|generateApiKey|saveAiKey|testAiKey|saveItem|saveMonthlyReport|selectPlan|joinTeam|saveRecovery|verify2FA|importContacts|saveAsCustomerDeal|createTicketFromChat|assignChat|addInternalNote|removeDuplicates|seedSector|applySector|disconnectChannel|disconnectAiProvider|revokeApiKey|changeRole|removeMember|completeTask|missTask|deleteTask|deleteDeal|deleteCustomer|markWon|markLost|saveDealEdit|closeDealWon|moveDeal|toggleRule|deleteRule|deleteTemplate|deleteStage|resolveTicket|addEntry|addRecordNote|aiSummary|submit|saveBio|publishBio)$/;
 document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("button"):null;if(!b||b.disabled)return;
 var oc=b.getAttribute("onclick")||"";var m=oc.match(/^\s*([A-Za-z_$][\w$.]*)\s*\(/);if(!m||!FNS.test(m[1]))return;

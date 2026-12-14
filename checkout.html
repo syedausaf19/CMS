@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><link rel="manifest" href="/manifest.json?v=cmsv9"><link rel="icon" href="/favicon.ico?v=cmsv9" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v9"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v9"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v9">
+<head><link rel="manifest" href="/manifest.json?v=cmsv12"><link rel="icon" href="/favicon.ico?v=cmsv12" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v12"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v12"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v12">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Checkout — Branleash CMS — Branleash CMS by HiFive Matrix. Customers, pipeline, follow-ups, tickets and reports in your own language.">
@@ -9,11 +9,11 @@
   <meta name="theme-color" content="#0a7d4f">
   
 <title>Checkout — Branleash CMS</title>
-<script src="/lang.js?v=cms9"></script>
-<script src="/conn.js?v=cms9"></script>
-<script src="/media.js?v=cms9"></script>
-<script src="/world-channels.js?v=cms9"></script>
-<script src="/cms.js?v=cms9"></script>
+<script src="/lang.js?v=cms12"></script>
+<script src="/conn.js?v=cms12"></script>
+<script src="/media.js?v=cms12"></script>
+<script src="/world-channels.js?v=cms12"></script>
+<script src="/cms.js?v=cms12"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
@@ -132,7 +132,7 @@ button:has(>img[src*="s2/favicons"]) img{width:20px!important;height:20px!import
 h1 img[src*="s2/favicons"],h3 img[src*="s2/favicons"],b img[src*="s2/favicons"]{vertical-align:-4px!important}
 label img[src*="s2/favicons"]{vertical-align:-3px!important}
 </style>
-<style id="cms9-polish">html,body{overflow-x:hidden}img,video{max-width:100%}button:disabled{opacity:.55;cursor:not-allowed}:focus-visible{outline:3px solid #0a7d4f;outline-offset:2px}</style>
+<style id="cms12-polish">html,body{overflow-x:hidden}img,video{max-width:100%}button:disabled{opacity:.55;cursor:not-allowed}:focus-visible{outline:3px solid #0a7d4f;outline-offset:2px}</style>
 </head>
 <body>
 <div class="layout">
@@ -142,7 +142,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <a href="/dashboard.html">🏠 Dashboard</a>
     <a href="/command.html">🎯 Command Center</a>
     <a href="/customers.html">👥 Customers</a>
-    <a href="/contacts.html">👥 Contacts</a>
+    
     <a href="/sources.html">📥 Contact Sources</a>
     <a href="/deals.html">📊 Pipeline</a>
     <a href="/tasks.html">✅ Tasks</a>
@@ -153,11 +153,11 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <a href="/folder.html">📁 Customer Folder</a>
     <a href="/assistant.html">🤖 AI Assistant</a>
     <a href="/inbox.html">💬 Inbox</a>
-    <a href="/social_inbox.html">💬 Social Inbox</a>
+    
     <a href="/templates.html">📝 Templates</a>
     <a href="/approvals.html">✅ Approvals</a>
     <a href="/forms.html">📝 Lead Forms</a>
-    <a href="/channels.html">📈 Channels</a>
+    
     <a href="/reports.html">📊 Reports</a>
     <a href="/reviews.html">⭐ Reviews</a>
     <a href="/services.html">🛒 Services</a>
@@ -168,7 +168,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <a href="/integrations.html">🔌 Integrations</a>
     <a href="/guide.html">📖 User Guide</a>
     <a href="/faq.html">❓ FAQs</a>
-    <button class="logout" onclick="logout()" data-i18n="logout">Logout</button>
+    <button type="button" class="logout" onclick="logout()" data-i18n="logout">Logout</button>
   </div>
 
 
@@ -178,8 +178,8 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <div class="card">
       <h2 data-i18n="orderSummary">🧾 Order Summary</h2>
       <div class="toggle">
-        <button id="btnMonthly" class="on" onclick="setBilling('monthly')" data-i18n="monthly">Monthly</button>
-        <button id="btnYearly" onclick="setBilling('yearly')" data-i18n="yearly">Yearly</button>
+        <button type="button" id="btnMonthly" class="on" onclick="setBilling('monthly')" data-i18n="monthly">Monthly</button>
+        <button type="button" id="btnYearly" onclick="setBilling('yearly')" data-i18n="yearly">Yearly</button>
       </div>
       <div class="row"><span>Business</span><b id="bizName">Loading…</b></div>
       <div class="row"><span>Email</span><b id="bizEmail">—</b></div>
@@ -191,17 +191,17 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
       <div class="row"><span>14-day free trial</span><b>− $0.00 (trial)</b></div>
       <div class="row total"><span>Total due today</span><span>$0.00</span></div>
       <div class="note">
-        🎁 <b>14-day free trial</b> — limited features, broadcast locked, small test-message cap.<br>
+        🎁 <b>14-day free trial</b> — limited features, sending locked in trial, trial given once.<br>
         💳 No card is charged today. Real card payment starts after the payment processor is connected (test mode for now).<br>
         💰 After trial, your wallet is charged for messages you send — prepaid, full calculation shown before every campaign.
       </div>
       <br>
       <div style="margin-top:12px;display:flex;gap:8px;">
         <input id="couponInput" type="text" placeholder="Coupon code (e.g. EID20)" data-i18n-ph="ph_coupon" style="flex:1;padding:11px;border:1px solid #ccc;border-radius:8px;font-size:15px;">
-        <button class="btn" style="width:auto;padding:11px 18px;" onclick="applyCoupon()" data-i18n="apply">Apply</button>
+        <button type="button" class="btn" style="width:auto;padding:11px 18px;" onclick="applyCoupon()" data-i18n="apply">Apply</button>
       </div>
       <p class="msg" id="couponMsg"></p>
-      <button class="btn" onclick="confirmOrder()" data-i18n="confirmOrder">✅ Confirm Order</button>
+      <button type="button" class="btn" onclick="confirmOrder()" data-i18n="confirmOrder">✅ Confirm Order</button>
       <p class="msg" id="msg"></p>
     </div>
 
@@ -300,22 +300,25 @@ async function confirmOrder() {
     business_id: biz.id, type: type, amount_usd: amount(), status: 'pending'
   });
   if (error) { msg.textContent = 'Could not place order: ' + error.message; return; }
-  const upd = { plan_tier: tier, plan_choice: billing, plan: 'trial' };
-  if (!biz.trial_started_at) upd.trial_started_at = new Date().toISOString();
+  const upd = { plan_tier: tier, plan_choice: billing };
+  const _trialStart = biz.trial_started_at ? new Date(biz.trial_started_at) : new Date();
+  if (!biz.trial_started_at) { upd.plan = 'trial'; upd.trial_started_at = _trialStart.toISOString(); }
+  const _trialEnd = new Date(_trialStart.getTime() + 14 * 24 * 60 * 60 * 1000);
+  const _trialLive = _trialEnd.getTime() > Date.now();
   await sb.from('businesses').update(upd).eq('id', biz.id);
   /* Per-software subscription: only CMS opens with this order, baaki chaar lock rehte hain.
      Payment processor aane tak status 'trial' (14 din) rehta hai; billing order 'pending' hai. */
   try {
     const _now = new Date();
     const { error: _subErr } = await sb.from('software_subscriptions').upsert({
-      business_id: biz.id, app: 'CMS', plan: tier, status: 'trial',
-      started_at: _now.toISOString(),
-      expires_at: new Date(_now.getTime() + 14 * 24 * 60 * 60 * 1000).toISOString(),
+      business_id: biz.id, app: 'CMS', plan: tier, status: _trialLive ? 'trial' : 'expired',
+      started_at: _trialStart.toISOString(),
+      expires_at: _trialEnd.toISOString(),
       updated_at: _now.toISOString()
     }, { onConflict: 'business_id,app' });
     if (_subErr) console.warn('[Branleash] CMS subscription row not saved — run branleash-link-subscription-v1.sql once in Supabase.', _subErr);
   } catch (_e) { console.warn('[Branleash] CMS subscription row not saved (fail-soft, order still confirmed).', _e); }
-  msg.textContent = '✅ Order confirmed! ' + (TIER_NAMES[tier] || 'Base') + ' (' + billing + ') — 14-day trial started.';
+  msg.textContent = _trialLive ? '✅ Order confirmed! ' + (TIER_NAMES[tier] || 'Base') + ' (' + billing + ') — 14-day trial is running (trial is given once).' : '✅ Order saved! ' + (TIER_NAMES[tier] || 'Base') + ' (' + billing + ') — your one free trial is already used, so CMS opens after payment is connected and paid.';
   loadOrders();
 }
 
@@ -393,7 +396,7 @@ loadAll();
   }catch(e){}
 })();
 </script>
-<script src="/support.js?v=cms9"></script>
+<script src="/support.js?v=cms12"></script>
 <script>
 // PWA: register service worker + Install App button
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("/sw.js").catch(function(){}); }
@@ -427,7 +430,7 @@ window.addEventListener("appinstalled", function(){ document.querySelectorAll("[
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){
       e.preventDefault();
       if (document.getElementById("lmSearch")) return;
-      const tabs = [["Dashboard","dashboard"],["Command Center","command"],["Customers","customers"],["Contacts","contacts"],["Contact Sources","sources"],["Pipeline","deals"],["Tasks","tasks"],["Timeline","timeline"],["Tickets","tickets"],["Segments","segments"],["Automation","automation"],["Customer Folder","folder"],["AI Assistant","assistant"],["Inbox","inbox"],["Social Inbox","social_inbox"],["Templates","templates"],["Approvals","approvals"],["Lead Forms","forms"],["Channels","channels"],["Reports","reports"],["Reviews","reviews"],["Services","services"],["Subscription","subscription"],["Checkout","checkout"],["Team","team"],["Agency","agency"],["Integrations","integrations"],["User Guide","guide"],["FAQs","faq"],["Cart","cart"]];
+      const tabs = [["Dashboard","dashboard"],["Command Center","command"],["Customers","customers"],["Contact Sources","sources"],["Pipeline","deals"],["Tasks","tasks"],["Timeline","timeline"],["Tickets","tickets"],["Segments","segments"],["Automation","automation"],["Customer Folder","folder"],["AI Assistant","assistant"],["Inbox","inbox"],["Templates","templates"],["Approvals","approvals"],["Lead Forms","forms"],["Reports","reports"],["Reviews","reviews"],["Services","services"],["Subscription","subscription"],["Checkout","checkout"],["Team","team"],["Agency","agency"],["Integrations","integrations"],["User Guide","guide"],["FAQs","faq"],["Cart","cart"]];
       const ov = document.createElement("div"); ov.id = "lmSearch";
       ov.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10000;display:flex;align-items:flex-start;justify-content:center;padding:60px 16px";
       ov.innerHTML = '<div style="background:#fff;border-radius:14px;max-width:480px;width:100%;padding:16px;color:#222"><input id="lmSearchIn" placeholder="🔍 Tab ya feature dhundein..." style="width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:16px"><div id="lmSearchList" style="margin-top:10px;max-height:320px;overflow:auto"></div></div>';
@@ -494,7 +497,7 @@ window.addEventListener("appinstalled", function(){ document.querySelectorAll("[
 })();
 async function logout(){ await sb.auth.signOut(); window.location.href = "/index.html"; }
 </script>
-<script>/* CMS v9 double-submit guard: one tap = one action on mutating buttons. */
+<script>/* CMS v12 double-submit guard: one tap = one action on mutating buttons. */
 (function(){var FNS=/^(?:CMS4\.(?:addCustomer|delCustomer|addNote|toggleOptin|addDeal|moveDeal|delDeal|addSegment|delSegment|approveSegment|decide|addForm|addField|delForm|submitForm|addRule|toggleRule|delRule|runRule|addTask|doneTask|snoozeTask|delTask|addTicket|cycleTicket|delTicket|addTimeline|addTemplate|delTemplate|importCsv|confirmImport|cancelImport|mergeDuplicates|recalcScores)|confirmOrder|placeOrder|signIn|signUp|saveKyc|submitReview|registerPartner|loginPartner|sendReply|sendSiReply|saveCustomer|createDeal|createTask|addTicket|addForm|addSegment|addRule|addTemplate|addStage|inviteMember|addClient|addContact|saveContact|createSegment|saveTemplate|decidePost|decideAi|deleteMyAccount|addBusiness|generateApiKey|saveAiKey|testAiKey|saveItem|saveMonthlyReport|selectPlan|joinTeam|saveRecovery|verify2FA|importContacts|saveAsCustomerDeal|createTicketFromChat|assignChat|addInternalNote|removeDuplicates|seedSector|applySector|disconnectChannel|disconnectAiProvider|revokeApiKey|changeRole|removeMember|completeTask|missTask|deleteTask|deleteDeal|deleteCustomer|markWon|markLost|saveDealEdit|closeDealWon|moveDeal|toggleRule|deleteRule|deleteTemplate|deleteStage|resolveTicket|addEntry|addRecordNote|aiSummary|submit|saveBio|publishBio)$/;
 document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("button"):null;if(!b||b.disabled)return;
 var oc=b.getAttribute("onclick")||"";var m=oc.match(/^\s*([A-Za-z_$][\w$.]*)\s*\(/);if(!m||!FNS.test(m[1]))return;

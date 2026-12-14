@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><link rel="manifest" href="/manifest.json?v=cmsv9"><link rel="icon" href="/favicon.ico?v=cmsv9" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v9"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v9"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v9">
+<head><link rel="manifest" href="/manifest.json?v=cmsv12"><link rel="icon" href="/favicon.ico?v=cmsv12" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v12"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v12"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v12">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Dashboard — Branleash CMS — Branleash CMS by HiFive Matrix. Customers, pipeline, follow-ups, tickets and reports in your own language.">
@@ -9,11 +9,11 @@
   <meta name="theme-color" content="#0a7d4f">
   
 <title>Dashboard — Branleash CMS</title>
-<script src="/lang.js?v=cms9"></script>
-<script src="/conn.js?v=cms9"></script>
-<script src="/media.js?v=cms9"></script>
-<script src="/world-channels.js?v=cms9"></script>
-<script src="/cms.js?v=cms9"></script>
+<script src="/lang.js?v=cms12"></script>
+<script src="/conn.js?v=cms12"></script>
+<script src="/media.js?v=cms12"></script>
+<script src="/world-channels.js?v=cms12"></script>
+<script src="/cms.js?v=cms12"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   * { box-sizing: border-box; }
@@ -152,9 +152,9 @@ button:has(>img[src*="s2/favicons"]) img{width:20px!important;height:20px!import
 h1 img[src*="s2/favicons"],h3 img[src*="s2/favicons"],b img[src*="s2/favicons"]{vertical-align:-4px!important}
 label img[src*="s2/favicons"]{vertical-align:-3px!important}
 </style>
-<style id="cms9-polish">html,body{overflow-x:hidden}img,video{max-width:100%}button:disabled{opacity:.55;cursor:not-allowed}:focus-visible{outline:3px solid #0a7d4f;outline-offset:2px}</style>
+<style id="cms12-polish">html,body{overflow-x:hidden}img,video{max-width:100%}button:disabled{opacity:.55;cursor:not-allowed}:focus-visible{outline:3px solid #0a7d4f;outline-offset:2px}</style>
 </head>
-<body>
+<body><div data-identity-banner style="background:#7a1f2b;color:#fff;padding:10px 16px;font:600 15px system-ui,sans-serif;text-align:center">🤝 CMS = your customers: 👥 Customer 360 · 📊 pipeline · ✅ follow-ups · 🎫 tickets &nbsp;|&nbsp; 🏢 Staff, accounts &amp; stock = BMS</div>
 <div class="layout">
     <div class="sidebar">
     <div class="brand">🌿 Branleash</div>
@@ -162,7 +162,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <a href="/dashboard.html" class="active">🏠 Dashboard</a>
     <a href="/command.html">🎯 Command Center</a>
     <a href="/customers.html">👥 Customers</a>
-    <a href="/contacts.html">👥 Contacts</a>
+    
     <a href="/sources.html">📥 Contact Sources</a>
     <a href="/deals.html">📊 Pipeline</a>
     <a href="/tasks.html">✅ Tasks</a>
@@ -173,11 +173,11 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <a href="/folder.html">📁 Customer Folder</a>
     <a href="/assistant.html">🤖 AI Assistant</a>
     <a href="/inbox.html">💬 Inbox</a>
-    <a href="/social_inbox.html">💬 Social Inbox</a>
+    
     <a href="/templates.html">📝 Templates</a>
     <a href="/approvals.html">✅ Approvals</a>
     <a href="/forms.html">📝 Lead Forms</a>
-    <a href="/channels.html">📈 Channels</a>
+    
     <a href="/reports.html">📊 Reports</a>
     <a href="/reviews.html">⭐ Reviews</a>
     <a href="/services.html">🛒 Services</a>
@@ -188,14 +188,14 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <a href="/integrations.html">🔌 Integrations</a>
     <a href="/guide.html">📖 User Guide</a>
     <a href="/faq.html">❓ FAQs</a>
-    <button class="logout" onclick="logout()" data-i18n="logout">Logout</button>
+    <button type="button" class="logout" onclick="logout()" data-i18n="logout">Logout</button>
   </div>
 
 
   <div class="main">
     <div class="topbar">
       <h1 data-i18n="page_dashboard">Dashboard</h1>
-      <select id="langSelect" onchange="setLang(this.value)">
+      <select id="langSelect" onchange="setLang(this.value)" aria-label="lang Select">
         <option value="en">English</option>
         <option value="ur">اردو (Urdu)</option>
         <option value="ar">العربية (Arabic)</option>
@@ -267,7 +267,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
       <div id="bizList"></div>
       <div class="addrow" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
         <input id="newBizName" placeholder="New business name" style="flex:1;min-width:180px;padding:11px;border:1px solid #ccc;border-radius:8px;">
-        <button class="mainbtn" style="width:auto;padding:11px 20px;" onclick="addBusiness()">➕ Add Business</button>
+        <button type="button" class="mainbtn" style="width:auto;padding:11px 20px;" onclick="addBusiness()">➕ Add Business</button>
       </div>
       <p class="meta" id="bizMsg" style="margin-top:8px;"></p>
     </div>
@@ -289,7 +289,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
         <div style="flex:1;min-width:130px;background:#f4faf6;border:1px solid #d7e9dd;border-radius:14px;padding:14px;text-align:center;"><div id="refMatured" style="font-size:28px;font-weight:800;color:#0a7d4f;">0</div><div style="color:#666;font-size:13px;">✅ Referrals subscribed</div></div>
       </div>
       <p id="refRule" style="color:#888;font-size:13px;"></p>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;"><input id="refLink" readonly aria-label="Your referral link" style="flex:1;min-width:220px;padding:11px;border:1px solid #ccc;border-radius:8px;"><button onclick="copyRef()" style="width:auto;padding:11px 18px;">📋 Copy link</button></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;"><input id="refLink" readonly aria-label="Your referral link" style="flex:1;min-width:220px;padding:11px;border:1px solid #ccc;border-radius:8px;"><button type="button" onclick="copyRef()" style="width:auto;padding:11px 18px;">📋 Copy link</button></div>
       <p id="refMsg" style="font-size:13px;"></p>
       <p id="communityLine" style="display:none;"><a id="communityLink" href="#" target="_blank" rel="noopener noreferrer">👥 Join our customer community →</a></p>
     </div>
@@ -297,27 +297,27 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <div class="panel">
       <h3>🔐 Account &amp; Security</h3>
       <label>📧 Recovery email (verification code + password recovery will also come here)</label>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;"><input id="recoveryEmail" type="email" placeholder="second-email@example.com" style="flex:1;min-width:220px;padding:11px;border:1px solid #ccc;border-radius:8px;" autocomplete="email"><button onclick="saveRecovery()" style="width:auto;padding:11px 18px;">Save recovery email</button></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;"><input id="recoveryEmail" type="email" placeholder="second-email@example.com" style="flex:1;min-width:220px;padding:11px;border:1px solid #ccc;border-radius:8px;" autocomplete="email"><button type="button" onclick="saveRecovery()" style="width:auto;padding:11px 18px;">Save recovery email</button></div>
       <p id="recoveryMsg" style="font-size:13px;"></p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
-        <button onclick="setup2FA()" style="width:auto;padding:11px 16px;">🔑 2FA setup (authenticator app)</button>
-        <button onclick="toggleDark()" style="width:auto;padding:11px 16px;">🌙 Dark mode on/off</button>
-        <button onclick="downloadMyData()" style="width:auto;padding:11px 16px;">⬇️ Download my data</button>
-        <button onclick="logoutAll()" style="width:auto;padding:11px 16px;">🚪 Log out of all devices</button>
+        <button type="button" onclick="setup2FA()" style="width:auto;padding:11px 16px;">🔑 2FA setup (authenticator app)</button>
+        <button type="button" onclick="toggleDark()" style="width:auto;padding:11px 16px;">🌙 Dark mode on/off</button>
+        <button type="button" onclick="downloadMyData()" style="width:auto;padding:11px 16px;">⬇️ Download my data</button>
+        <button type="button" onclick="logoutAll()" style="width:auto;padding:11px 16px;">🚪 Log out of all devices</button>
       </div>
       <div id="mfaBox" style="margin-top:10px;"></div>
       <h4 style="margin:16px 0 6px;">🔔 Notification preferences</h4>
       <label style="display:flex;gap:8px;align-items:center;"><input type="checkbox" id="notifEmail" style="width:auto;"> Email alerts</label>
       <label style="display:flex;gap:8px;align-items:center;"><input type="checkbox" id="notifWhats" style="width:auto;"> WhatsApp alerts</label>
       <label style="display:flex;gap:8px;align-items:center;"><input type="checkbox" id="notifLow" style="width:auto;"> Low wallet balance warning</label>
-      <button onclick="saveNotifs()" style="width:auto;padding:10px 16px;margin-top:8px;">Save preferences</button>
+      <button type="button" onclick="saveNotifs()" style="width:auto;padding:10px 16px;margin-top:8px;">Save preferences</button>
       <h4 style="margin:16px 0 6px;">💳 Wallet auto-recharge</h4>
       <label style="display:flex;gap:8px;align-items:center;"><input type="checkbox" id="autoRechargeOn" style="width:auto;"> Auto-recharge from card when balance is low (active after payment connection)</label>
-      <div style="display:flex;gap:8px;margin-top:8px;"><input id="autoThreshold" type="number" step="0.01" placeholder="When balance falls below $" style="flex:1;padding:11px;border:1px solid #ccc;border-radius:8px;"><input id="autoAmount" type="number" step="0.01" placeholder="Recharge this $ amount" style="flex:1;padding:11px;border:1px solid #ccc;border-radius:8px;"><button onclick="saveAutoRecharge()" style="width:auto;padding:11px 16px;">Save</button></div>
+      <div style="display:flex;gap:8px;margin-top:8px;"><input id="autoThreshold" type="number" step="0.01" placeholder="When balance falls below $" style="flex:1;padding:11px;border:1px solid #ccc;border-radius:8px;"><input id="autoAmount" type="number" step="0.01" placeholder="Recharge this $ amount" style="flex:1;padding:11px;border:1px solid #ccc;border-radius:8px;"><button type="button" onclick="saveAutoRecharge()" style="width:auto;padding:11px 16px;">Save</button></div>
       <h4 style="margin:16px 0 6px;">🕒 Login history</h4>
       <div id="loginHistory" style="font-size:13px;color:#555;">Loading…</div>
       <h4 style="margin:20px 0 6px;color:#c0392b;">⚠️ Danger zone</h4>
-      <button onclick="deleteMyAccount()" style="width:auto;padding:11px 16px;background:#c0392b;color:#fff;border:none;border-radius:8px;">🗑️ Delete my account</button>
+      <button type="button" onclick="deleteMyAccount()" style="width:auto;padding:11px 16px;background:#c0392b;color:#fff;border:none;border-radius:8px;">🗑️ Delete my account</button>
       <p id="acctMsg" style="font-size:13px;"></p>
     </div>
 
@@ -386,7 +386,7 @@ async function loadDashboard(){
     const tb = document.createElement("div");
     tb.style.cssText = "background:#fff3cd;border:1px solid #f5a623;border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:14px;";
     tb.innerHTML = tLeft > 0
-      ? "🎁 <b>Trial:</b> " + tLeft + (tLeft === 1 ? " day left" : " days left") + " • test messages " + Math.min(tUsed, 5) + "/5 used. <a href='/subscription.html'><b>Subscribe to unlock broadcasts →</b></a>"
+      ? "🎁 <b>Trial:</b> " + tLeft + (tLeft === 1 ? " day left" : " days left") + " • test messages " + Math.min(tUsed, 5) + "/5 used. <a href='/subscription.html'><b>Subscribe to unlock full CMS →</b></a>"
       : "⏰ <b>Trial ended.</b> <a href='/subscription.html'><b>Subscribe to keep sending →</b></a>";
     const _main = document.querySelector(".main");
     if (_main) _main.insertBefore(tb, _main.firstChild);
@@ -452,7 +452,7 @@ async function setup2FA(){
     if (error) throw error;
     box.innerHTML = '<p style="font-size:14px;line-height:1.6;">Scan this QR with an authenticator app (Google Authenticator), then enter the 6-digit code to verify:</p>' +
       '<img alt="Two-factor authentication QR code" loading="lazy" decoding="async" src="' + data.totp.qr_code + '" style="width:180px;height:180px;background:#fff;padding:8px;border-radius:10px;">' +
-      '<div style="display:flex;gap:8px;margin-top:8px;"><input id="mfaCode" placeholder="6-digit code" style="flex:1;padding:11px;border:1px solid #ccc;border-radius:8px;"><button onclick="verify2FA(\'' + data.id + '\')" style="width:auto;padding:11px 16px;">Verify 2FA</button></div><p id="mfaMsg" style="font-size:13px;"></p>';
+      '<div style="display:flex;gap:8px;margin-top:8px;"><input id="mfaCode" placeholder="6-digit code" style="flex:1;padding:11px;border:1px solid #ccc;border-radius:8px;"><button type="button" onclick="verify2FA(\'' + data.id + '\')" style="width:auto;padding:11px 16px;">Verify 2FA</button></div><p id="mfaMsg" style="font-size:13px;"></p>';
   } catch(e) { box.innerHTML = "❌ 2FA setup failed: " + escHtml(e.message); }
 }
 async function verify2FA(factorId){
@@ -684,7 +684,7 @@ async function loadCmsDashboard(){
   }catch(e){}
 })();
 </script>
-<script src="/support.js?v=cms9"></script>
+<script src="/support.js?v=cms12"></script>
 <script>
 // PWA: register service worker + Install App button
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("/sw.js").catch(function(){}); }
@@ -738,7 +738,7 @@ async function renderMyBusinesses(){
       return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid #e0e0e0;border-radius:10px;padding:12px 14px;margin:8px 0;background:' + (active ? "#e8f6ef" : "#fafafa") + ';">' +
         '<span><b>' + escHtml(b.name || "-") + '</b> <span style="color:#888;font-size:13px;">' + tag + (active ? " • current" : "") + '</span></span>' +
         (active ? '<span style="color:#0a7d4f;font-weight:bold;">✓ Open</span>'
-                : '<button class="mainbtn" style="width:auto;padding:9px 18px;" onclick="switchBusiness(\'' + b.id + '\')">Open</button>') +
+                : '<button type="button" class="mainbtn" style="width:auto;padding:9px 18px;" onclick="switchBusiness(\'' + b.id + '\')">Open</button>') +
         '</div>';
     }).join("") || '<p class="meta">No business yet.</p>';
   }catch(e){}
@@ -791,7 +791,7 @@ renderMyBusinesses();
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){
       e.preventDefault();
       if (document.getElementById("lmSearch")) return;
-      const tabs = [["Dashboard","dashboard"],["Command Center","command"],["Customers","customers"],["Contacts","contacts"],["Contact Sources","sources"],["Pipeline","deals"],["Tasks","tasks"],["Timeline","timeline"],["Tickets","tickets"],["Segments","segments"],["Automation","automation"],["Customer Folder","folder"],["AI Assistant","assistant"],["Inbox","inbox"],["Social Inbox","social_inbox"],["Templates","templates"],["Approvals","approvals"],["Lead Forms","forms"],["Channels","channels"],["Reports","reports"],["Reviews","reviews"],["Services","services"],["Subscription","subscription"],["Checkout","checkout"],["Team","team"],["Agency","agency"],["Integrations","integrations"],["User Guide","guide"],["FAQs","faq"],["Cart","cart"]];
+      const tabs = [["Dashboard","dashboard"],["Command Center","command"],["Customers","customers"],["Contact Sources","sources"],["Pipeline","deals"],["Tasks","tasks"],["Timeline","timeline"],["Tickets","tickets"],["Segments","segments"],["Automation","automation"],["Customer Folder","folder"],["AI Assistant","assistant"],["Inbox","inbox"],["Templates","templates"],["Approvals","approvals"],["Lead Forms","forms"],["Reports","reports"],["Reviews","reviews"],["Services","services"],["Subscription","subscription"],["Checkout","checkout"],["Team","team"],["Agency","agency"],["Integrations","integrations"],["User Guide","guide"],["FAQs","faq"],["Cart","cart"]];
       const ov = document.createElement("div"); ov.id = "lmSearch";
       ov.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10000;display:flex;align-items:flex-start;justify-content:center;padding:60px 16px";
       ov.innerHTML = '<div style="background:#fff;border-radius:14px;max-width:480px;width:100%;padding:16px;color:#222"><input id="lmSearchIn" placeholder="🔍 Tab ya feature dhundein..." style="width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:16px"><div id="lmSearchList" style="margin-top:10px;max-height:320px;overflow:auto"></div></div>';
@@ -859,7 +859,7 @@ renderMyBusinesses();
 </script>
 
 <script>
-// Clean dashboard: panels open/close from their heading, like the owner panel
+// Clean dashboard: panels open/close from their heading, like a settings panel
 document.addEventListener("DOMContentLoaded", function(){
   document.querySelectorAll(".main > .panel").forEach(function(p, i){
     const h = p.querySelector("h3");
@@ -883,7 +883,7 @@ document.addEventListener("DOMContentLoaded", function(){
   });
 });
 </script>
-<script>/* CMS v9 double-submit guard: one tap = one action on mutating buttons. */
+<script>/* CMS v12 double-submit guard: one tap = one action on mutating buttons. */
 (function(){var FNS=/^(?:CMS4\.(?:addCustomer|delCustomer|addNote|toggleOptin|addDeal|moveDeal|delDeal|addSegment|delSegment|approveSegment|decide|addForm|addField|delForm|submitForm|addRule|toggleRule|delRule|runRule|addTask|doneTask|snoozeTask|delTask|addTicket|cycleTicket|delTicket|addTimeline|addTemplate|delTemplate|importCsv|confirmImport|cancelImport|mergeDuplicates|recalcScores)|confirmOrder|placeOrder|signIn|signUp|saveKyc|submitReview|registerPartner|loginPartner|sendReply|sendSiReply|saveCustomer|createDeal|createTask|addTicket|addForm|addSegment|addRule|addTemplate|addStage|inviteMember|addClient|addContact|saveContact|createSegment|saveTemplate|decidePost|decideAi|deleteMyAccount|addBusiness|generateApiKey|saveAiKey|testAiKey|saveItem|saveMonthlyReport|selectPlan|joinTeam|saveRecovery|verify2FA|importContacts|saveAsCustomerDeal|createTicketFromChat|assignChat|addInternalNote|removeDuplicates|seedSector|applySector|disconnectChannel|disconnectAiProvider|revokeApiKey|changeRole|removeMember|completeTask|missTask|deleteTask|deleteDeal|deleteCustomer|markWon|markLost|saveDealEdit|closeDealWon|moveDeal|toggleRule|deleteRule|deleteTemplate|deleteStage|resolveTicket|addEntry|addRecordNote|aiSummary|submit|saveBio|publishBio)$/;
 document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("button"):null;if(!b||b.disabled)return;
 var oc=b.getAttribute("onclick")||"";var m=oc.match(/^\s*([A-Za-z_$][\w$.]*)\s*\(/);if(!m||!FNS.test(m[1]))return;

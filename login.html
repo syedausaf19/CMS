@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><link rel="manifest" href="/manifest.json?v=cmsv9"><link rel="icon" href="/favicon.ico?v=cmsv9" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v9"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v9"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v9">
+<head><link rel="manifest" href="/manifest.json?v=cmsv12"><link rel="icon" href="/favicon.ico?v=cmsv12" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v12"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v12"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v12">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Branleash CMS — Sign In / Sign Up — Branleash CMS by HiFive Matrix. Customers, pipeline, follow-ups, tickets and reports in your own language.">
@@ -128,16 +128,16 @@ button:has(>img[src*="s2/favicons"]) img{width:20px!important;height:20px!import
 h1 img[src*="s2/favicons"],h3 img[src*="s2/favicons"],b img[src*="s2/favicons"]{vertical-align:-4px!important}
 label img[src*="s2/favicons"]{vertical-align:-3px!important}
 </style>
-<script src="/conn.js?v=cms9"></script>
-<script src="/media.js?v=cms9"></script>
-<script src="/world-channels.js?v=cms9"></script>
-<script src="/cms.js?v=cms9"></script>
-<style id="cms9-polish">html,body{overflow-x:hidden}img,video{max-width:100%}button:disabled{opacity:.55;cursor:not-allowed}:focus-visible{outline:3px solid #0a7d4f;outline-offset:2px}</style>
+<script src="/conn.js?v=cms12"></script>
+<script src="/media.js?v=cms12"></script>
+<script src="/world-channels.js?v=cms12"></script>
+<script src="/cms.js?v=cms12"></script>
+<style id="cms12-polish">html,body{overflow-x:hidden}img,video{max-width:100%}button:disabled{opacity:.55;cursor:not-allowed}:focus-visible{outline:3px solid #0a7d4f;outline-offset:2px}</style>
 </head>
 <body>
 <div class="card">
   <div class="lang">
-    <select id="lang" onchange="setLang(this.value)">
+    <select id="lang" onchange="setLang(this.value)" aria-label="lang">
       <option value="en">English</option><option value="ur">اردو (Urdu)</option><option value="ar">العربية (Arabic)</option>
       <option value="fa">فارسی (Persian)</option><option value="hi">हिन्दी (Hindi)</option><option value="bn">বাংলা (Bengali)</option>
       <option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option>
@@ -151,12 +151,12 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
   <p class="trust" id="trustText">✓ Safe growth system (anti-block)<br>✓ Your data is yours — export anytime<br>✓ 15 languages • Mobile friendly</p>
 
   <div id="authBox">
-    <button class="gbtn" id="googleBtn" onclick="signInGoogle()"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/><path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"/><path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"/><path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.002,0.003-0.003l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"/></svg> <span id="googleBtnText">Continue with Google</span></button>
+    <button type="button" class="gbtn" id="googleBtn" onclick="signInGoogle()"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/><path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"/><path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"/><path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.002,0.003-0.003l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"/></svg> <span id="googleBtnText">Continue with Google</span></button>
     <div class="divider"><span id="orEmailText">or continue with email</span></div>
 
     <div class="tabs">
-      <button id="tabIn" class="active" onclick="showTab('in')">Sign In</button>
-      <button id="tabUp" onclick="showTab('up')">Sign Up</button>
+      <button type="button" id="tabIn" class="active" onclick="showTab('in')">Sign In</button>
+      <button type="button" id="tabUp" onclick="showTab('up')">Sign Up</button>
     </div>
 
     <div id="signinForm">
@@ -168,7 +168,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
       </div>
       <p style="text-align:center;margin-top:12px;"><a href="/partner.html" style="color:#0a7d4f;font-weight:bold;">🤝 Referral Business? Register as Partner & Earn Commission</a></p>
       <label><input type="checkbox" onclick="togglePass('inPass',this)" style="width:auto"> <span id="showPass1">Show password</span></label>
-      <button class="main" id="loginBtn" onclick="signIn()">Sign In</button>
+      <button type="button" class="main" id="loginBtn" onclick="signIn()">Sign In</button>
     </div>
 
     <div id="signupForm" style="display:none">
@@ -179,19 +179,19 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
       <input id="upPass2" type="password" placeholder="Confirm password" autocomplete="new-password">
       <label><input type="checkbox" onclick="togglePass('upPass',this);togglePass('upPass2',this)" style="width:auto"> <span id="showPass2">Show password</span></label><br>
       <label><input type="checkbox" id="terms" style="width:auto"> <span id="termsText">I agree to the Terms & Privacy Policy</span></label> <a href="/terms.html" target="_blank" rel="noopener noreferrer" style="font-size:13px;">(Read Terms)</a>
-      <button class="main" id="createBtn" onclick="signUp()">Create Account</button>
+      <button type="button" class="main" id="createBtn" onclick="signUp()">Create Account</button>
     </div>
 
     <div id="forgotForm" style="display:none">
       <input id="fEmail" type="email" placeholder="Your email" autocomplete="email">
-      <button class="main" id="resetBtn" onclick="sendReset()">Send Reset Link</button>
+      <button type="button" class="main" id="resetBtn" onclick="sendReset()">Send Reset Link</button>
       <p><span class="link" id="backLink" onclick="showTab('in')">← Back to Sign In</span></p>
     </div>
   </div>
 
   <div id="continueBox" style="display:none; text-align:center; margin-top:14px;">
     <p style="color:#555;" id="alreadyText">You are already signed in.</p>
-    <button class="main" id="contBtn" onclick="checkBusiness()">Continue to Dashboard →</button>
+    <button type="button" class="main" id="contBtn" onclick="checkBusiness()">Continue to Dashboard →</button>
     <p><span class="link" id="signOutLink" onclick="logoutHere()">Sign out / Use another account</span></p>
   </div>
 
@@ -200,42 +200,42 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <input id="kOwner" placeholder="Your full name">
     <input id="kBiz" placeholder="Business name">
     <label id="catLabel" style="display:block;text-align:left;font-weight:bold;margin:10px 0 4px;">I am signing up as:</label>
-    <select id="kCategory">
+    <select id="kCategory" aria-label="k Category">
       <option value="owner" id="catOwner">🏪 Business Owner — I run my own business</option>
       <option value="agency" id="catAgency">🏢 Marketing Agency — I manage clients' marketing</option>
       <option value="partner" id="catPartner">🤝 Referral Partner — I sell &amp; earn commission</option>
     </select>
-    <select id="kSector">
+    <select id="kSector" aria-label="k Sector">
       <option value="">Business sector</option><option value="Healthcare">Healthcare</option><option value="Fitness / Gym">Fitness / Gym</option>
       <option value="Beauty / Salon">Beauty / Salon</option><option value="Food / Restaurant">Food / Restaurant</option><option value="Retail / Shop">Retail / Shop</option>
       <option value="Real Estate">Real Estate</option><option value="Education">Education</option><option value="Services">Services</option><option value="E-commerce">E-commerce</option><option value="Other">Other</option>
     </select>
     <input id="kType" placeholder="Business type / category (e.g. Clinic, Gym, Salon)">
-    <select id="kCountry" onchange="fillCities()">
+    <select id="kCountry" onchange="fillCities()" aria-label="k Country">
       <option value="">Country</option>
     </select>
-    <select id="kCity">
+    <select id="kCity" aria-label="k City">
       <option value="">City (select country first)</option>
     </select>
     <input id="kAddress" placeholder="Full address">
     <input id="kWhats" placeholder="WhatsApp number (with country code)">
-    <select id="kExisting">
+    <select id="kExisting" aria-label="k Existing">
       <option value="">Existing customers</option><option>0-100</option><option>101-500</option>
       <option>501-1000</option><option>1001-5000</option><option>5000+</option>
     </select>
-    <select id="kSize">
+    <select id="kSize" aria-label="k Size">
       <option value="">Business size (people)</option><option>1-5</option><option>6-20</option><option>21-50</option><option>50+</option>
     </select>
     <label id="chanLabel">Channels interested:</label><br>
     <label><input type="checkbox" class="kChan" value="WhatsApp" style="width:auto"> WhatsApp</label>
     <label><input type="checkbox" class="kChan" value="Email" style="width:auto"> Email</label>
     <label><input type="checkbox" class="kChan" value="SMS" style="width:auto"> SMS</label>
-    <select id="kHeard">
+    <select id="kHeard" aria-label="k Heard">
       <option value="">How did you hear about us?</option><option value="Google">Google</option><option value="Social Media">Social Media</option>
       <option value="Friend / Referral">Friend / Referral</option><option value="Partner Website">Partner Website</option><option value="Other">Other</option>
     </select>
     <input id="kycReferral" placeholder="Referral code (optional — if a partner sent you)">
-    <button class="main" id="kycBtn" onclick="saveKyc()">Save & Continue</button>
+    <button type="button" class="main" id="kycBtn" onclick="saveKyc()">Save & Continue</button>
   </div>
 
   <p id="msg"></p>
@@ -1479,7 +1479,7 @@ sb.auth.getSession().then(({ data }) => {
   }catch(e){}
 })();
 </script>
-<script src="/support.js?v=cms9"></script>
+<script src="/support.js?v=cms12"></script>
 <script>
 // PWA: register service worker + Install App button
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("/sw.js").catch(function(){}); }
@@ -1508,7 +1508,7 @@ window.addEventListener("appinstalled", function(){ document.querySelectorAll("[
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){
       e.preventDefault();
       if (document.getElementById("lmSearch")) return;
-      const tabs = [["Dashboard","dashboard"],["Command Center","command"],["Customers","customers"],["Contacts","contacts"],["Contact Sources","sources"],["Pipeline","deals"],["Tasks","tasks"],["Timeline","timeline"],["Tickets","tickets"],["Segments","segments"],["Automation","automation"],["Customer Folder","folder"],["AI Assistant","assistant"],["Inbox","inbox"],["Social Inbox","social_inbox"],["Templates","templates"],["Approvals","approvals"],["Lead Forms","forms"],["Channels","channels"],["Reports","reports"],["Reviews","reviews"],["Services","services"],["Subscription","subscription"],["Checkout","checkout"],["Team","team"],["Agency","agency"],["Integrations","integrations"],["User Guide","guide"],["FAQs","faq"],["Cart","cart"]];
+      const tabs = [["Dashboard","dashboard"],["Command Center","command"],["Customers","customers"],["Contact Sources","sources"],["Pipeline","deals"],["Tasks","tasks"],["Timeline","timeline"],["Tickets","tickets"],["Segments","segments"],["Automation","automation"],["Customer Folder","folder"],["AI Assistant","assistant"],["Inbox","inbox"],["Templates","templates"],["Approvals","approvals"],["Lead Forms","forms"],["Reports","reports"],["Reviews","reviews"],["Services","services"],["Subscription","subscription"],["Checkout","checkout"],["Team","team"],["Agency","agency"],["Integrations","integrations"],["User Guide","guide"],["FAQs","faq"],["Cart","cart"]];
       const ov = document.createElement("div"); ov.id = "lmSearch";
       ov.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10000;display:flex;align-items:flex-start;justify-content:center;padding:60px 16px";
       ov.innerHTML = '<div style="background:#fff;border-radius:14px;max-width:480px;width:100%;padding:16px;color:#222"><input id="lmSearchIn" placeholder="🔍 Tab ya feature dhundein..." style="width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:16px"><div id="lmSearchList" style="margin-top:10px;max-height:320px;overflow:auto"></div></div>';
@@ -1574,8 +1574,8 @@ window.addEventListener("appinstalled", function(){ document.querySelectorAll("[
   })();
 })();
 </script>
-<script src="lang.js?v=cms9"></script>
-<p style="text-align:center;color:#555;font-weight:bold;padding:16px;">Business, On Your Command.</p><script>/* CMS v9 double-submit guard: one tap = one action on mutating buttons. */
+<script src="lang.js?v=cms12"></script>
+<p style="text-align:center;color:#555;font-weight:bold;padding:16px;">Business, On Your Command.</p><script>/* CMS v12 double-submit guard: one tap = one action on mutating buttons. */
 (function(){var FNS=/^(?:CMS4\.(?:addCustomer|delCustomer|addNote|toggleOptin|addDeal|moveDeal|delDeal|addSegment|delSegment|approveSegment|decide|addForm|addField|delForm|submitForm|addRule|toggleRule|delRule|runRule|addTask|doneTask|snoozeTask|delTask|addTicket|cycleTicket|delTicket|addTimeline|addTemplate|delTemplate|importCsv|confirmImport|cancelImport|mergeDuplicates|recalcScores)|confirmOrder|placeOrder|signIn|signUp|saveKyc|submitReview|registerPartner|loginPartner|sendReply|sendSiReply|saveCustomer|createDeal|createTask|addTicket|addForm|addSegment|addRule|addTemplate|addStage|inviteMember|addClient|addContact|saveContact|createSegment|saveTemplate|decidePost|decideAi|deleteMyAccount|addBusiness|generateApiKey|saveAiKey|testAiKey|saveItem|saveMonthlyReport|selectPlan|joinTeam|saveRecovery|verify2FA|importContacts|saveAsCustomerDeal|createTicketFromChat|assignChat|addInternalNote|removeDuplicates|seedSector|applySector|disconnectChannel|disconnectAiProvider|revokeApiKey|changeRole|removeMember|completeTask|missTask|deleteTask|deleteDeal|deleteCustomer|markWon|markLost|saveDealEdit|closeDealWon|moveDeal|toggleRule|deleteRule|deleteTemplate|deleteStage|resolveTicket|addEntry|addRecordNote|aiSummary|submit|saveBio|publishBio)$/;
 document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("button"):null;if(!b||b.disabled)return;
 var oc=b.getAttribute("onclick")||"";var m=oc.match(/^\s*([A-Za-z_$][\w$.]*)\s*\(/);if(!m||!FNS.test(m[1]))return;

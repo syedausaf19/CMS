@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><link rel="manifest" href="/manifest.json?v=cmsv9"><link rel="icon" href="/favicon.ico?v=cmsv9" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v9"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v9"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v9">
+<head><link rel="manifest" href="/manifest.json?v=cmsv12"><link rel="icon" href="/favicon.ico?v=cmsv12" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v12"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v12"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v12">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Services & Plans — Branleash CMS — Branleash CMS by HiFive Matrix. Customers, pipeline, follow-ups, tickets and reports in your own language.">
@@ -9,11 +9,11 @@
   <meta name="theme-color" content="#0a7d4f">
   
 <title>Services & Plans — Branleash CMS</title>
-<script src="/lang.js?v=cms9"></script>
-<script src="/conn.js?v=cms9"></script>
-<script src="/media.js?v=cms9"></script>
-<script src="/world-channels.js?v=cms9"></script>
-<script src="/cms.js?v=cms9"></script>
+<script src="/lang.js?v=cms12"></script>
+<script src="/conn.js?v=cms12"></script>
+<script src="/media.js?v=cms12"></script>
+<script src="/world-channels.js?v=cms12"></script>
+<script src="/cms.js?v=cms12"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   * { box-sizing: border-box; }
@@ -152,9 +152,11 @@ button:has(>img[src*="s2/favicons"]) img{width:20px!important;height:20px!import
 h1 img[src*="s2/favicons"],h3 img[src*="s2/favicons"],b img[src*="s2/favicons"]{vertical-align:-4px!important}
 label img[src*="s2/favicons"]{vertical-align:-3px!important}
 </style>
-<style id="cms9-polish">html,body{overflow-x:hidden}img,video{max-width:100%}button:disabled{opacity:.55;cursor:not-allowed}:focus-visible{outline:3px solid #0a7d4f;outline-offset:2px}</style>
+<style id="cms12-polish">html,body{overflow-x:hidden}img,video{max-width:100%}button:disabled{opacity:.55;cursor:not-allowed}:focus-visible{outline:3px solid #0a7d4f;outline-offset:2px}</style>
 </head>
 <body>
+<p style="background:#fff8e1;border:1px solid #f57f17;border-radius:12px;padding:12px 16px;margin:14px auto;max-width:980px;color:#5d4037;font-weight:600">Coming Soon: live WhatsApp, Email and SMS sending, payments, public form links, server automation and cloud sync. Opt-in only — full calculation and your approval before any send or spend.</p>
+
 <div class="layout">
     <div class="sidebar">
     <div class="brand">🌿 Branleash</div>
@@ -162,7 +164,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <a href="/dashboard.html">🏠 Dashboard</a>
     <a href="/command.html">🎯 Command Center</a>
     <a href="/customers.html">👥 Customers</a>
-    <a href="/contacts.html">👥 Contacts</a>
+    
     <a href="/sources.html">📥 Contact Sources</a>
     <a href="/deals.html">📊 Pipeline</a>
     <a href="/tasks.html">✅ Tasks</a>
@@ -173,11 +175,11 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <a href="/folder.html">📁 Customer Folder</a>
     <a href="/assistant.html">🤖 AI Assistant</a>
     <a href="/inbox.html">💬 Inbox</a>
-    <a href="/social_inbox.html">💬 Social Inbox</a>
+    
     <a href="/templates.html">📝 Templates</a>
     <a href="/approvals.html">✅ Approvals</a>
     <a href="/forms.html">📝 Lead Forms</a>
-    <a href="/channels.html">📈 Channels</a>
+    
     <a href="/reports.html">📊 Reports</a>
     <a href="/reviews.html">⭐ Reviews</a>
     <a href="/services.html" class="active">🛒 Services</a>
@@ -188,7 +190,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <a href="/integrations.html">🔌 Integrations</a>
     <a href="/guide.html">📖 User Guide</a>
     <a href="/faq.html">❓ FAQs</a>
-    <button class="logout" onclick="logout()" data-i18n="logout">Logout</button>
+    <button type="button" class="logout" onclick="logout()" data-i18n="logout">Logout</button>
   </div>
 
 
@@ -216,7 +218,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     </style>
     <div class="topbar">
       <h1 data-i18n="page_services">🛒 Services & Plans</h1>
-      <select id="langSelect" onchange="setLang(this.value)">
+      <select id="langSelect" onchange="setLang(this.value)" aria-label="lang Select">
         <option value="en">English</option>
         <option value="ur">اردو (Urdu)</option>
         <option value="ar">العربية (Arabic)</option>
@@ -237,8 +239,8 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <p style="color:#555;">Build your own bundle — mark only the services you need, choose monthly or yearly, add to cart, pay, and use them for that period. Ready-made packs below are optional shortcuts. Free services are free for everyone.</p>
 
     <div class="toggle">
-      <button id="btnMonthly" class="on" onclick="setBilling('monthly')" data-i18n="monthly">Monthly</button>
-      <button id="btnYearly" onclick="setBilling('yearly')" data-i18n="yearly">Yearly</button>
+      <button type="button" id="btnMonthly" class="on" onclick="setBilling('monthly')" data-i18n="monthly">Monthly</button>
+      <button type="button" id="btnYearly" onclick="setBilling('yearly')" data-i18n="yearly">Yearly</button>
     </div>
     <div id="offerBanner" style="display:none;background:#fdecea;border:1px solid #e67e22;border-radius:10px;padding:12px 16px;margin:10px 0;font-weight:700;text-align:center;"></div>
     <p id="yearlyNote" style="text-align:center;color:#0a7d4f;font-weight:800;"></p>
@@ -257,7 +259,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
         <div class="svc"><div class="icon">✍️</div><h3>Per AI Draft (our AI)</h3><p>One message draft written by our AI in the AI Composer or Campaign Wizard.</p><div class="price" id="aiDraftFee">$0.01</div></div>
         <div class="svc"><div class="icon">🤖</div><h3>Own-AI Connection</h3><p>Connect ChatGPT, Claude, Gemini, DeepSeek, Grok, Perplexity, Mistral or Z.ai and command your whole software from your own AI.</p><div class="price">Included in Pro</div><br><a class="btn" href="/integrations.html">Connect Your AI →</a></div>
       </div>
-      <p style="color:#555;line-height:1.6;margin-top:12px;">Your own AI does the analysis at your own AI cost. Our AI charges only small cents per command or draft from your prepaid wallet, after your approval.</p>
+      <p style="color:#555;line-height:1.6;margin-top:12px;">Your own AI does the analysis at your own AI cost. Our AI charges per command or draft from your prepaid wallet, after your approval — the amount is shown first.</p>
       <p style="color:#777;font-size:13px;">Prices are set by the owner and can change anytime.</p>
     </div>
 
@@ -270,7 +272,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
       <h3 data-i18n="svc_free">🎁 Free Forever</h3>
       <div class="grid">
         <div class="svc"><div class="icon">🧹</div><h3>Free Data Cleaning</h3><p>Find duplicate &amp; invalid numbers in your contacts and remove them free — forever.</p><div class="price">FREE</div><br><a class="btn" href="/customers.html">Use Free →</a></div>
-        <div class="svc"><div class="icon">🎁</div><h3>14-Day Free Trial</h3><p>Try any bundle free for 14 days — broadcast locked except 5 test messages.</p><div class="price">FREE</div><br><a class="btn" href="/subscription.html">Use Free →</a></div>
+        <div class="svc"><div class="icon">🎁</div><h3>14-Day Free Trial</h3><p>Try any bundle free for 14 days — sending locked in trial, trial given once.</p><div class="price">FREE</div><br><a class="btn" href="/subscription.html">Use Free →</a></div>
         <div class="svc"><div class="icon">📖</div><h3>User Guide &amp; Tutorials</h3><p>Step-by-step guide for every tab — learn the whole software free.</p><div class="price">FREE</div><br><a class="btn" href="/guide.html">Use Free →</a></div>
         <div class="svc"><div class="icon">🤖</div><h3>Support AI + FAQs</h3><p>Ask the Support AI bot on any page, or read the FAQs — free, day and night.</p><div class="price">FREE</div><br><a class="btn" href="/faq.html">Use Free →</a></div>
         <div class="svc"><div class="icon">🤝</div><h3>Partner Program</h3><p>Join free, refer businesses and earn commission on every sale.</p><div class="price">FREE</div><br><a class="btn" href="/partner.html">Use Free →</a></div>
@@ -283,7 +285,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
       <div id="cartList"><p style="color:#888">Your cart is empty. Add a bundle or services above.</p></div>
       <div id="cartTotal" style="font-size:18px;font-weight:bold;margin-top:12px;"></div>
       <br>
-      <button class="btn" onclick="goCheckout()" data-i18n="proceedCheckout">Proceed to Checkout →</button>
+      <button type="button" class="btn" onclick="goCheckout()" data-i18n="proceedCheckout">Proceed to Checkout →</button>
       <p class="msg" id="msg"></p>
     </div>
 
@@ -305,25 +307,22 @@ async function logout(){
 }
 function setLang(l){ var cur = localStorage.getItem("lang") || "en"; localStorage.setItem("lang", l); if (cur !== l) location.reload(); }
 const SERVICES = [
-  { id:"whatsapp", name:"WhatsApp Marketing", desc:"Broadcast campaigns from your own verified business number — templates, opt-in lists, safe warm-up growth.", key:"price_whatsapp", def:29, icon:"📱" },
-  { id:"email", name:"Email Marketing", desc:"Bulk email campaigns with templates, scheduling and delivery reports — near-zero per-email cost.", key:"price_email", def:9, icon:"📧" },
-  { id:"sms", name:"SMS Marketing", desc:"Send SMS in every country with registered sender ID — per-country rates shown before you send.", key:"price_sms", def:9, icon:"💬" },
-  { id:"composer", name:"AI Message Composer", desc:"Draft messages in 15 languages, spelling check, voice drafting, character counter, image compressor & templates.", key:"price_composer", def:9, icon:"✍️" },
-  { id:"designer", name:"AI Campaign Designer", desc:"Full campaign plans that stay inside platform policy — realistic growth, anti-block rules built in.", key:"price_designer", def:15, icon:"🧠" },
-  { id:"chatbot", name:"24/7 AI Chatbot", desc:"Answers customers day and night, qualifies leads and handles FAQs — no human support needed. (Pro plan)", key:"price_chatbot", def:29, icon:"🤖" },
-  { id:"inbox", name:"Smart Inbox", desc:"All customer chats in one place — reply to WhatsApp messages and keep every conversation organized.", key:"price_inbox", def:9, icon:"💬" },
-  { id:"reports", name:"ROI Reports", desc:"Real results: spend, messages, replies, cost per reply and per-campaign ROI — not just delivered counts.", key:"price_reports", def:5, icon:"📊" },
-  { id:"contacts", name:"Contacts + Free Data Cleaning", desc:"Import Excel/CSV, find duplicates & invalid numbers, remove them free — pay only for usable contacts.", key:"price_contacts", def:9, icon:"👥" },
-  { id:"planner", name:"Social Media Planner", desc:"Schedule posts, manage Facebook, Instagram, TikTok, LinkedIn & X, AI captions and analytics. (Paid add-on)", key:"price_planner", def:19, icon:"📲" },
-  { id:"seat", name:"Extra Team Seat", desc:"One more login for your employee — Manager, Agent or Viewer role. Billed per seat, per month.", key:"price_seat", def:5, icon:"🧑‍🤝‍🧑" },
-  { id:"extra_business", name:"Extra Business", desc:"Run one more business from the same account (max 5). Separate contacts, campaigns, wallet and team.", key:"price_extra_business", def:19, icon:"🏪" },
-  { id:"agency_client", name:"Agency Client Account", desc:"One client workspace for agencies — manage that client's marketing separately. Billed per client account.", key:"price_agency_client", def:29, icon:"🏢" },
-  { id:"scheduling", name:"Scheduling & Automation", desc:"Schedule campaigns, pause/resume anytime, no-repeat protection and drip follow-ups.", key:"price_scheduling", def:9, icon:"📅" }
+  { id:"customer360", name:"Customer 360 + Consent", desc:"One record per customer — deals, follow-ups, tickets, timeline and opt-in proof together.", key:"price_customer360", def:9, icon:"👥" },
+  { id:"pipeline", name:"Pipeline + Weighted Forecast", desc:"Drag deals New to Won with probability, expected close date and honest forecast.", key:"price_pipeline", def:9, icon:"📊" },
+  { id:"followups", name:"Follow-up Tasks + Reminders", desc:"Overdue, today and next-7-days reminders with snooze — no lead goes cold.", key:"price_followups", def:5, icon:"✅" },
+  { id:"tickets", name:"Tickets + SLA", desc:"Support tickets with priority, reply-by SLA and missed-SLA warning.", key:"price_tickets", def:9, icon:"🎫" },
+  { id:"segments", name:"Segments + Lead Scoring", desc:"Explainable lead score and opt-in segments — full calculation before any approval.", key:"price_segments", def:9, icon:"🧩" },
+  { id:"forms", name:"Lead Forms", desc:"Build lead forms with opt-in tick. Public form links: Coming Soon.", key:"price_forms", def:5, icon:"📝" },
+  { id:"automation", name:"Automation Rules", desc:"New-lead follow-up tasks and message preparation for approval. Server 24/7 runner: Coming Soon.", key:"price_automation", def:9, icon:"⚙️" },
+  { id:"templates", name:"Message Templates", desc:"Welcome, follow-up, quote and thank-you templates with customer-name preview.", key:"price_templates", def:5, icon:"💬" },
+  { id:"reports", name:"Reports + CSV Export", desc:"Pipeline, forecast, opt-in and ticket reports with CSV download.", key:"price_reports", def:5, icon:"📈" },
+  { id:"extra_business", name:"Extra Business", desc:"Run one more business from the same account (max 5). Separate customers, deals and team.", key:"price_extra_business", def:19, icon:"🏪" },
+  { id:"agency_client", name:"Agency Client Account", desc:"One client workspace for agencies — manage that client's customers separately. Billed per client account.", key:"price_agency_client", def:29, icon:"🏢" }
 ];
 const BUNDLES = [
-  { id:"base", name:"Base", key:"subscription_price_usd", def:72, feats:["WhatsApp + Email + SMS campaigns","Contacts + free data cleaning","Scheduling, pause / resume","Smart inbox & ROI reports","15 languages","Basic AI composer","3 team seats included"] },
-  { id:"advance", name:"Advance", key:"advance_price_usd", def:149, feats:["Everything in Base","Segmentation & personalisation","Team accounts","Template management","Per-channel dashboards","AI Campaign Designer","5 team seats included"] },
-  { id:"pro", name:"Pro", key:"pro_price_usd", def:199, feats:["Everything in Advance","24/7 AI chatbot","AI lead qualification","Inbox auto-replies","Automation / drip","Connect Your AI (Pro feature)","API & webhooks","10 team seats included"] }
+  { id:"base", name:"Base", key:"subscription_price_usd", def:72, feats:["Customer 360 + consent","Pipeline + weighted forecast","Follow-up tasks + reminders","Tickets + SLA","15 languages","Unlimited team users included"] },
+  { id:"advance", name:"Advance", key:"advance_price_usd", def:149, feats:["Everything in Base","Segments + explainable lead scoring","Lead forms + templates","Duplicate check + merge","Import preview + confirm","Unlimited team users included"] },
+  { id:"pro", name:"Pro", key:"pro_price_usd", def:199, feats:["Everything in Advance","Automation rules (approval first)","Connect Your AI (Pro feature)","API & webhooks (Coming Soon)","Unlimited team users included"] }
 ];
 let prices = {};
 let discount = 20;
@@ -355,12 +354,12 @@ function renderAll(){
   document.getElementById("bundleGrid").innerHTML = BUNDLES.filter(b => !hiddenItems.includes(b.id)).map(b =>
     '<div class="plan" style="position:relative;">' + (popularPack === b.id ? '<span style="position:absolute;top:-12px;right:14px;background:#f5a623;color:#fff;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:800;">⭐ MOST POPULAR</span>' : '') + '<h3>' + b.name + '</h3><div class="price">' + (oldPrices[b.id] > 0 ? '<s style="color:#999;font-size:16px;">$' + oldPrices[b.id] + '</s> ' : '') + showPrice(b) + '</div>' +
     '<ul>' + b.feats.map(f => "<li>" + f + "</li>").join("") + '</ul>' +
-    '<button class="btn" onclick="toggleItem(\'' + b.id + '\',\'bundle\')">' + (inCart(b.id) ? "✓ Added — Remove" : "Add to Cart") + '</button></div>'
+    '<button type="button" class="btn" onclick="toggleItem(\'' + b.id + '\',\'bundle\')">' + (inCart(b.id) ? "✓ Added — Remove" : "Add to Cart") + '</button></div>'
   ).join("");
   document.getElementById("serviceGrid").innerHTML = SERVICES.filter(x => !hiddenItems.includes(x.id)).map(x =>
     '<div class="svc"><div class="icon">' + escHtml(x.icon) + '</div><h3>' + escHtml(x.name) + '</h3><p>' + escHtml(x.desc) + '</p>' +
     '<div class="price">' + showPrice(x) + '</div><br>' +
-    '<button class="btn" onclick="toggleItem(\'' + x.id + '\',\'service\')">' + (inCart(x.id) ? "✓ Added — Remove" : "Add to Cart") + '</button></div>'
+    '<button type="button" class="btn" onclick="toggleItem(\'' + x.id + '\',\'service\')">' + (inCart(x.id) ? "✓ Added — Remove" : "Add to Cart") + '</button></div>'
   ).join("");
   const _bg = document.getElementById("bundleGrid"); if (_bg && !_bg.children.length) _bg.closest(".panel").style.display = "none";
   const _sg = document.getElementById("serviceGrid"); if (_sg && !_sg.children.length) _sg.closest(".panel").style.display = "none";
@@ -383,8 +382,8 @@ function renderCart(){
     const item = c.kind === "bundle" ? BUNDLES.find(b => b.id === c.id) : SERVICES.find(x => x.id === c.id);
     if (!item) return "";
     const one = cartItemTotal({ id:c.id, kind:c.kind, qty:1 });
-    const qtyCtl = ["seat","extra_business","agency_client"].includes(c.id)
-      ? ' <button onclick="changeQty(\'' + c.id + '\',-1)">−</button> ' + (c.qty || 1) + ' <button onclick="changeQty(\'' + c.id + '\',1)">+</button>'
+    const qtyCtl = ["extra_business","agency_client"].includes(c.id)
+      ? ' <button type="button" onclick="changeQty(\'' + c.id + '\',-1)">−</button> ' + (c.qty || 1) + ' <button type="button" onclick="changeQty(\'' + c.id + '\',1)">+</button>'
       : "";
     return '<div class="cartrow"><span><b>' + escHtml(item.name) + '</b>' + (c.kind === "bundle" ? ' <span style="color:#888">(bundle)</span>' : '') + qtyCtl + '</span>' +
       '<span>$' + (one * (c.qty || 1)) + ' <a href="#" onclick="toggleItem(\'' + c.id + '\',\'' + c.kind + '\');return false;" style="color:#c0392b;">Remove</a></span></div>';
@@ -496,7 +495,7 @@ loadServices();
   }catch(e){}
 })();
 </script>
-<script src="/support.js?v=cms9"></script>
+<script src="/support.js?v=cms12"></script>
 <script>
 // PWA: register service worker + Install App button
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("/sw.js").catch(function(){}); }
@@ -530,7 +529,7 @@ window.addEventListener("appinstalled", function(){ document.querySelectorAll("[
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){
       e.preventDefault();
       if (document.getElementById("lmSearch")) return;
-      const tabs = [["Dashboard","dashboard"],["Command Center","command"],["Customers","customers"],["Contacts","contacts"],["Contact Sources","sources"],["Pipeline","deals"],["Tasks","tasks"],["Timeline","timeline"],["Tickets","tickets"],["Segments","segments"],["Automation","automation"],["Customer Folder","folder"],["AI Assistant","assistant"],["Inbox","inbox"],["Social Inbox","social_inbox"],["Templates","templates"],["Approvals","approvals"],["Lead Forms","forms"],["Channels","channels"],["Reports","reports"],["Reviews","reviews"],["Services","services"],["Subscription","subscription"],["Checkout","checkout"],["Team","team"],["Agency","agency"],["Integrations","integrations"],["User Guide","guide"],["FAQs","faq"],["Cart","cart"]];
+      const tabs = [["Dashboard","dashboard"],["Command Center","command"],["Customers","customers"],["Contact Sources","sources"],["Pipeline","deals"],["Tasks","tasks"],["Timeline","timeline"],["Tickets","tickets"],["Segments","segments"],["Automation","automation"],["Customer Folder","folder"],["AI Assistant","assistant"],["Inbox","inbox"],["Templates","templates"],["Approvals","approvals"],["Lead Forms","forms"],["Reports","reports"],["Reviews","reviews"],["Services","services"],["Subscription","subscription"],["Checkout","checkout"],["Team","team"],["Agency","agency"],["Integrations","integrations"],["User Guide","guide"],["FAQs","faq"],["Cart","cart"]];
       const ov = document.createElement("div"); ov.id = "lmSearch";
       ov.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10000;display:flex;align-items:flex-start;justify-content:center;padding:60px 16px";
       ov.innerHTML = '<div style="background:#fff;border-radius:14px;max-width:480px;width:100%;padding:16px;color:#222"><input id="lmSearchIn" placeholder="🔍 Tab ya feature dhundein..." style="width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:16px"><div id="lmSearchList" style="margin-top:10px;max-height:320px;overflow:auto"></div></div>';
@@ -600,7 +599,7 @@ window.addEventListener("appinstalled", function(){ document.querySelectorAll("[
   <div style="background:#fff;border-radius:16px;max-width:520px;width:100%;padding:26px;color:#222;">
     <h3 style="margin-top:0;">🤖 Why is this good for your business?</h3>
     <p id="aiHelpText" style="line-height:1.7;color:#444;"></p>
-    <button onclick="document.getElementById('aiHelpBox').style.display='none'" style="padding:12px 26px;border:none;border-radius:10px;background:#0a7d4f;color:#fff;font-weight:bold;cursor:pointer;">Got it</button>
+    <button type="button" onclick="document.getElementById('aiHelpBox').style.display='none'" style="padding:12px 26px;border:none;border-radius:10px;background:#0a7d4f;color:#fff;font-weight:bold;cursor:pointer;">Got it</button>
   </div>
 </div>
 <script>
@@ -614,7 +613,7 @@ function aiPackageHelp(name){
   document.getElementById("aiHelpBox").style.display = "flex";
 }
 </script>
-<script>/* CMS v9 double-submit guard: one tap = one action on mutating buttons. */
+<script>/* CMS v12 double-submit guard: one tap = one action on mutating buttons. */
 (function(){var FNS=/^(?:CMS4\.(?:addCustomer|delCustomer|addNote|toggleOptin|addDeal|moveDeal|delDeal|addSegment|delSegment|approveSegment|decide|addForm|addField|delForm|submitForm|addRule|toggleRule|delRule|runRule|addTask|doneTask|snoozeTask|delTask|addTicket|cycleTicket|delTicket|addTimeline|addTemplate|delTemplate|importCsv|confirmImport|cancelImport|mergeDuplicates|recalcScores)|confirmOrder|placeOrder|signIn|signUp|saveKyc|submitReview|registerPartner|loginPartner|sendReply|sendSiReply|saveCustomer|createDeal|createTask|addTicket|addForm|addSegment|addRule|addTemplate|addStage|inviteMember|addClient|addContact|saveContact|createSegment|saveTemplate|decidePost|decideAi|deleteMyAccount|addBusiness|generateApiKey|saveAiKey|testAiKey|saveItem|saveMonthlyReport|selectPlan|joinTeam|saveRecovery|verify2FA|importContacts|saveAsCustomerDeal|createTicketFromChat|assignChat|addInternalNote|removeDuplicates|seedSector|applySector|disconnectChannel|disconnectAiProvider|revokeApiKey|changeRole|removeMember|completeTask|missTask|deleteTask|deleteDeal|deleteCustomer|markWon|markLost|saveDealEdit|closeDealWon|moveDeal|toggleRule|deleteRule|deleteTemplate|deleteStage|resolveTicket|addEntry|addRecordNote|aiSummary|submit|saveBio|publishBio)$/;
 document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("button"):null;if(!b||b.disabled)return;
 var oc=b.getAttribute("onclick")||"";var m=oc.match(/^\s*([A-Za-z_$][\w$.]*)\s*\(/);if(!m||!FNS.test(m[1]))return;

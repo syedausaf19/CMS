@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><link rel="manifest" href="/manifest.json?v=cmsv9"><link rel="icon" href="/favicon.ico?v=cmsv9" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v9"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v9"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v9">
+<head><link rel="manifest" href="/manifest.json?v=cmsv12"><link rel="icon" href="/favicon.ico?v=cmsv12" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v12"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v12"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v12">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Timeline — Branleash CMS — Branleash CMS by HiFive Matrix. Customers, pipeline, follow-ups, tickets and reports in your own language.">
@@ -9,11 +9,11 @@
   <meta name="theme-color" content="#0a7d4f">
   
 <title>Timeline — Branleash CMS</title>
-<script src="/lang.js?v=cms9"></script>
-<script src="/conn.js?v=cms9"></script>
-<script src="/media.js?v=cms9"></script>
-<script src="/world-channels.js?v=cms9"></script>
-<script src="/cms.js?v=cms9"></script>
+<script src="/lang.js?v=cms12"></script>
+<script src="/conn.js?v=cms12"></script>
+<script src="/media.js?v=cms12"></script>
+<script src="/world-channels.js?v=cms12"></script>
+<script src="/cms.js?v=cms12"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   * { box-sizing: border-box; }
@@ -157,7 +157,7 @@ button:has(>img[src*="s2/favicons"]) img{width:20px!important;height:20px!import
 h1 img[src*="s2/favicons"],h3 img[src*="s2/favicons"],b img[src*="s2/favicons"]{vertical-align:-4px!important}
 label img[src*="s2/favicons"]{vertical-align:-3px!important}
 </style>
-<style id="cms9-polish">html,body{overflow-x:hidden}img,video{max-width:100%}button:disabled{opacity:.55;cursor:not-allowed}:focus-visible{outline:3px solid #0a7d4f;outline-offset:2px}</style>
+<style id="cms12-polish">html,body{overflow-x:hidden}img,video{max-width:100%}button:disabled{opacity:.55;cursor:not-allowed}:focus-visible{outline:3px solid #0a7d4f;outline-offset:2px}</style>
 </head>
 <body>
 <div class="layout">
@@ -167,7 +167,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <a href="/dashboard.html">🏠 Dashboard</a>
     <a href="/command.html">🎯 Command Center</a>
     <a href="/customers.html">👥 Customers</a>
-    <a href="/contacts.html">👥 Contacts</a>
+    
     <a href="/sources.html">📥 Contact Sources</a>
     <a href="/deals.html">📊 Pipeline</a>
     <a href="/tasks.html">✅ Tasks</a>
@@ -178,11 +178,11 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <a href="/folder.html">📁 Customer Folder</a>
     <a href="/assistant.html">🤖 AI Assistant</a>
     <a href="/inbox.html">💬 Inbox</a>
-    <a href="/social_inbox.html">💬 Social Inbox</a>
+    
     <a href="/templates.html">📝 Templates</a>
     <a href="/approvals.html">✅ Approvals</a>
     <a href="/forms.html">📝 Lead Forms</a>
-    <a href="/channels.html">📈 Channels</a>
+    
     <a href="/reports.html">📊 Reports</a>
     <a href="/reviews.html">⭐ Reviews</a>
     <a href="/services.html">🛒 Services</a>
@@ -193,7 +193,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <a href="/integrations.html">🔌 Integrations</a>
     <a href="/guide.html">📖 User Guide</a>
     <a href="/faq.html">❓ FAQs</a>
-    <button class="logout" onclick="logout()" data-i18n="logout">Logout</button>
+    <button type="button" class="logout" onclick="logout()" data-i18n="logout">Logout</button>
   </div>
 
 
@@ -202,19 +202,19 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
 
     <div class="panel">
       <h3 data-i18n="cms_log_entry">📝 Log a Call / Note</h3>
-      <select id="aCustomer"><option value="">— Customer —</option></select>
-      <select id="aKind"><option value="call">📞 Call</option><option value="message">💬 Message</option><option value="note">📝 Note</option><option value="meeting">🤝 Meeting / Visit</option></select>
-      <select id="aChannel"><option value="">— Channel —</option><option value="whatsapp">WhatsApp</option><option value="instagram">Instagram</option><option value="facebook">Facebook</option><option value="email">Email</option><option value="phone">Phone</option><option value="walk-in">Walk-in</option></select>
+      <select id="aCustomer" aria-label="a Customer"><option value="">— Customer —</option></select>
+      <select id="aKind" aria-label="a Kind"><option value="call">📞 Call</option><option value="message">💬 Message</option><option value="note">📝 Note</option><option value="meeting">🤝 Meeting / Visit</option></select>
+      <select id="aChannel" aria-label="a Channel"><option value="">— Channel —</option><option value="whatsapp">WhatsApp</option><option value="instagram">Instagram</option><option value="facebook">Facebook</option><option value="email">Email</option><option value="phone">Phone</option><option value="walk-in">Walk-in</option></select>
       <input id="aSummary" placeholder="Short summary (e.g. Called about the quote — wants it by Friday)" data-i18n-ph="cms_ph_summary">
       <textarea id="aBody" rows="3" placeholder="Details (optional)" data-i18n-ph="cms_ph_details" style="width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;font-size:16px;"></textarea>
-      <button class="mainbtn" onclick="addEntry()" data-i18n="cms_add_entry">Add to Timeline</button>
+      <button type="button" class="mainbtn" onclick="addEntry()" data-i18n="cms_add_entry">Add to Timeline</button>
       <p id="msg"></p>
     </div>
 
     <div class="panel">
       <h3 data-i18n="cms_filter_timeline">🔍 Filter Timeline</h3>
-      <select id="fCustomer" onchange="renderTimeline()"><option value="">All customers</option></select>
-      <select id="fKind" onchange="renderTimeline()"><option value="">All types</option><option value="message">Messages</option><option value="call">Calls</option><option value="note">Notes</option><option value="deal_stage">Deal moves</option><option value="invoice">Invoices (BMS)</option><option value="order">Orders (Shop)</option><option value="appointment">Appointments (LocMedic)</option><option value="enquiry">Enquiries (Content)</option><option value="ticket">Tickets</option><option value="task">Follow-ups</option></select>
+      <select id="fCustomer" onchange="renderTimeline()" aria-label="f Customer"><option value="">All customers</option></select>
+      <select id="fKind" onchange="renderTimeline()" aria-label="f Kind"><option value="">All types</option><option value="message">Messages</option><option value="call">Calls</option><option value="note">Notes</option><option value="deal_stage">Deal moves</option><option value="invoice">Invoices (BMS)</option><option value="order">Orders (Shop)</option><option value="appointment">Appointments (LocMedic)</option><option value="enquiry">Enquiries (Content)</option><option value="ticket">Tickets</option><option value="task">Follow-ups</option></select>
       <input id="fSearch" placeholder="🔍 Search timeline..." data-i18n-ph="cms_ph_search" oninput="renderTimeline()">
     </div>
 
@@ -404,7 +404,7 @@ async function addEntry(){
   }catch(e){}
 })();
 </script>
-<script src="/support.js?v=cms9"></script>
+<script src="/support.js?v=cms12"></script>
 <script>
 // PWA: register service worker + Install App button
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("/sw.js").catch(function(){}); }
@@ -438,7 +438,7 @@ window.addEventListener("appinstalled", function(){ document.querySelectorAll("[
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){
       e.preventDefault();
       if (document.getElementById("lmSearch")) return;
-      const tabs = [["Dashboard","dashboard"],["Command Center","command"],["Customers","customers"],["Contacts","contacts"],["Contact Sources","sources"],["Pipeline","deals"],["Tasks","tasks"],["Timeline","timeline"],["Tickets","tickets"],["Segments","segments"],["Automation","automation"],["Customer Folder","folder"],["AI Assistant","assistant"],["Inbox","inbox"],["Social Inbox","social_inbox"],["Templates","templates"],["Approvals","approvals"],["Lead Forms","forms"],["Channels","channels"],["Reports","reports"],["Reviews","reviews"],["Services","services"],["Subscription","subscription"],["Checkout","checkout"],["Team","team"],["Agency","agency"],["Integrations","integrations"],["User Guide","guide"],["FAQs","faq"],["Cart","cart"]];
+      const tabs = [["Dashboard","dashboard"],["Command Center","command"],["Customers","customers"],["Contact Sources","sources"],["Pipeline","deals"],["Tasks","tasks"],["Timeline","timeline"],["Tickets","tickets"],["Segments","segments"],["Automation","automation"],["Customer Folder","folder"],["AI Assistant","assistant"],["Inbox","inbox"],["Templates","templates"],["Approvals","approvals"],["Lead Forms","forms"],["Reports","reports"],["Reviews","reviews"],["Services","services"],["Subscription","subscription"],["Checkout","checkout"],["Team","team"],["Agency","agency"],["Integrations","integrations"],["User Guide","guide"],["FAQs","faq"],["Cart","cart"]];
       const ov = document.createElement("div"); ov.id = "lmSearch";
       ov.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10000;display:flex;align-items:flex-start;justify-content:center;padding:60px 16px";
       ov.innerHTML = '<div style="background:#fff;border-radius:14px;max-width:480px;width:100%;padding:16px;color:#222"><input id="lmSearchIn" placeholder="🔍 Tab ya feature dhundein..." style="width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:16px"><div id="lmSearchList" style="margin-top:10px;max-height:320px;overflow:auto"></div></div>';
@@ -504,7 +504,7 @@ window.addEventListener("appinstalled", function(){ document.querySelectorAll("[
   })();
 })();
 </script>
-<script>/* CMS v9 double-submit guard: one tap = one action on mutating buttons. */
+<script>/* CMS v12 double-submit guard: one tap = one action on mutating buttons. */
 (function(){var FNS=/^(?:CMS4\.(?:addCustomer|delCustomer|addNote|toggleOptin|addDeal|moveDeal|delDeal|addSegment|delSegment|approveSegment|decide|addForm|addField|delForm|submitForm|addRule|toggleRule|delRule|runRule|addTask|doneTask|snoozeTask|delTask|addTicket|cycleTicket|delTicket|addTimeline|addTemplate|delTemplate|importCsv|confirmImport|cancelImport|mergeDuplicates|recalcScores)|confirmOrder|placeOrder|signIn|signUp|saveKyc|submitReview|registerPartner|loginPartner|sendReply|sendSiReply|saveCustomer|createDeal|createTask|addTicket|addForm|addSegment|addRule|addTemplate|addStage|inviteMember|addClient|addContact|saveContact|createSegment|saveTemplate|decidePost|decideAi|deleteMyAccount|addBusiness|generateApiKey|saveAiKey|testAiKey|saveItem|saveMonthlyReport|selectPlan|joinTeam|saveRecovery|verify2FA|importContacts|saveAsCustomerDeal|createTicketFromChat|assignChat|addInternalNote|removeDuplicates|seedSector|applySector|disconnectChannel|disconnectAiProvider|revokeApiKey|changeRole|removeMember|completeTask|missTask|deleteTask|deleteDeal|deleteCustomer|markWon|markLost|saveDealEdit|closeDealWon|moveDeal|toggleRule|deleteRule|deleteTemplate|deleteStage|resolveTicket|addEntry|addRecordNote|aiSummary|submit|saveBio|publishBio)$/;
 document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("button"):null;if(!b||b.disabled)return;
 var oc=b.getAttribute("onclick")||"";var m=oc.match(/^\s*([A-Za-z_$][\w$.]*)\s*\(/);if(!m||!FNS.test(m[1]))return;

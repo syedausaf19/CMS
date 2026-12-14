@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><link rel="manifest" href="/manifest.json?v=cmsv9"><link rel="icon" href="/favicon.ico?v=cmsv9" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v9"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v9"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v9">
+<head><link rel="manifest" href="/manifest.json?v=cmsv12"><link rel="icon" href="/favicon.ico?v=cmsv12" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v12"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v12"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v12">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Pipeline — Branleash CMS — Branleash CMS by HiFive Matrix. Customers, pipeline, follow-ups, tickets and reports in your own language.">
@@ -9,11 +9,11 @@
   <meta name="theme-color" content="#0a7d4f">
   
 <title>Pipeline — Branleash CMS</title>
-<script src="/lang.js?v=cms9"></script>
-<script src="/conn.js?v=cms9"></script>
-<script src="/media.js?v=cms9"></script>
-<script src="/world-channels.js?v=cms9"></script>
-<script src="/cms.js?v=cms9"></script>
+<script src="/lang.js?v=cms12"></script>
+<script src="/conn.js?v=cms12"></script>
+<script src="/media.js?v=cms12"></script>
+<script src="/world-channels.js?v=cms12"></script>
+<script src="/cms.js?v=cms12"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   * { box-sizing: border-box; }
@@ -163,7 +163,7 @@ button:has(>img[src*="s2/favicons"]) img{width:20px!important;height:20px!import
 h1 img[src*="s2/favicons"],h3 img[src*="s2/favicons"],b img[src*="s2/favicons"]{vertical-align:-4px!important}
 label img[src*="s2/favicons"]{vertical-align:-3px!important}
 </style>
-<style id="cms9-polish">html,body{overflow-x:hidden}img,video{max-width:100%}button:disabled{opacity:.55;cursor:not-allowed}:focus-visible{outline:3px solid #0a7d4f;outline-offset:2px}</style>
+<style id="cms12-polish">html,body{overflow-x:hidden}img,video{max-width:100%}button:disabled{opacity:.55;cursor:not-allowed}:focus-visible{outline:3px solid #0a7d4f;outline-offset:2px}</style>
 </head>
 <body>
 <div class="layout">
@@ -173,7 +173,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <a href="/dashboard.html">🏠 Dashboard</a>
     <a href="/command.html">🎯 Command Center</a>
     <a href="/customers.html">👥 Customers</a>
-    <a href="/contacts.html">👥 Contacts</a>
+    
     <a href="/sources.html">📥 Contact Sources</a>
     <a href="/deals.html" class="active">📊 Pipeline</a>
     <a href="/tasks.html">✅ Tasks</a>
@@ -184,11 +184,11 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <a href="/folder.html">📁 Customer Folder</a>
     <a href="/assistant.html">🤖 AI Assistant</a>
     <a href="/inbox.html">💬 Inbox</a>
-    <a href="/social_inbox.html">💬 Social Inbox</a>
+    
     <a href="/templates.html">📝 Templates</a>
     <a href="/approvals.html">✅ Approvals</a>
     <a href="/forms.html">📝 Lead Forms</a>
-    <a href="/channels.html">📈 Channels</a>
+    
     <a href="/reports.html">📊 Reports</a>
     <a href="/reviews.html">⭐ Reviews</a>
     <a href="/services.html">🛒 Services</a>
@@ -199,7 +199,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <a href="/integrations.html">🔌 Integrations</a>
     <a href="/guide.html">📖 User Guide</a>
     <a href="/faq.html">❓ FAQs</a>
-    <button class="logout" onclick="logout()" data-i18n="logout">Logout</button>
+    <button type="button" class="logout" onclick="logout()" data-i18n="logout">Logout</button>
   </div>
 
 
@@ -215,15 +215,15 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
 
     <div class="panel">
       <h3 data-i18n="cms_new_deal">➕ New Deal</h3>
-      <select id="dCustomer"><option value="">— Customer —</option></select>
+      <select id="dCustomer" aria-label="d Customer"><option value="">— Customer —</option></select>
       <input id="dTitle" placeholder="Deal title (e.g. Clinic package — 3 months)" data-i18n-ph="cms_ph_dealtitle">
       <input id="dValue" type="number" min="0" step="any" placeholder="Deal value" data-i18n-ph="cms_ph_value">
-      <select id="dCurrency"><option value="PKR">PKR</option><option value="USD">USD</option><option value="AED">AED</option><option value="SAR">SAR</option><option value="GBP">GBP</option><option value="EUR">EUR</option><option value="INR">INR</option></select>
-      <select id="dStage"><option value="">— Stage —</option></select>
+      <select id="dCurrency" aria-label="d Currency"><option value="PKR">PKR</option><option value="USD">USD</option><option value="AED">AED</option><option value="SAR">SAR</option><option value="GBP">GBP</option><option value="EUR">EUR</option><option value="INR">INR</option></select>
+      <select id="dStage" aria-label="d Stage"><option value="">— Stage —</option></select>
       <input id="dClose" type="date" aria-label="Expected close date" placeholder="Expected close date" data-i18n-ph="cms_ph_close">
-      <select id="dAssign"><option value="">— Assigned to —</option></select>
-      <select id="dSource"><option value="">— Source —</option><option value="whatsapp">WhatsApp</option><option value="instagram">Instagram</option><option value="facebook">Facebook</option><option value="website">Website</option><option value="walk-in">Walk-in</option><option value="referral">Referral</option><option value="campaign">Campaign</option><option value="other">Other</option></select>
-      <button class="mainbtn" onclick="createDeal()" data-i18n="cms_create_deal">Create Deal</button>
+      <select id="dAssign" aria-label="d Assign"><option value="">— Assigned to —</option></select>
+      <select id="dSource" aria-label="d Source"><option value="">— Source —</option><option value="whatsapp">WhatsApp</option><option value="instagram">Instagram</option><option value="facebook">Facebook</option><option value="website">Website</option><option value="walk-in">Walk-in</option><option value="referral">Referral</option><option value="campaign">Campaign</option><option value="other">Other</option></select>
+      <button type="button" class="mainbtn" onclick="createDeal()" data-i18n="cms_create_deal">Create Deal</button>
       <p id="msg"></p>
       <p class="meta" data-i18n="cms_deal_hint">Tip: drag a card to another column to move its stage. Moving a deal to Quoted auto-creates a follow-up in 2 days. Moving it to Won raises the BMS invoice and asks for a review.</p>
     </div>
@@ -234,12 +234,12 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     </div>
 
     <div class="panel" id="dealPanel" style="display:none;">
-      <h3>📊 <span data-i18n="cms_deal_detail">Deal Detail</span> — <span id="dealTitle"></span> <button class="toolbtn" style="flex:0 0 auto;float:right;" onclick="closeDealPanel()">✕</button></h3>
+      <h3>📊 <span data-i18n="cms_deal_detail">Deal Detail</span> — <span id="dealTitle"></span> <button type="button" class="toolbtn" style="flex:0 0 auto;float:right;" onclick="closeDealPanel()">✕</button></h3>
       <div id="dealBody"></div>
       <div class="toolrow">
-        <button class="toolbtn" onclick="markWon()" data-i18n="cms_mark_won">🏆 Mark Won</button>
-        <button class="toolbtn danger" onclick="markLost()" data-i18n="cms_mark_lost">❌ Mark Lost</button>
-        <button class="toolbtn" onclick="deleteDeal()" data-i18n="cms_delete">🗑️ Delete</button>
+        <button type="button" class="toolbtn" onclick="markWon()" data-i18n="cms_mark_won">🏆 Mark Won</button>
+        <button type="button" class="toolbtn danger" onclick="markLost()" data-i18n="cms_mark_lost">❌ Mark Lost</button>
+        <button type="button" class="toolbtn" onclick="deleteDeal()" data-i18n="cms_delete">🗑️ Delete</button>
       </div>
       <input id="closeReason" placeholder="Win / loss reason (e.g. price, timing, competitor)" data-i18n-ph="cms_ph_reason" style="margin-top:10px;">
       <h3 style="margin-top:18px;" data-i18n="cms_rec_timeline">🕘 Timeline</h3>
@@ -437,9 +437,9 @@ async function openDeal(id){
     (d.expected_close ? '<br>Expected close: ' + fmtDT(d.expected_close) : '') +
     (d.source ? '<br>Source: ' + esc(d.source) : '') +
     (d.close_reason ? '<br>Reason: ' + esc(d.close_reason) : '') + '</div>' +
-    '<div class="toolrow" style="margin-top:10px;"><label style="flex:1;">Value <input id="editValue" type="number" min="0" step="any" value="' + Number(d.value || 0) + '"></label>' +
-    '<label style="flex:1;">Close date <input id="editClose" type="date" value="' + (d.expected_close || "") + '"></label></div>' +
-    '<button class="toolbtn" onclick="saveDealEdit()" style="margin-top:8px;">💾 Save changes</button>';
+    '<div class="toolrow" style="margin-top:10px;"><label style="flex:1;">Value <input id="editValue" type="number" min="0" step="any" value="' + Number(d.value || 0) + '" aria-label="edit Value"></label>' +
+    '<label style="flex:1;">Close date <input id="editClose" type="date" value="' + (d.expected_close || "") + '" aria-label="edit Close"></label></div>' +
+    '<button type="button" class="toolbtn" onclick="saveDealEdit()" style="margin-top:8px;">💾 Save changes</button>';
   const { data: acts } = await sb.from("cms_activities").select("*").eq("business_id", myBusiness.id).eq("deal_id", id).order("created_at", { ascending: false }).limit(20);
   document.getElementById("dealTimeline").innerHTML = (acts && acts.length) ? acts.map(a =>
     '<div class="contact"><b>' + esc(a.kind || "note") + '</b> <span class="meta">' + fmtDT(a.created_at) + '</span><div class="meta">' + esc(a.summary || "") + '</div></div>').join("") : '<div class="empty">No timeline entries yet.</div>';
@@ -555,7 +555,7 @@ async function deleteDeal(){
   }catch(e){}
 })();
 </script>
-<script src="/support.js?v=cms9"></script>
+<script src="/support.js?v=cms12"></script>
 <script>
 // PWA: register service worker + Install App button
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("/sw.js").catch(function(){}); }
@@ -588,7 +588,7 @@ window.addEventListener("appinstalled", function(){ document.querySelectorAll("[
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){
       e.preventDefault();
       if (document.getElementById("lmSearch")) return;
-      const tabs = [["Dashboard","dashboard"],["Command Center","command"],["Customers","customers"],["Contacts","contacts"],["Contact Sources","sources"],["Pipeline","deals"],["Tasks","tasks"],["Timeline","timeline"],["Tickets","tickets"],["Segments","segments"],["Automation","automation"],["Customer Folder","folder"],["AI Assistant","assistant"],["Inbox","inbox"],["Social Inbox","social_inbox"],["Templates","templates"],["Approvals","approvals"],["Lead Forms","forms"],["Channels","channels"],["Reports","reports"],["Reviews","reviews"],["Services","services"],["Subscription","subscription"],["Checkout","checkout"],["Team","team"],["Agency","agency"],["Integrations","integrations"],["User Guide","guide"],["FAQs","faq"],["Cart","cart"]];
+      const tabs = [["Dashboard","dashboard"],["Command Center","command"],["Customers","customers"],["Contact Sources","sources"],["Pipeline","deals"],["Tasks","tasks"],["Timeline","timeline"],["Tickets","tickets"],["Segments","segments"],["Automation","automation"],["Customer Folder","folder"],["AI Assistant","assistant"],["Inbox","inbox"],["Templates","templates"],["Approvals","approvals"],["Lead Forms","forms"],["Reports","reports"],["Reviews","reviews"],["Services","services"],["Subscription","subscription"],["Checkout","checkout"],["Team","team"],["Agency","agency"],["Integrations","integrations"],["User Guide","guide"],["FAQs","faq"],["Cart","cart"]];
       const ov = document.createElement("div"); ov.id = "lmSearch";
       ov.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10000;display:flex;align-items:flex-start;justify-content:center;padding:60px 16px";
       ov.innerHTML = '<div style="background:#fff;border-radius:14px;max-width:480px;width:100%;padding:16px;color:#222"><input id="lmSearchIn" placeholder="🔍 Tab ya feature dhundein..." style="width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:16px"><div id="lmSearchList" style="margin-top:10px;max-height:320px;overflow:auto"></div></div>';
@@ -654,7 +654,7 @@ window.addEventListener("appinstalled", function(){ document.querySelectorAll("[
   })();
 })();
 </script>
-<script>/* CMS v9 double-submit guard: one tap = one action on mutating buttons. */
+<script>/* CMS v12 double-submit guard: one tap = one action on mutating buttons. */
 (function(){var FNS=/^(?:CMS4\.(?:addCustomer|delCustomer|addNote|toggleOptin|addDeal|moveDeal|delDeal|addSegment|delSegment|approveSegment|decide|addForm|addField|delForm|submitForm|addRule|toggleRule|delRule|runRule|addTask|doneTask|snoozeTask|delTask|addTicket|cycleTicket|delTicket|addTimeline|addTemplate|delTemplate|importCsv|confirmImport|cancelImport|mergeDuplicates|recalcScores)|confirmOrder|placeOrder|signIn|signUp|saveKyc|submitReview|registerPartner|loginPartner|sendReply|sendSiReply|saveCustomer|createDeal|createTask|addTicket|addForm|addSegment|addRule|addTemplate|addStage|inviteMember|addClient|addContact|saveContact|createSegment|saveTemplate|decidePost|decideAi|deleteMyAccount|addBusiness|generateApiKey|saveAiKey|testAiKey|saveItem|saveMonthlyReport|selectPlan|joinTeam|saveRecovery|verify2FA|importContacts|saveAsCustomerDeal|createTicketFromChat|assignChat|addInternalNote|removeDuplicates|seedSector|applySector|disconnectChannel|disconnectAiProvider|revokeApiKey|changeRole|removeMember|completeTask|missTask|deleteTask|deleteDeal|deleteCustomer|markWon|markLost|saveDealEdit|closeDealWon|moveDeal|toggleRule|deleteRule|deleteTemplate|deleteStage|resolveTicket|addEntry|addRecordNote|aiSummary|submit|saveBio|publishBio)$/;
 document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("button"):null;if(!b||b.disabled)return;
 var oc=b.getAttribute("onclick")||"";var m=oc.match(/^\s*([A-Za-z_$][\w$.]*)\s*\(/);if(!m||!FNS.test(m[1]))return;

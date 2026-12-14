@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><link rel="manifest" href="/manifest.json?v=cmsv9"><link rel="icon" href="/favicon.ico?v=cmsv9" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v9"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v9"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v9">
+<head><link rel="manifest" href="/manifest.json?v=cmsv12"><link rel="icon" href="/favicon.ico?v=cmsv12" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v12"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v12"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v12">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Inbox — Branleash CMS — Branleash CMS by HiFive Matrix. Customers, pipeline, follow-ups, tickets and reports in your own language.">
@@ -9,11 +9,11 @@
   <meta name="theme-color" content="#0a7d4f">
   
 <title>Inbox — Branleash CMS</title>
-<script src="/lang.js?v=cms9"></script>
-<script src="/conn.js?v=cms9"></script>
-<script src="/media.js?v=cms9"></script>
-<script src="/world-channels.js?v=cms9"></script>
-<script src="/cms.js?v=cms9"></script>
+<script src="/lang.js?v=cms12"></script>
+<script src="/conn.js?v=cms12"></script>
+<script src="/media.js?v=cms12"></script>
+<script src="/world-channels.js?v=cms12"></script>
+<script src="/cms.js?v=cms12"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   * { box-sizing: border-box; }
@@ -164,7 +164,7 @@ button:has(>img[src*="s2/favicons"]) img{width:20px!important;height:20px!import
 h1 img[src*="s2/favicons"],h3 img[src*="s2/favicons"],b img[src*="s2/favicons"]{vertical-align:-4px!important}
 label img[src*="s2/favicons"]{vertical-align:-3px!important}
 </style>
-<style id="cms9-polish">html,body{overflow-x:hidden}img,video{max-width:100%}button:disabled{opacity:.55;cursor:not-allowed}:focus-visible{outline:3px solid #0a7d4f;outline-offset:2px}</style>
+<style id="cms12-polish">html,body{overflow-x:hidden}img,video{max-width:100%}button:disabled{opacity:.55;cursor:not-allowed}:focus-visible{outline:3px solid #0a7d4f;outline-offset:2px}</style>
 </head>
 <body>
 <div class="layout">
@@ -174,7 +174,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <a href="/dashboard.html">🏠 Dashboard</a>
     <a href="/command.html">🎯 Command Center</a>
     <a href="/customers.html">👥 Customers</a>
-    <a href="/contacts.html">👥 Contacts</a>
+    
     <a href="/sources.html">📥 Contact Sources</a>
     <a href="/deals.html">📊 Pipeline</a>
     <a href="/tasks.html">✅ Tasks</a>
@@ -185,11 +185,11 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <a href="/folder.html">📁 Customer Folder</a>
     <a href="/assistant.html">🤖 AI Assistant</a>
     <a href="/inbox.html" class="active">💬 Inbox</a>
-    <a href="/social_inbox.html">💬 Social Inbox</a>
+    
     <a href="/templates.html">📝 Templates</a>
     <a href="/approvals.html">✅ Approvals</a>
     <a href="/forms.html">📝 Lead Forms</a>
-    <a href="/channels.html">📈 Channels</a>
+    
     <a href="/reports.html">📊 Reports</a>
     <a href="/reviews.html">⭐ Reviews</a>
     <a href="/services.html">🛒 Services</a>
@@ -200,7 +200,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <a href="/integrations.html">🔌 Integrations</a>
     <a href="/guide.html">📖 User Guide</a>
     <a href="/faq.html">❓ FAQs</a>
-    <button class="logout" onclick="logout()" data-i18n="logout">Logout</button>
+    <button type="button" class="logout" onclick="logout()" data-i18n="logout">Logout</button>
   </div>
 
 
@@ -215,19 +215,19 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
       <div class="stat"><b id="sUnassigned">0</b><span data-i18n="cms_stat_unassigned">Unassigned</span></div>
     </div>
 
-    <button class="refreshbtn" onclick="loadInbox()" data-i18n="refresh">🔄 Refresh</button>
+    <button type="button" class="refreshbtn" onclick="loadInbox()" data-i18n="refresh">🔄 Refresh</button>
 
     <div class="panel">
       <h3 data-i18n="cms_assign_bar">👥 Assignment &amp; Lead Capture</h3>
       <div class="toolrow">
-        <select id="assignSel" style="flex:1;"><option value="">— Assign this chat to —</option></select>
-        <select id="assignStatus" style="flex:1;"><option value="open">Open</option><option value="in_progress">In progress</option><option value="resolved">Resolved</option></select>
-        <button class="toolbtn" onclick="assignChat()" data-i18n="cms_assign">Assign</button>
+        <select id="assignSel" style="flex:1;" aria-label="assign Sel"><option value="">— Assign this chat to —</option></select>
+        <select id="assignStatus" style="flex:1;" aria-label="assign Status"><option value="open">Open</option><option value="in_progress">In progress</option><option value="resolved">Resolved</option></select>
+        <button type="button" class="toolbtn" onclick="assignChat()" data-i18n="cms_assign">Assign</button>
       </div>
       <div class="toolrow">
-        <button class="toolbtn" onclick="saveAsCustomerDeal()" data-i18n="cms_save_lead">➕ Save chat as customer + deal</button>
-        <button class="toolbtn" onclick="createTicketFromChat()" data-i18n="cms_create_ticket">🎫 Create ticket</button>
-        <button class="toolbtn" onclick="aiDraftReply()" data-i18n="cms_ai_draft">🤖 AI draft reply</button>
+        <button type="button" class="toolbtn" onclick="saveAsCustomerDeal()" data-i18n="cms_save_lead">➕ Save chat as customer + deal</button>
+        <button type="button" class="toolbtn" onclick="createTicketFromChat()" data-i18n="cms_create_ticket">🎫 Create ticket</button>
+        <button type="button" class="toolbtn" onclick="aiDraftReply()" data-i18n="cms_ai_draft">🤖 AI draft reply</button>
       </div>
       <p class="meta" data-i18n="cms_inbox_hint">Every reply is written onto the customer timeline automatically. The 24-hour WhatsApp window is shown on each chat — replies inside it send freely, after it only a template can go.</p>
       <div id="aiDraftBox" style="margin-top:10px;"></div>
@@ -246,7 +246,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
         <div class="replyrow">
           <input id="replyText" placeholder="Type a reply..." data-i18n-ph="ph_reply" onkeydown="if(event.key==='Enter') sendReply()">
           <button type="button" class="varbtn" onclick="LM_listen(document.getElementById('replyText'))">🎙️</button>
-          <button onclick="sendReply()" data-i18n="send">Send</button>
+          <button type="button" onclick="sendReply()" data-i18n="send">Send</button>
         </div>
         <div class="note">💡 Live customer replies appear here after your WhatsApp number is connected. Replies you type now are queued.</div>
       </div>
@@ -259,7 +259,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
         <h3 style="color:#0a7d4f;margin-top:16px;" data-i18n="cms_internal_notes">📝 Internal Notes</h3>
         <div id="internalNotes"><div class="empty">No internal notes yet.</div></div>
         <input id="noteText" placeholder="Add an internal note (only your team sees it)" data-i18n-ph="cms_ph_note" style="margin-top:8px;">
-        <button class="mainbtn" onclick="addInternalNote()" data-i18n="cms_add_note">Add Note</button>
+        <button type="button" class="mainbtn" onclick="addInternalNote()" data-i18n="cms_add_note">Add Note</button>
       </div>
     </div>
 
@@ -549,10 +549,10 @@ async function aiDraftReply(){
     if (res.ok){
       const j = await res.json();
       const txt = j.text || j.draft || j.result || "";
-      if (txt){ box.innerHTML = '<div class="contact"><b>🤖 AI Draft</b><div class="meta">' + esc(txt) + '</div><div class="toolrow"><button class="toolbtn" onclick="useDraft(this)">Use this reply</button></div></div>'; box.dataset.draft = txt; return; }
+      if (txt){ box.innerHTML = '<div class="contact"><b>🤖 AI Draft</b><div class="meta">' + esc(txt) + '</div><div class="toolrow"><button type="button" class="toolbtn" onclick="useDraft(this)">Use this reply</button></div></div>'; box.dataset.draft = txt; return; }
     }
   } catch(e){}
-  box.innerHTML = '<div class="contact"><b>🤖 AI Draft</b><div class="meta">Hi ' + esc(c.name || "") + ', thanks for your message — we will get back to you shortly with the details.</div><div class="toolrow"><button class="toolbtn" onclick="useDraft(this)">Use this reply</button></div></div>';
+  box.innerHTML = '<div class="contact"><b>🤖 AI Draft</b><div class="meta">Hi ' + esc(c.name || "") + ', thanks for your message — we will get back to you shortly with the details.</div><div class="toolrow"><button type="button" class="toolbtn" onclick="useDraft(this)">Use this reply</button></div></div>';
   box.dataset.draft = "Hi " + (c.name || "") + ", thanks for your message — we will get back to you shortly with the details.";
 }
 function useDraft(btn){
@@ -564,6 +564,11 @@ async function sendReply(){
   if (!selectedContactId){ say("Select a chat first."); return; }
   const text = document.getElementById("replyText").value.trim();
   if (!text){ say("Type a reply first."); return; }
+  const _c = contactById(selectedContactId);
+  if (!_c || !_c.opt_in){ say("No opt-in for this customer — reply not queued. Messaging needs their permission first."); return; }
+  const _in = myMessages.filter(m => m.contact_id === selectedContactId && (m.direction || "out") === "in");
+  const _lastIn = _in.length ? new Date(_in[_in.length - 1].created_at).getTime() : 0;
+  if (!_lastIn || Date.now() - _lastIn > 24 * 3600000){ say("24-hour window is closed — only an approved template can go now. Reply not queued."); return; }
   const { error } = await sb.from("messages").insert([{
     contact_id: selectedContactId,
     channel: "whatsapp",
@@ -574,7 +579,7 @@ async function sendReply(){
   if (error){ say("Error: " + error.message); return; }
   const c = contactById(selectedContactId);
   const cms = c ? findCmsByPhone(c.phone) : null;
-  if (cms) await logActivity(cms.id, null, "message", "whatsapp", "Reply sent: " + text.slice(0, 120), text, { direction: "out" });
+  if (cms) await logActivity(cms.id, null, "message", "whatsapp", "Reply queued (not sent yet): " + text.slice(0, 120), text, { direction: "out" });
   document.getElementById("replyText").value = "";
   document.getElementById("aiDraftBox").innerHTML = "";
   say("Reply queued! ✅ (Will send when WhatsApp connects)");
@@ -643,7 +648,7 @@ loadInbox();
   }catch(e){}
 })();
 </script>
-<script src="/support.js?v=cms9"></script>
+<script src="/support.js?v=cms12"></script>
 <script>
 // PWA: register service worker + Install App button
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("/sw.js").catch(function(){}); }
@@ -677,7 +682,7 @@ window.addEventListener("appinstalled", function(){ document.querySelectorAll("[
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){
       e.preventDefault();
       if (document.getElementById("lmSearch")) return;
-      const tabs = [["Dashboard","dashboard"],["Command Center","command"],["Customers","customers"],["Contacts","contacts"],["Contact Sources","sources"],["Pipeline","deals"],["Tasks","tasks"],["Timeline","timeline"],["Tickets","tickets"],["Segments","segments"],["Automation","automation"],["Customer Folder","folder"],["AI Assistant","assistant"],["Inbox","inbox"],["Social Inbox","social_inbox"],["Templates","templates"],["Approvals","approvals"],["Lead Forms","forms"],["Channels","channels"],["Reports","reports"],["Reviews","reviews"],["Services","services"],["Subscription","subscription"],["Checkout","checkout"],["Team","team"],["Agency","agency"],["Integrations","integrations"],["User Guide","guide"],["FAQs","faq"],["Cart","cart"]];
+      const tabs = [["Dashboard","dashboard"],["Command Center","command"],["Customers","customers"],["Contact Sources","sources"],["Pipeline","deals"],["Tasks","tasks"],["Timeline","timeline"],["Tickets","tickets"],["Segments","segments"],["Automation","automation"],["Customer Folder","folder"],["AI Assistant","assistant"],["Inbox","inbox"],["Templates","templates"],["Approvals","approvals"],["Lead Forms","forms"],["Reports","reports"],["Reviews","reviews"],["Services","services"],["Subscription","subscription"],["Checkout","checkout"],["Team","team"],["Agency","agency"],["Integrations","integrations"],["User Guide","guide"],["FAQs","faq"],["Cart","cart"]];
       const ov = document.createElement("div"); ov.id = "lmSearch";
       ov.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10000;display:flex;align-items:flex-start;justify-content:center;padding:60px 16px";
       ov.innerHTML = '<div style="background:#fff;border-radius:14px;max-width:480px;width:100%;padding:16px;color:#222"><input id="lmSearchIn" placeholder="🔍 Tab ya feature dhundein..." style="width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:16px"><div id="lmSearchList" style="margin-top:10px;max-height:320px;overflow:auto"></div></div>';
@@ -743,7 +748,7 @@ window.addEventListener("appinstalled", function(){ document.querySelectorAll("[
   })();
 })();
 </script>
-<script>/* CMS v9 double-submit guard: one tap = one action on mutating buttons. */
+<script>/* CMS v12 double-submit guard: one tap = one action on mutating buttons. */
 (function(){var FNS=/^(?:CMS4\.(?:addCustomer|delCustomer|addNote|toggleOptin|addDeal|moveDeal|delDeal|addSegment|delSegment|approveSegment|decide|addForm|addField|delForm|submitForm|addRule|toggleRule|delRule|runRule|addTask|doneTask|snoozeTask|delTask|addTicket|cycleTicket|delTicket|addTimeline|addTemplate|delTemplate|importCsv|confirmImport|cancelImport|mergeDuplicates|recalcScores)|confirmOrder|placeOrder|signIn|signUp|saveKyc|submitReview|registerPartner|loginPartner|sendReply|sendSiReply|saveCustomer|createDeal|createTask|addTicket|addForm|addSegment|addRule|addTemplate|addStage|inviteMember|addClient|addContact|saveContact|createSegment|saveTemplate|decidePost|decideAi|deleteMyAccount|addBusiness|generateApiKey|saveAiKey|testAiKey|saveItem|saveMonthlyReport|selectPlan|joinTeam|saveRecovery|verify2FA|importContacts|saveAsCustomerDeal|createTicketFromChat|assignChat|addInternalNote|removeDuplicates|seedSector|applySector|disconnectChannel|disconnectAiProvider|revokeApiKey|changeRole|removeMember|completeTask|missTask|deleteTask|deleteDeal|deleteCustomer|markWon|markLost|saveDealEdit|closeDealWon|moveDeal|toggleRule|deleteRule|deleteTemplate|deleteStage|resolveTicket|addEntry|addRecordNote|aiSummary|submit|saveBio|publishBio)$/;
 document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("button"):null;if(!b||b.disabled)return;
 var oc=b.getAttribute("onclick")||"";var m=oc.match(/^\s*([A-Za-z_$][\w$.]*)\s*\(/);if(!m||!FNS.test(m[1]))return;

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><link rel="manifest" href="/manifest.json?v=cmsv9"><link rel="icon" href="/favicon.ico?v=cmsv9" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v9"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v9"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v9">
+<head><link rel="manifest" href="/manifest.json?v=cmsv12"><link rel="icon" href="/favicon.ico?v=cmsv12" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v12"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v12"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v12">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Choose Your Plan — Branleash CMS — Branleash CMS by HiFive Matrix. Customers, pipeline, follow-ups, tickets and reports in your own language.">
@@ -137,15 +137,17 @@ button:has(>img[src*="s2/favicons"]) img{width:20px!important;height:20px!import
 h1 img[src*="s2/favicons"],h3 img[src*="s2/favicons"],b img[src*="s2/favicons"]{vertical-align:-4px!important}
 label img[src*="s2/favicons"]{vertical-align:-3px!important}
 </style>
-<script src="/conn.js?v=cms9"></script>
-<script src="/media.js?v=cms9"></script>
-<script src="/world-channels.js?v=cms9"></script>
-<script src="/cms.js?v=cms9"></script>
-<style id="cms9-polish">html,body{overflow-x:hidden}img,video{max-width:100%}button:disabled{opacity:.55;cursor:not-allowed}:focus-visible{outline:3px solid #0a7d4f;outline-offset:2px}</style>
+<script src="/conn.js?v=cms12"></script>
+<script src="/media.js?v=cms12"></script>
+<script src="/world-channels.js?v=cms12"></script>
+<script src="/cms.js?v=cms12"></script>
+<style id="cms12-polish">html,body{overflow-x:hidden}img,video{max-width:100%}button:disabled{opacity:.55;cursor:not-allowed}:focus-visible{outline:3px solid #0a7d4f;outline-offset:2px}</style>
 </head>
 <body>
+<p style="background:#fff8e1;border:1px solid #f57f17;border-radius:12px;padding:12px 16px;margin:14px auto;max-width:980px;color:#5d4037;font-weight:600">Coming Soon: live WhatsApp, Email and SMS sending, payments, public form links, server automation and cloud sync. Opt-in only — full calculation and your approval before any send or spend.</p>
+
 <div class="topbar">
-  <b>📣 Marketing Outreach</b>
+  <b>👥 Customer Management</b>
   <span><a href="/dashboard.html">← Dashboard</a> &nbsp;|&nbsp; <a href="/index.html">Home</a></span>
 </div>
 
@@ -155,8 +157,8 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
   <div id="promoBanner" style="display:none;background:linear-gradient(135deg,#fff3cd,#ffe69c);border:2px solid #f5a623;border-radius:12px;padding:14px 18px;margin:14px 0;text-align:center;font-size:16px;font-weight:bold;color:#7a5b00;"></div>
 
   <div class="toggle">
-    <button id="btnMonthly" class="on" onclick="setBilling('monthly')">Monthly</button>
-    <button id="btnYearly" onclick="setBilling('yearly')">Yearly</button>
+    <button type="button" id="btnMonthly" class="on" onclick="setBilling('monthly')">Monthly</button>
+    <button type="button" id="btnYearly" onclick="setBilling('yearly')">Yearly</button>
   </div>
   <p class="save-note" id="saveNote" style="display:none">🎉 You save <span id="savePct">20%</span> with yearly billing!</p>
 
@@ -166,20 +168,20 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
       <h2>Base</h2>
       <div class="price">$<span id="priceBase">72</span><span id="perBase">/mo</span></div>
       <div class="per" id="perBaseNote">billed monthly</div>
-      <p class="desc">For small businesses starting with WhatsApp, Email &amp; SMS marketing.</p>
+      <p class="desc">For small businesses keeping every customer, deal and follow-up in one place.</p>
       <ul id="featsBase">
-        <li>WhatsApp + Email + SMS campaigns (broadcasts ON)</li>
-        <li>Contacts + Free Data Cleaning</li>
-        <li>Scheduling, Pause / Resume, No-repeat protection</li>
-        <li>3-Panel Inbox + ROI Reports</li>
+        <li>Customer 360 + consent (opt-in proof)</li>
+        <li>Pipeline + weighted forecast</li>
+        <li>Follow-up tasks + reminders + snooze</li>
+        <li>Tickets + SLA, timeline, reports + CSV</li>
         <li>15 languages (incl. Urdu, Arabic, RTL)</li>
-        <li>Basic AI Composer (spelling, voice, compressor)</li>
-        <li>3 team seats included</li>
-        <li class="no">AI Campaign Designer</li>
-        <li class="no">24/7 AI Chatbot &amp; AI Sales Agent</li>
-        <li class="no">Automation / Drip campaigns</li>
+        <li>Global search + duplicate check</li>
+        <li>Unlimited team users included</li>
+        <li class="no">Segments + lead scoring</li>
+        <li class="no">Automation rules</li>
+        <li class="no">Connect Your AI</li>
       </ul>
-      <button class="btn ghost" onclick="selectPlan('base')">Choose Base</button>
+      <button type="button" class="btn ghost" onclick="selectPlan('base')">Choose Base</button>
     </div>
 
     <!-- ADVANCE -->
@@ -188,18 +190,18 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
       <h2>Advance</h2>
       <div class="price">$<span id="priceAdvance">149</span><span id="perAdvance">/mo</span></div>
       <div class="per" id="perAdvanceNote">billed monthly</div>
-      <p class="desc">For growing businesses that want smarter targeting + team + AI planning.</p>
+      <p class="desc">For growing businesses that want scoring, segments and clean customer data.</p>
       <ul id="featsAdvance">
         <li>Everything in Base</li>
-        <li>Customer Segmentation + Personalised messages {name}</li>
-        <li>Team Accounts (sub logins + roles)</li>
-        <li>Template Management + Per-Channel Dashboards</li>
-        <li>🤖 AI Campaign Designer (full 3-month plan)</li>
-        <li>5 team seats included</li>
-        <li class="no">24/7 AI Chatbot &amp; AI Sales Agent</li>
-        <li class="no">Automation / Drip campaigns</li>
+        <li>Segments + explainable lead scoring</li>
+        <li>Lead forms + message templates</li>
+        <li>Import preview, duplicate merge, consent record</li>
+        <li>Forecast by stage + closing-this-month</li>
+        <li>Unlimited team users included</li>
+        <li class="no">Automation rules</li>
+        <li class="no">Connect Your AI</li>
       </ul>
-      <button class="btn" onclick="selectPlan('advance')">Choose Advance</button>
+      <button type="button" class="btn" onclick="selectPlan('advance')">Choose Advance</button>
     </div>
 
     <!-- PRO -->
@@ -207,18 +209,18 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
       <h2>Pro</h2>
       <div class="price">$<span id="pricePro">199</span><span id="perPro">/mo</span></div>
       <div class="per" id="perProNote">billed monthly</div>
-      <p class="desc">For serious sellers — full AI team that replies, qualifies &amp; follows up.</p>
+      <p class="desc">For serious teams — automation with approval, and your own AI connected.</p>
       <ul id="featsPro">
         <li>Everything in Advance</li>
-        <li>🤖 24/7 AI Chatbot (in your customer's language)</li>
-        <li>🤖 AI Sales Agent + Lead Qualification</li>
-        <li>🤖 Inbox auto-replies</li>
-        <li>Automation / Drip campaigns / Auto follow-ups</li>
-        <li>API + Webhooks</li>
-        <li>10 team seats included</li>
+        <li>Automation rules — approval before any send or spend</li>
+        <li>Connect Your AI (your key, your bill)</li>
+        <li>Branleash AI included with your software</li>
+        <li>Server 24/7 runner: Coming Soon</li>
+        <li>API + Webhooks: Coming Soon</li>
+        <li>Unlimited team users included</li>
         <li>Priority support</li>
       </ul>
-      <button class="btn ghost" onclick="selectPlan('pro')">Choose Pro</button>
+      <button type="button" class="btn ghost" onclick="selectPlan('pro')">Choose Pro</button>
     </div>
   </div>
 
@@ -226,7 +228,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
   <div style="background:#fff;border-radius:14px;padding:20px;margin:18px 0;"><h3 style="margin-top:0;">📊 Compare Plans</h3><div id="compareBox" style="overflow-x:auto;"></div></div>
   <div class="trial">
     <b>🎁 14-Day Free Trial on every plan</b><br>
-    Limited features in trial · Card required · Broadcast locked · Small test-message cap.<br>
+    Limited features in trial · Card required · Sending locked in trial · Trial is given once.<br>
     After trial, your selected plan starts. Cancel anytime.
   </div>
 
@@ -262,11 +264,11 @@ async function loadPrices() {
       if (r.key === 'promo_discount_percent') promoPct = parseFloat(r.value) || 0;
       if (r.key === 'promo_coupon') promoCode = (r.value || '').trim();
       if (r.key === 'popular_pack' && r.value){ const btn = document.querySelector('button[onclick="selectPlan(\'' + r.value + '\')"]'); if (btn){ const card = btn.closest('.card'); card.style.position = 'relative'; const badge = document.createElement('span'); badge.textContent = '⭐ MOST POPULAR'; badge.style.cssText = 'position:absolute;top:-12px;right:14px;background:#f5a623;color:#fff;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:800;'; card.appendChild(badge); } }
-      if (r.key.indexOf('old_price_') === 0 && parseFloat(r.value) > 0){ const t = r.key.replace('old_price_',''); const span = document.getElementById('price' + t.charAt(0).toUpperCase() + t.slice(1)); if (span) span.insertAdjacentHTML('beforebegin', '<s style="color:#999;font-size:16px;">$' + r.value + '</s> '); }
+      if (r.key.indexOf('old_price_') === 0 && parseFloat(r.value) > 0){ const t = r.key.replace('old_price_',''); const span = document.getElementById('price' + t.charAt(0).toUpperCase() + t.slice(1)); if (span) span.insertAdjacentHTML('beforebegin', '<s style="color:#999;font-size:16px;">$' + parseFloat(r.value).toFixed(2) + '</s> '); }
       if (r.key === 'offer_text') window._offerText = r.value;
       if (r.key === 'offer_end') window._offerEnd = r.value;
       if (r.key === 'popular_pack' && r.value){ const btn = document.querySelector('button[onclick="selectPlan(\'' + r.value + '\')"]'); if (btn){ const card = btn.closest('.card'); card.style.position = 'relative'; const badge = document.createElement('span'); badge.textContent = '⭐ MOST POPULAR'; badge.style.cssText = 'position:absolute;top:-12px;right:14px;background:#f5a623;color:#fff;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:800;'; card.appendChild(badge); } }
-      if (r.key.indexOf('old_price_') === 0 && parseFloat(r.value) > 0){ const t = r.key.replace('old_price_',''); const span = document.getElementById('price' + t.charAt(0).toUpperCase() + t.slice(1)); if (span) span.insertAdjacentHTML('beforebegin', '<s style="color:#999;font-size:16px;">$' + r.value + '</s> '); }
+      if (r.key.indexOf('old_price_') === 0 && parseFloat(r.value) > 0){ const t = r.key.replace('old_price_',''); const span = document.getElementById('price' + t.charAt(0).toUpperCase() + t.slice(1)); if (span) span.insertAdjacentHTML('beforebegin', '<s style="color:#999;font-size:16px;">$' + parseFloat(r.value).toFixed(2) + '</s> '); }
       if (r.key === 'offer_text') window._offerText = r.value;
       if (r.key === 'offer_end') window._offerEnd = r.value;
       if (r.key === 'hidden_items'){ try { const hidden = JSON.parse(r.value) || []; ['base','advance','pro'].forEach(t => { if (hidden.includes(t)){ const btn = document.querySelector('button[onclick="selectPlan(\'' + t + '\')"]'); if (btn) btn.closest('.card').style.display = 'none'; } }); } catch(e) {} }
@@ -336,8 +338,8 @@ async function selectPlan(tier) {
   const { data: { session } } = await sb.auth.getSession();
   if (!session) { msg.textContent = 'Please Sign In first, then choose a plan.'; return; }
   const { data: biz0 } = await sb.from('businesses').select('trial_started_at').eq('auth_user_id', session.user.id).maybeSingle();
-  const upd0 = { plan_tier: tier, plan_choice: billing, plan: 'trial' };
-  if (!biz0 || !biz0.trial_started_at) upd0.trial_started_at = new Date().toISOString();
+  const upd0 = { plan_tier: tier, plan_choice: billing };
+  if (!biz0 || !biz0.trial_started_at) { upd0.plan = 'trial'; upd0.trial_started_at = new Date().toISOString(); }
   const { error } = await sb.from('businesses')
     .update(upd0)
     .eq('auth_user_id', session.user.id);
@@ -421,7 +423,7 @@ loadReviews();
   }catch(e){}
 })();
 </script>
-<script src="/support.js?v=cms9"></script>
+<script src="/support.js?v=cms12"></script>
 <script>
 // PWA: register service worker + Install App button
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("/sw.js").catch(function(){}); }
@@ -450,7 +452,7 @@ window.addEventListener("appinstalled", function(){ document.querySelectorAll("[
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){
       e.preventDefault();
       if (document.getElementById("lmSearch")) return;
-      const tabs = [["Dashboard","dashboard"],["Command Center","command"],["Customers","customers"],["Contacts","contacts"],["Contact Sources","sources"],["Pipeline","deals"],["Tasks","tasks"],["Timeline","timeline"],["Tickets","tickets"],["Segments","segments"],["Automation","automation"],["Customer Folder","folder"],["AI Assistant","assistant"],["Inbox","inbox"],["Social Inbox","social_inbox"],["Templates","templates"],["Approvals","approvals"],["Lead Forms","forms"],["Channels","channels"],["Reports","reports"],["Reviews","reviews"],["Services","services"],["Subscription","subscription"],["Checkout","checkout"],["Team","team"],["Agency","agency"],["Integrations","integrations"],["User Guide","guide"],["FAQs","faq"],["Cart","cart"]];
+      const tabs = [["Dashboard","dashboard"],["Command Center","command"],["Customers","customers"],["Contact Sources","sources"],["Pipeline","deals"],["Tasks","tasks"],["Timeline","timeline"],["Tickets","tickets"],["Segments","segments"],["Automation","automation"],["Customer Folder","folder"],["AI Assistant","assistant"],["Inbox","inbox"],["Templates","templates"],["Approvals","approvals"],["Lead Forms","forms"],["Reports","reports"],["Reviews","reviews"],["Services","services"],["Subscription","subscription"],["Checkout","checkout"],["Team","team"],["Agency","agency"],["Integrations","integrations"],["User Guide","guide"],["FAQs","faq"],["Cart","cart"]];
       const ov = document.createElement("div"); ov.id = "lmSearch";
       ov.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10000;display:flex;align-items:flex-start;justify-content:center;padding:60px 16px";
       ov.innerHTML = '<div style="background:#fff;border-radius:14px;max-width:480px;width:100%;padding:16px;color:#222"><input id="lmSearchIn" placeholder="🔍 Tab ya feature dhundein..." style="width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:16px"><div id="lmSearchList" style="margin-top:10px;max-height:320px;overflow:auto"></div></div>';
@@ -516,8 +518,8 @@ window.addEventListener("appinstalled", function(){ document.querySelectorAll("[
   })();
 })();
 </script>
-<script src="lang.js?v=cms9"></script>
-<script>/* CMS v9 double-submit guard: one tap = one action on mutating buttons. */
+<script src="lang.js?v=cms12"></script>
+<script>/* CMS v12 double-submit guard: one tap = one action on mutating buttons. */
 (function(){var FNS=/^(?:CMS4\.(?:addCustomer|delCustomer|addNote|toggleOptin|addDeal|moveDeal|delDeal|addSegment|delSegment|approveSegment|decide|addForm|addField|delForm|submitForm|addRule|toggleRule|delRule|runRule|addTask|doneTask|snoozeTask|delTask|addTicket|cycleTicket|delTicket|addTimeline|addTemplate|delTemplate|importCsv|confirmImport|cancelImport|mergeDuplicates|recalcScores)|confirmOrder|placeOrder|signIn|signUp|saveKyc|submitReview|registerPartner|loginPartner|sendReply|sendSiReply|saveCustomer|createDeal|createTask|addTicket|addForm|addSegment|addRule|addTemplate|addStage|inviteMember|addClient|addContact|saveContact|createSegment|saveTemplate|decidePost|decideAi|deleteMyAccount|addBusiness|generateApiKey|saveAiKey|testAiKey|saveItem|saveMonthlyReport|selectPlan|joinTeam|saveRecovery|verify2FA|importContacts|saveAsCustomerDeal|createTicketFromChat|assignChat|addInternalNote|removeDuplicates|seedSector|applySector|disconnectChannel|disconnectAiProvider|revokeApiKey|changeRole|removeMember|completeTask|missTask|deleteTask|deleteDeal|deleteCustomer|markWon|markLost|saveDealEdit|closeDealWon|moveDeal|toggleRule|deleteRule|deleteTemplate|deleteStage|resolveTicket|addEntry|addRecordNote|aiSummary|submit|saveBio|publishBio)$/;
 document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("button"):null;if(!b||b.disabled)return;
 var oc=b.getAttribute("onclick")||"";var m=oc.match(/^\s*([A-Za-z_$][\w$.]*)\s*\(/);if(!m||!FNS.test(m[1]))return;

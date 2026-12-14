@@ -1,18 +1,28 @@
 
 /* Branleash One-Window Hub — links SCMS, SCCMS, GADMS, BMS, CMS.
-   Per-software subscription gating: jis software ki subscription, wahi khulega.
+   Per-software subscription gating: only the subscribed software opens.
    One account: same Supabase login + same business in every app.
    Browser security: sign in once per app the first time; no token is ever put in a URL. */
 (function(){
 "use strict";
-var APPS={"SCMS": {"name": "SCMS \u2014 Social & Marketing", "url": "https://marketing-outreach-lac.vercel.app"}, "SCCMS": {"name": "SCCMS \u2014 Content Creation", "url": "https://sccms-one.vercel.app"}, "GADMS": {"name": "GADMS \u2014 Game & App", "url": "https://gadms.vercel.app"}, "BMS": {"name": "BMS \u2014 Business Management", "url": "https://bms-locmedic.vercel.app"}, "CMS": {"name": "CMS \u2014 Customer Management", "url": "https://cms-locmedic.vercel.app"}};
+var APPS={"SCMS": {"name": "SCMS \u2014 Social & Marketing", "url": "https://marketing-outreach-lac.vercel.app"}, "SCCMS": {"name": "SCCMS \u2014 Content Creation", "url": "https://sccms-one.vercel.app"}, "GADMS": {"name": "GADMS \u2014 Game & App", "url": "https://gadms.vercel.app"}, "BMS": {"name": "BMS \u2014 Business Management", "url": "https://bms-one-delta.vercel.app"}, "CMS": {"name": "CMS \u2014 Customer Management", "url": "https://cms-sigma-indol.vercel.app"}};
 var SB_URL="https://knobvpnvbvdgogkmldby.supabase.co";
 var SB_KEY="sb_publishable_X6wRW5Z4zvMg-bndKplOcA_s9CcRtIa";
 var THIS_APP="CMS";
 function curApp(){return THIS_APP;}
-function appUrl(k){try{return localStorage.getItem("branleash_url_"+k)||APPS[k].url;}catch(e){return APPS[k].url;}}
+function validAppUrl(u){try{var x=new URL(u);return x.protocol==="https:"&&!/^(bms|cms)-locmedic\.vercel\.app$/i.test(x.hostname)?x.origin:null;}catch(e){return null;}}
+function appUrl(k){
+ try{
+  var stored=localStorage.getItem("branleash_url_"+k);
+  var v=validAppUrl(stored);
+  if(stored&&(!v||Object.keys(APPS).some(function(x){return x!==k&&APPS[x].url===v;}))){
+   localStorage.removeItem("branleash_url_"+k); return APPS[k].url;
+  }
+  return v||APPS[k].url;
+ }catch(e){return APPS[k].url;}
+}
 window.BranleashHub={apps:APPS,current:curApp,url:appUrl,
- setUrl:function(k,u){localStorage.setItem("branleash_url_"+k,u);},
+ setUrl:function(k,u){var v=validAppUrl(u);if(!v)throw new Error("Use a valid https:// address.");localStorage.setItem("branleash_url_"+k,v);},
  flows:[
   ["SCCMS","SCMS","Finished post / video / design -> publish on chosen channels & dates (approval first)"],
   ["SCCMS","GADMS","Graphics, characters, trailer & screenshots -> use inside game / app"],
@@ -63,7 +73,7 @@ window.BranleashHub.setStatus=async function(id,status){
    Fail-open: SQL/table na ho ya network error ho to koi lock nahi lagta
    (console warn) — SQL run hone se pehle koi bahar lock nahi hoga. */
 var OWNER_EMAIL="syedausaf1991@gmail.com";
-var PUBLIC_PAGES={"":1,"index":1,"login":1,"subscription":1,"checkout":1,"hub":1,"guide":1,"faq":1,"terms":1,"reset-password":1,"partner":1,"bio":1};
+var PUBLIC_PAGES={"":1,"index":1,"login":1,"subscription":1,"checkout":1,"hub":1,"guide":1,"faq":1,"terms":1,"reset-password":1,"partner":1,"bio":1,"status":1,"services":1,"cart":1,"reviews":1,"contacts":1,"channels":1,"social_inbox":1};
 function pageName(){var p=(location.pathname.split("/").pop()||"");return p.replace(/\.html$/i,"").toLowerCase();}
 function isPublicPage(){return !!PUBLIC_PAGES[pageName()];}
 function allApps(value){var o={};Object.keys(APPS).forEach(function(k){o[k]=value;});return o;}
@@ -98,7 +108,9 @@ function subscriptionState(){
     if((row.status==="trial"||row.status==="active")&&(!row.expires_at||new Date(row.expires_at).getTime()>now))sub[row.app]=true;
   });
   var legacy=false;
-  if(!rows.length&&(biz.trial_started_at||(biz.plan&&String(biz.plan).toLowerCase()!=="none"))){sub.SCMS=true;legacy=true;}
+  var trialLive=biz.trial_started_at&&(Date.now()-new Date(biz.trial_started_at).getTime()<14*24*60*60*1000);
+  var planLive=biz.plan&&["active","paid","pro","advance","base"].indexOf(String(biz.plan).toLowerCase())>-1;
+  if(!rows.length&&(trialLive||planLive)){sub.SCMS=true;legacy=true;}
   return{ok:true,signedIn:true,owner:false,business:biz,rows:rows,subscribed:sub,legacy:legacy,noBusiness:false};
  })();
  _subPromise=Promise.race([work,new Promise(function(_,rej){setTimeout(function(){rej(new Error("subscription check timed out"));},8000);})])
@@ -131,9 +143,9 @@ function applyGating(state){
  if(note){
   if(!state.ok)note.textContent="Subscription check is not connected yet, so nothing is locked. Owner: run branleash-link-subscription-v1.sql once in Supabase.";
   else if(state.owner)note.textContent="Owner account — all five softwares are open for you.";
-  else if(!state.signedIn)note.textContent="Sign in with your Branleash account to see your softwares. Jis software ki subscription hai, wahi khulega; baaki lock + Subscribe button dikhenge.";
-  else if(state.legacy)note.textContent="Your existing SCMS subscription is recognised. Baaki softwares ke liye unki apni subscription chahiye — lock wale card par Subscribe dabayein.";
-  else note.textContent="Jis software ki subscription hai, wahi khulega. Baaki softwares lock hain — unke card par Subscribe dabakar usi software ki subscription lein.";
+  else if(!state.signedIn)note.textContent="Sign in with your Branleash account to see your softwares. Only the software in your subscription opens; the rest show Locked with Subscribe.";
+  else if(state.legacy)note.textContent="Your existing SCMS subscription is recognised. Every other software needs its own subscription — tap Subscribe on its Locked card.";
+  else note.textContent="Only the software in your subscription opens. The rest are Locked — tap Subscribe on a card to subscribe to that software.";
  }
 }
 function showLockOverlay(){
@@ -145,7 +157,7 @@ function showLockOverlay(){
  o.innerHTML='<div style="background:#fff;color:#14201a;max-width:460px;width:100%;border-radius:18px;padding:26px;box-shadow:0 24px 60px rgba(0,0,0,.35);text-align:center">'
   +'<div style="font-size:42px">🔒</div>'
   +'<h2 style="margin:8px 0">'+cur+' subscription needed</h2>'
-  +'<p style="color:#5a6b62;line-height:1.55">This software is not in your subscription yet. Jis software ki subscription hai, wahi khulega — '+cur+' ke liye iski apni subscription lein. Your other subscribed softwares stay open from the Hub.</p>'
+  +'<p style="color:#5a6b62;line-height:1.55">This software is not in your subscription yet. Only the software in your subscription opens — subscribe to '+cur+' to open it. Your other subscribed softwares stay open from the Hub.</p>'
   +'<a href="/subscription.html" style="display:block;background:#0a7d4f;color:#fff;padding:13px;border-radius:12px;text-decoration:none;font-weight:800;margin:14px 0 10px">Subscribe to '+cur+'</a>'
   +'<a href="/hub.html" style="display:block;border:1px solid #cbd8d0;color:#14201a;padding:12px;border-radius:12px;text-decoration:none;font-weight:700">Open Hub — my softwares</a>'
   +'</div>';
@@ -181,6 +193,7 @@ function mount(){
    var here=k===cur;
    html+='<a data-bh-app="'+k+'" href="'+(here?"/hub.html":appUrl(k)+"/hub.html")+'" '+(here?'':'target="_blank" rel="noopener"')+' style="display:flex;justify-content:space-between;gap:8px;padding:10px 12px;margin:6px 0;border:1px solid '+(here?'#0a7d4f':'#e2eae5')+';border-radius:12px;text-decoration:none;color:#14201a;background:'+(here?'#eaf6f0':'#fff')+'"><span><b>'+k+'</b><br><small style="color:#5a6b62">'+APPS[k].name.split("—")[1]+'</small></span><span data-bh-state>'+(here?'● Here':'Open ↗')+'</span></a>';
  });
+ html+='<a href="https://branleash-ai.vercel.app" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:10px;border:2px solid #0a7d4f;color:#0a7d4f;padding:11px;border-radius:12px;text-decoration:none;font-weight:700">Branleash AI — included with your software</a>';
  html+='<a href="/hub.html" style="display:block;text-align:center;margin-top:10px;background:#0a7d4f;color:#fff;padding:11px;border-radius:12px;text-decoration:none;font-weight:700">Data flow &amp; handoffs</a>';
  p.innerHTML=html;
  b.onclick=function(){p.style.display=p.style.display==="none"?"block":"none";};

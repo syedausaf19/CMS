@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><link rel="manifest" href="/manifest.json?v=cmsv9"><link rel="icon" href="/favicon.ico?v=cmsv9" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v9"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v9"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v9">
+<head><link rel="manifest" href="/manifest.json?v=cmsv12"><link rel="icon" href="/favicon.ico?v=cmsv12" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v12"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v12"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v12">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Partner — Branleash CMS — Branleash CMS by HiFive Matrix. Customers, pipeline, follow-ups, tickets and reports in your own language.">
@@ -135,11 +135,11 @@ button:has(>img[src*="s2/favicons"]) img{width:20px!important;height:20px!import
 h1 img[src*="s2/favicons"],h3 img[src*="s2/favicons"],b img[src*="s2/favicons"]{vertical-align:-4px!important}
 label img[src*="s2/favicons"]{vertical-align:-3px!important}
 </style>
-<script src="/conn.js?v=cms9"></script>
-<script src="/media.js?v=cms9"></script>
-<script src="/world-channels.js?v=cms9"></script>
-<script src="/cms.js?v=cms9"></script>
-<style id="cms9-polish">html,body{overflow-x:hidden}img,video{max-width:100%}button:disabled{opacity:.55;cursor:not-allowed}:focus-visible{outline:3px solid #0a7d4f;outline-offset:2px}</style>
+<script src="/conn.js?v=cms12"></script>
+<script src="/media.js?v=cms12"></script>
+<script src="/world-channels.js?v=cms12"></script>
+<script src="/cms.js?v=cms12"></script>
+<style id="cms12-polish">html,body{overflow-x:hidden}img,video{max-width:100%}button:disabled{opacity:.55;cursor:not-allowed}:focus-visible{outline:3px solid #0a7d4f;outline-offset:2px}</style>
 </head>
 <body>
 <div class="wrap">
@@ -151,7 +151,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <a href="/services.html">🧊 3D / Cartoon Studio</a>
     <a href="/command.html">🎙️ Voiceover &amp; Subtitles</a>
     <a href="/approvals.html">🚀 Export to Branleash</a>
-    <button class="logout" id="logoutBtn" onclick="logout()" style="display:none;">Logout</button>
+    <button type="button" class="logout" id="logoutBtn" onclick="logout()" style="display:none;">Logout</button>
   </div>
 
   <!-- REGISTER / LOGIN -->
@@ -165,8 +165,8 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
       ✅ Download your earnings file anytime
     </div>
     <div class="tabs">
-      <button id="tabRegister" class="active" onclick="showTab('register')">Register Business</button>
-      <button id="tabLogin" onclick="showTab('login')">Partner Sign In</button>
+      <button type="button" id="tabRegister" class="active" onclick="showTab('register')">Register Business</button>
+      <button type="button" id="tabLogin" onclick="showTab('login')">Partner Sign In</button>
     </div>
 
     <div id="registerBox">
@@ -179,13 +179,13 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
       <div class="strengthtext" id="strengthText">Password strength</div>
       <input id="regPass2" type="password" placeholder="Confirm password" autocomplete="current-password">
       <label class="terms"><input type="checkbox" id="regTerms" style="width:auto;"> I agree to the Partner Terms & commission policy.</label>
-      <button class="mainbtn" onclick="registerPartner()">Register as Partner →</button>
+      <button type="button" class="mainbtn" onclick="registerPartner()">Register as Partner →</button>
     </div>
 
     <div id="loginBox" style="display:none;">
       <input id="loginEmail" type="email" placeholder="Partner email" autocomplete="email">
       <input id="loginPass" type="password" placeholder="Password" autocomplete="current-password">
-      <button class="mainbtn" onclick="loginPartner()">Sign In →</button>
+      <button type="button" class="mainbtn" onclick="loginPartner()">Sign In →</button>
     </div>
 
     <p id="msg"></p>
@@ -207,7 +207,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
       <div class="codebox">
         <div class="code" id="refCode">-</div>
         <p>Share your link: <b id="refLink">-</b></p>
-        <button class="mainbtn" onclick="copyLink()">📋 Copy My Referral Link</button>
+        <button type="button" class="mainbtn" onclick="copyLink()">📋 Copy My Referral Link</button>
       </div>
       <p style="color:#777;font-size:13px;">Put this link on your website. Customers who sign up through it are counted as your sales. Commission is calculated on their paid bills.</p>
     </div>
@@ -220,7 +220,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <div class="panel">
       <h3>📥 Export My Earnings</h3>
       <p>Download a detail file (CSV/Excel) of your customers, sales and commission.</p>
-      <button class="mainbtn" onclick="exportCsv()">⬇️ Download My Earnings File (CSV)</button>
+      <button type="button" class="mainbtn" onclick="exportCsv()">⬇️ Download My Earnings File (CSV)</button>
     </div>
     <p id="msg2" style="font-weight:bold;color:#0a7d4f;text-align:center;"></p>
   </div>
@@ -421,7 +421,7 @@ loadPartner();
   }catch(e){}
 })();
 </script>
-<script src="/support.js?v=cms9"></script>
+<script src="/support.js?v=cms12"></script>
 <script>
 // PWA: register service worker + Install App button
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("/sw.js").catch(function(){}); }
@@ -450,7 +450,7 @@ window.addEventListener("appinstalled", function(){ document.querySelectorAll("[
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){
       e.preventDefault();
       if (document.getElementById("lmSearch")) return;
-      const tabs = [["Dashboard","dashboard"],["Command Center","command"],["Customers","customers"],["Contacts","contacts"],["Contact Sources","sources"],["Pipeline","deals"],["Tasks","tasks"],["Timeline","timeline"],["Tickets","tickets"],["Segments","segments"],["Automation","automation"],["Customer Folder","folder"],["AI Assistant","assistant"],["Inbox","inbox"],["Social Inbox","social_inbox"],["Templates","templates"],["Approvals","approvals"],["Lead Forms","forms"],["Channels","channels"],["Reports","reports"],["Reviews","reviews"],["Services","services"],["Subscription","subscription"],["Checkout","checkout"],["Team","team"],["Agency","agency"],["Integrations","integrations"],["User Guide","guide"],["FAQs","faq"],["Cart","cart"]];
+      const tabs = [["Dashboard","dashboard"],["Command Center","command"],["Customers","customers"],["Contact Sources","sources"],["Pipeline","deals"],["Tasks","tasks"],["Timeline","timeline"],["Tickets","tickets"],["Segments","segments"],["Automation","automation"],["Customer Folder","folder"],["AI Assistant","assistant"],["Inbox","inbox"],["Templates","templates"],["Approvals","approvals"],["Lead Forms","forms"],["Reports","reports"],["Reviews","reviews"],["Services","services"],["Subscription","subscription"],["Checkout","checkout"],["Team","team"],["Agency","agency"],["Integrations","integrations"],["User Guide","guide"],["FAQs","faq"],["Cart","cart"]];
       const ov = document.createElement("div"); ov.id = "lmSearch";
       ov.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10000;display:flex;align-items:flex-start;justify-content:center;padding:60px 16px";
       ov.innerHTML = '<div style="background:#fff;border-radius:14px;max-width:480px;width:100%;padding:16px;color:#222"><input id="lmSearchIn" placeholder="🔍 Tab ya feature dhundein..." style="width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:16px"><div id="lmSearchList" style="margin-top:10px;max-height:320px;overflow:auto"></div></div>';
@@ -516,8 +516,8 @@ window.addEventListener("appinstalled", function(){ document.querySelectorAll("[
   })();
 })();
 </script>
-<script src="lang.js?v=cms9"></script>
-<script>/* CMS v9 double-submit guard: one tap = one action on mutating buttons. */
+<script src="lang.js?v=cms12"></script>
+<script>/* CMS v12 double-submit guard: one tap = one action on mutating buttons. */
 (function(){var FNS=/^(?:CMS4\.(?:addCustomer|delCustomer|addNote|toggleOptin|addDeal|moveDeal|delDeal|addSegment|delSegment|approveSegment|decide|addForm|addField|delForm|submitForm|addRule|toggleRule|delRule|runRule|addTask|doneTask|snoozeTask|delTask|addTicket|cycleTicket|delTicket|addTimeline|addTemplate|delTemplate|importCsv|confirmImport|cancelImport|mergeDuplicates|recalcScores)|confirmOrder|placeOrder|signIn|signUp|saveKyc|submitReview|registerPartner|loginPartner|sendReply|sendSiReply|saveCustomer|createDeal|createTask|addTicket|addForm|addSegment|addRule|addTemplate|addStage|inviteMember|addClient|addContact|saveContact|createSegment|saveTemplate|decidePost|decideAi|deleteMyAccount|addBusiness|generateApiKey|saveAiKey|testAiKey|saveItem|saveMonthlyReport|selectPlan|joinTeam|saveRecovery|verify2FA|importContacts|saveAsCustomerDeal|createTicketFromChat|assignChat|addInternalNote|removeDuplicates|seedSector|applySector|disconnectChannel|disconnectAiProvider|revokeApiKey|changeRole|removeMember|completeTask|missTask|deleteTask|deleteDeal|deleteCustomer|markWon|markLost|saveDealEdit|closeDealWon|moveDeal|toggleRule|deleteRule|deleteTemplate|deleteStage|resolveTicket|addEntry|addRecordNote|aiSummary|submit|saveBio|publishBio)$/;
 document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("button"):null;if(!b||b.disabled)return;
 var oc=b.getAttribute("onclick")||"";var m=oc.match(/^\s*([A-Za-z_$][\w$.]*)\s*\(/);if(!m||!FNS.test(m[1]))return;

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><link rel="manifest" href="/manifest.json?v=cmsv9"><link rel="icon" href="/favicon.ico?v=cmsv9" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v9"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v9"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v9">
+<head><link rel="manifest" href="/manifest.json?v=cmsv12"><link rel="icon" href="/favicon.ico?v=cmsv12" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v12"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v12"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v12">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="AI Assistant — Branleash CMS — Branleash CMS by HiFive Matrix. Customers, pipeline, follow-ups, tickets and reports in your own language.">
@@ -9,11 +9,11 @@
   <meta name="theme-color" content="#0a7d4f">
   
 <title>AI Assistant — Branleash CMS</title>
-<script src="/lang.js?v=cms9"></script>
-<script src="/conn.js?v=cms9"></script>
-<script src="/media.js?v=cms9"></script>
-<script src="/world-channels.js?v=cms9"></script>
-<script src="/cms.js?v=cms9"></script>
+<script src="/lang.js?v=cms12"></script>
+<script src="/conn.js?v=cms12"></script>
+<script src="/media.js?v=cms12"></script>
+<script src="/world-channels.js?v=cms12"></script>
+<script src="/cms.js?v=cms12"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   * { box-sizing: border-box; }
@@ -158,7 +158,7 @@ button:has(>img[src*="s2/favicons"]) img{width:20px!important;height:20px!import
 h1 img[src*="s2/favicons"],h3 img[src*="s2/favicons"],b img[src*="s2/favicons"]{vertical-align:-4px!important}
 label img[src*="s2/favicons"]{vertical-align:-3px!important}
 </style>
-<style id="cms9-polish">html,body{overflow-x:hidden}img,video{max-width:100%}button:disabled{opacity:.55;cursor:not-allowed}:focus-visible{outline:3px solid #0a7d4f;outline-offset:2px}</style>
+<style id="cms12-polish">html,body{overflow-x:hidden}img,video{max-width:100%}button:disabled{opacity:.55;cursor:not-allowed}:focus-visible{outline:3px solid #0a7d4f;outline-offset:2px}</style>
 </head>
 <body>
 <div class="layout">
@@ -168,7 +168,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <a href="/dashboard.html">🏠 Dashboard</a>
     <a href="/command.html">🎯 Command Center</a>
     <a href="/customers.html">👥 Customers</a>
-    <a href="/contacts.html">👥 Contacts</a>
+    
     <a href="/sources.html">📥 Contact Sources</a>
     <a href="/deals.html">📊 Pipeline</a>
     <a href="/tasks.html">✅ Tasks</a>
@@ -179,11 +179,11 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <a href="/folder.html">📁 Customer Folder</a>
     <a href="/assistant.html" class="active">🤖 AI Assistant</a>
     <a href="/inbox.html">💬 Inbox</a>
-    <a href="/social_inbox.html">💬 Social Inbox</a>
+    
     <a href="/templates.html">📝 Templates</a>
     <a href="/approvals.html">✅ Approvals</a>
     <a href="/forms.html">📝 Lead Forms</a>
-    <a href="/channels.html">📈 Channels</a>
+    
     <a href="/reports.html">📊 Reports</a>
     <a href="/reviews.html">⭐ Reviews</a>
     <a href="/services.html">🛒 Services</a>
@@ -194,7 +194,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <a href="/integrations.html">🔌 Integrations</a>
     <a href="/guide.html">📖 User Guide</a>
     <a href="/faq.html">❓ FAQs</a>
-    <button class="logout" onclick="logout()" data-i18n="logout">Logout</button>
+    <button type="button" class="logout" onclick="logout()" data-i18n="logout">Logout</button>
   </div>
 
 
@@ -205,7 +205,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
 
     <div class="panel">
       <h3 data-i18n="writeMsg">✍️ Write your message</h3>
-      <select id="msgLang" onchange="updateCounter()">
+      <select id="msgLang" onchange="updateCounter()" aria-label="msg Lang">
         <option value="en-US">English</option>
         <option value="ur">Urdu (اردو)</option>
         <option value="ar">Arabic (العربية)</option>
@@ -224,13 +224,13 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
       </select>
       <p style="margin:14px 0 4px;font-weight:bold;">🤖 AI options — the AI writes using your business details.</p>
       <label style="font-weight:bold;">Channel</label>
-      <select id="aiChannel">
+      <select id="aiChannel" aria-label="ai Channel">
         <option value="whatsapp">WhatsApp</option>
         <option value="email">Email</option>
         <option value="sms">SMS</option>
       </select>
       <label style="font-weight:bold;">Tone</label>
-      <select id="aiTone">
+      <select id="aiTone" aria-label="ai Tone">
         <option value="friendly">Friendly</option>
         <option value="professional">Professional</option>
         <option value="urgent">Urgent</option>
@@ -242,23 +242,23 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
       <div class="counter" id="counterBox">Characters: 0 • SMS parts: 0 • WhatsApp: OK</div>
       <div id="aiPreview" class="ai-plan" style="display:none;margin-top:12px;background:#f7faf8;border:1px solid #e0ece4;border-radius:10px;padding:14px;"></div>
       <div class="toolrow">
-        <button class="toolbtn" onclick="checkSpelling()" data-i18n="spellingCheck">🔤 Spelling Check</button>
-        <button class="toolbtn" id="voiceBtn" onclick="toggleVoice()" data-i18n="voiceDraft">🎤 Voice Draft</button>
-        <button class="toolbtn" onclick="copyMessage()" data-i18n="copyMsg">📋 Copy Message</button>
-        <button class="toolbtn" onclick="saveDraft()" data-i18n="saveDraft">💾 Save Draft</button>
-        <button class="toolbtn" onclick="aiWrite()" style="background:#0a7d4f;color:#fff;">🤖 AI Write For Me</button>
+        <button type="button" class="toolbtn" onclick="checkSpelling()" data-i18n="spellingCheck">🔤 Spelling Check</button>
+        <button type="button" class="toolbtn" id="voiceBtn" onclick="toggleVoice()" data-i18n="voiceDraft">🎤 Voice Draft</button>
+        <button type="button" class="toolbtn" onclick="copyMessage()" data-i18n="copyMsg">📋 Copy Message</button>
+        <button type="button" class="toolbtn" onclick="saveDraft()" data-i18n="saveDraft">💾 Save Draft</button>
+        <button type="button" class="toolbtn" onclick="aiWrite()" style="background:#0a7d4f;color:#fff;">🤖 AI Write For Me</button>
       </div>
       <div class="spellbox" id="spellBox">
         <b>Spelling suggestions:</b>
         <div id="spellList"></div>
-        <button onclick="applyFixes()" data-i18n="applyFixes">Apply All Fixes</button>
+        <button type="button" onclick="applyFixes()" data-i18n="applyFixes">Apply All Fixes</button>
       </div>
       <p class="meta">Alignment is automatic: Urdu/Arabic/Persian messages switch to right-to-left. Spelling works in all 15 languages.</p>
     <div class="panel">
       <h3 data-i18n="cms_scoring_title">🎯 Lead Scoring &amp; Next Best Action</h3>
       <p class="meta" data-i18n="cms_scoring_hint">Branleash AI scores every customer from real behaviour — recent replies, deal stage, value and follow-ups — and tells you exactly who to call next. Scores update from your data, never from guesswork.</p>
       <div class="toolrow">
-        <button class="toolbtn" onclick="loadCmsScoring(true)" data-i18n="cms_score_all">🔄 Score All Leads</button>
+        <button type="button" class="toolbtn" onclick="loadCmsScoring(true)" data-i18n="cms_score_all">🔄 Score All Leads</button>
       </div>
       <div id="cmsScoreList" style="margin-top:10px;"><div class="empty">Scoring your leads…</div></div>
     </div>
@@ -268,7 +268,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
 
     <div class="panel">
       <h3 data-i18n="imgCompressor">🖼️ Image Compressor</h3>
-      <input type="file" id="imgInput" accept="image/*" onchange="compressImage()" style="width:100%;padding:10px;border:1px dashed #0a7d4f;border-radius:8px;">
+      <input type="file" id="imgInput" accept="image/*" onchange="compressImage()" style="width:100%;padding:10px;border:1px dashed #0a7d4f;border-radius:8px;" aria-label="img Input">
       <p id="imgInfo" class="meta">Choose an image — it will be compressed for fast WhatsApp sending.</p>
       <a id="imgDownload" style="display:none;color:#0a7d4f;font-weight:bold;" download="compressed.jpg" data-i18n="downloadImg">⬇️ Download compressed image</a>
     </div>
@@ -285,7 +285,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <div class="panel">
       <h3 data-i18n="tpl_create">💾 Saved Templates — Create Template</h3>
       <input id="tplName" placeholder="Template name (e.g. Eid Offer)" data-i18n-ph="ph_tplName">
-      <select id="tplChannel">
+      <select id="tplChannel" aria-label="tpl Channel">
         <option value="whatsapp">WhatsApp</option>
         <option value="email">Email</option>
         <option value="sms">SMS</option>
@@ -299,8 +299,8 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
         <button type="button" class="varbtn" style="width:auto;padding:6px 12px;margin:2px;" onclick="LM_listen(document.getElementById('tplBody'))">🎙️</button>
       </div>
       <p class="meta" data-i18n="tpl_note">WhatsApp templates need Meta approval after connection. Email &amp; SMS templates can be used right away.</p>
-      <button class="mainbtn" onclick="saveTemplate()" data-i18n="tpl_save">💾 Save Template</button>
-      <button class="mainbtn" style="background:#888;" onclick="clearForm()" data-i18n="tpl_clear">Clear</button>
+      <button type="button" class="mainbtn" onclick="saveTemplate()" data-i18n="tpl_save">💾 Save Template</button>
+      <button type="button" class="mainbtn" style="background:#888;" onclick="clearForm()" data-i18n="tpl_clear">Clear</button>
     </div>
 
     <div class="panel">
@@ -612,8 +612,8 @@ async function loadTemplates(){
   box.innerHTML = list.map(tp => {
     const badge = tp.status === "approved" ? '<span class="badge live">Approved</span>' : '<span class="badge pending">Draft</span>';
     const ownerBtns = window.TEAM_ROLE ? "" :
-      '<div class="rowbtns"><button onclick="editTemplate(\'' + tp.id + '\')">' + esc(t("tpl_edit")) + '</button>' +
-      '<button style="background:#c0392b;" onclick="deleteTemplate(\'' + tp.id + '\')">' + esc(t("tpl_delete")) + '</button></div>';
+      '<div class="rowbtns"><button type="button" onclick="editTemplate(\'' + tp.id + '\')">' + esc(t("tpl_edit")) + '</button>' +
+      '<button type="button" style="background:#c0392b;" onclick="deleteTemplate(\'' + tp.id + '\')">' + esc(t("tpl_delete")) + '</button></div>';
     return '<div class="tpl"><b>' + esc(tp.name) + '</b> <span class="badge">' + esc(tp.channel || "") + '</span> ' + badge +
       '<div class="meta">' + esc(t("tpl_status")) + ': ' + esc(tp.status || "draft") + '</div>' +
       '<div style="margin-top:6px;white-space:pre-wrap;">' + esc(tp.body || "") + '</div>' + ownerBtns + '</div>';
@@ -695,8 +695,8 @@ async function loadCmsScoring(force){
       return '<div class="contact"><b>' + String(s.c.name || s.c.phone || "-").replace(/&/g,"&amp;").replace(/</g,"&lt;") + '</b> ' + badge +
         '<div class="meta">' + String(s.why).replace(/&/g,"&amp;").replace(/</g,"&lt;") + (s.deals ? ' • ' + s.deals + ' open deal(s)' : '') +
         '<br>👉 <b>' + String(s.action).replace(/&/g,"&amp;").replace(/</g,"&lt;") + '</b></div>' +
-        '<div class="toolrow"><button class="toolbtn" onclick="window.location.href=\'/customers.html\'">📇 Open record</button>' +
-        '<button class="toolbtn" onclick="window.location.href=\'/tasks.html?customer=' + s.c.id + '\'">✅ Add follow-up</button></div></div>';
+        '<div class="toolrow"><button type="button" class="toolbtn" onclick="window.location.href=\'/customers.html\'">📇 Open record</button>' +
+        '<button type="button" class="toolbtn" onclick="window.location.href=\'/tasks.html?customer=' + s.c.id + '\'">✅ Add follow-up</button></div></div>';
     }).join("") : '<div class="empty">No customers yet — add your first customer and the scoring starts.</div>';
     if (force) say("Leads scored. ✅");
   } catch(e){}
@@ -773,7 +773,7 @@ async function loadCmsScoring(force){
   }catch(e){}
 })();
 </script>
-<script src="/support.js?v=cms9"></script>
+<script src="/support.js?v=cms12"></script>
 <script>
 // PWA: register service worker + Install App button
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("/sw.js").catch(function(){}); }
@@ -807,7 +807,7 @@ window.addEventListener("appinstalled", function(){ document.querySelectorAll("[
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){
       e.preventDefault();
       if (document.getElementById("lmSearch")) return;
-      const tabs = [["Dashboard","dashboard"],["Command Center","command"],["Customers","customers"],["Contacts","contacts"],["Contact Sources","sources"],["Pipeline","deals"],["Tasks","tasks"],["Timeline","timeline"],["Tickets","tickets"],["Segments","segments"],["Automation","automation"],["Customer Folder","folder"],["AI Assistant","assistant"],["Inbox","inbox"],["Social Inbox","social_inbox"],["Templates","templates"],["Approvals","approvals"],["Lead Forms","forms"],["Channels","channels"],["Reports","reports"],["Reviews","reviews"],["Services","services"],["Subscription","subscription"],["Checkout","checkout"],["Team","team"],["Agency","agency"],["Integrations","integrations"],["User Guide","guide"],["FAQs","faq"],["Cart","cart"]];
+      const tabs = [["Dashboard","dashboard"],["Command Center","command"],["Customers","customers"],["Contact Sources","sources"],["Pipeline","deals"],["Tasks","tasks"],["Timeline","timeline"],["Tickets","tickets"],["Segments","segments"],["Automation","automation"],["Customer Folder","folder"],["AI Assistant","assistant"],["Inbox","inbox"],["Templates","templates"],["Approvals","approvals"],["Lead Forms","forms"],["Reports","reports"],["Reviews","reviews"],["Services","services"],["Subscription","subscription"],["Checkout","checkout"],["Team","team"],["Agency","agency"],["Integrations","integrations"],["User Guide","guide"],["FAQs","faq"],["Cart","cart"]];
       const ov = document.createElement("div"); ov.id = "lmSearch";
       ov.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10000;display:flex;align-items:flex-start;justify-content:center;padding:60px 16px";
       ov.innerHTML = '<div style="background:#fff;border-radius:14px;max-width:480px;width:100%;padding:16px;color:#222"><input id="lmSearchIn" placeholder="🔍 Tab ya feature dhundein..." style="width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:16px"><div id="lmSearchList" style="margin-top:10px;max-height:320px;overflow:auto"></div></div>';
@@ -873,7 +873,7 @@ window.addEventListener("appinstalled", function(){ document.querySelectorAll("[
   })();
 })();
 </script>
-<script>/* CMS v9 double-submit guard: one tap = one action on mutating buttons. */
+<script>/* CMS v12 double-submit guard: one tap = one action on mutating buttons. */
 (function(){var FNS=/^(?:CMS4\.(?:addCustomer|delCustomer|addNote|toggleOptin|addDeal|moveDeal|delDeal|addSegment|delSegment|approveSegment|decide|addForm|addField|delForm|submitForm|addRule|toggleRule|delRule|runRule|addTask|doneTask|snoozeTask|delTask|addTicket|cycleTicket|delTicket|addTimeline|addTemplate|delTemplate|importCsv|confirmImport|cancelImport|mergeDuplicates|recalcScores)|confirmOrder|placeOrder|signIn|signUp|saveKyc|submitReview|registerPartner|loginPartner|sendReply|sendSiReply|saveCustomer|createDeal|createTask|addTicket|addForm|addSegment|addRule|addTemplate|addStage|inviteMember|addClient|addContact|saveContact|createSegment|saveTemplate|decidePost|decideAi|deleteMyAccount|addBusiness|generateApiKey|saveAiKey|testAiKey|saveItem|saveMonthlyReport|selectPlan|joinTeam|saveRecovery|verify2FA|importContacts|saveAsCustomerDeal|createTicketFromChat|assignChat|addInternalNote|removeDuplicates|seedSector|applySector|disconnectChannel|disconnectAiProvider|revokeApiKey|changeRole|removeMember|completeTask|missTask|deleteTask|deleteDeal|deleteCustomer|markWon|markLost|saveDealEdit|closeDealWon|moveDeal|toggleRule|deleteRule|deleteTemplate|deleteStage|resolveTicket|addEntry|addRecordNote|aiSummary|submit|saveBio|publishBio)$/;
 document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("button"):null;if(!b||b.disabled)return;
 var oc=b.getAttribute("onclick")||"";var m=oc.match(/^\s*([A-Za-z_$][\w$.]*)\s*\(/);if(!m||!FNS.test(m[1]))return;

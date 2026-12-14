@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><link rel="manifest" href="/manifest.json?v=cmsv9"><link rel="icon" href="/favicon.ico?v=cmsv9" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v9"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v9"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v9">
+<head><link rel="manifest" href="/manifest.json?v=cmsv12"><link rel="icon" href="/favicon.ico?v=cmsv12" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v12"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v12"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v12">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Integrations — Branleash CMS — Branleash CMS by HiFive Matrix. Customers, pipeline, follow-ups, tickets and reports in your own language.">
@@ -9,11 +9,11 @@
   <meta name="theme-color" content="#0a7d4f">
   
 <title>Integrations — Branleash CMS</title>
-<script src="/lang.js?v=cms9"></script>
-<script src="/conn.js?v=cms9"></script>
-<script src="/media.js?v=cms9"></script>
-<script src="/world-channels.js?v=cms9"></script>
-<script src="/cms.js?v=cms9"></script>
+<script src="/lang.js?v=cms12"></script>
+<script src="/conn.js?v=cms12"></script>
+<script src="/media.js?v=cms12"></script>
+<script src="/world-channels.js?v=cms12"></script>
+<script src="/cms.js?v=cms12"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   * { box-sizing: border-box; }
@@ -152,7 +152,7 @@ button:has(>img[src*="s2/favicons"]) img{width:20px!important;height:20px!import
 h1 img[src*="s2/favicons"],h3 img[src*="s2/favicons"],b img[src*="s2/favicons"]{vertical-align:-4px!important}
 label img[src*="s2/favicons"]{vertical-align:-3px!important}
 </style>
-<style id="cms9-polish">html,body{overflow-x:hidden}img,video{max-width:100%}button:disabled{opacity:.55;cursor:not-allowed}:focus-visible{outline:3px solid #0a7d4f;outline-offset:2px}</style>
+<style id="cms12-polish">html,body{overflow-x:hidden}img,video{max-width:100%}button:disabled{opacity:.55;cursor:not-allowed}:focus-visible{outline:3px solid #0a7d4f;outline-offset:2px}</style>
 </head>
 <body>
 <div class="layout">
@@ -162,7 +162,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <a href="/dashboard.html">🏠 Dashboard</a>
     <a href="/command.html">🎯 Command Center</a>
     <a href="/customers.html">👥 Customers</a>
-    <a href="/contacts.html">👥 Contacts</a>
+    
     <a href="/sources.html">📥 Contact Sources</a>
     <a href="/deals.html">📊 Pipeline</a>
     <a href="/tasks.html">✅ Tasks</a>
@@ -173,11 +173,11 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <a href="/folder.html">📁 Customer Folder</a>
     <a href="/assistant.html">🤖 AI Assistant</a>
     <a href="/inbox.html">💬 Inbox</a>
-    <a href="/social_inbox.html">💬 Social Inbox</a>
+    
     <a href="/templates.html">📝 Templates</a>
     <a href="/approvals.html">✅ Approvals</a>
     <a href="/forms.html">📝 Lead Forms</a>
-    <a href="/channels.html">📈 Channels</a>
+    
     <a href="/reports.html">📊 Reports</a>
     <a href="/reviews.html">⭐ Reviews</a>
     <a href="/services.html">🛒 Services</a>
@@ -188,7 +188,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <a href="/integrations.html" class="active">🔌 Integrations</a>
     <a href="/guide.html">📖 User Guide</a>
     <a href="/faq.html">❓ FAQs</a>
-    <button class="logout" onclick="logout()" data-i18n="logout">Logout</button>
+    <button type="button" class="logout" onclick="logout()" data-i18n="logout">Logout</button>
   </div>
 
 
@@ -214,17 +214,17 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
         <p class="meta" style="margin:6px 0 0;">Your files stay on your device.</p>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <button data-blf-create onclick="window.CMSFolder && window.CMSFolder.connect()" style="padding:12px 20px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;" data-i18n="folder_create">Create CMS Folder</button>
-        <button data-blf-choose onclick="window.CMSFolder && window.CMSFolder.connect()" style="padding:12px 20px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;" data-i18n="folder_choose">Choose existing folder</button>
-        <button data-blf-disc onclick="window.CMSFolder && window.CMSFolder.disconnect()" style="display:none;padding:12px 20px;border:2px solid #c62828;border-radius:10px;background:#fff;color:#c62828;font-weight:bold;cursor:pointer;" data-i18n="folder_disconnect">Disconnect folder</button>
-        <button data-blf-refresh onclick="window.CMSFolder && window.CMSFolder.refreshFolderInfo()" style="display:none;padding:12px 20px;border:2px solid #0a7d4f;border-radius:10px;background:#fff;color:#0a7d4f;font-weight:bold;cursor:pointer;" data-i18n="folder_refresh">🔄 Refresh folder info</button>
+        <button type="button" data-blf-create onclick="window.CMSFolder && window.CMSFolder.connect()" style="padding:12px 20px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;" data-i18n="folder_create">Create CMS Folder</button>
+        <button type="button" data-blf-choose onclick="window.CMSFolder && window.CMSFolder.connect()" style="padding:12px 20px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;" data-i18n="folder_choose">Choose existing folder</button>
+        <button type="button" data-blf-disc onclick="window.CMSFolder && window.CMSFolder.disconnect()" style="display:none;padding:12px 20px;border:2px solid #c62828;border-radius:10px;background:#fff;color:#c62828;font-weight:bold;cursor:pointer;" data-i18n="folder_disconnect">Disconnect folder</button>
+        <button type="button" data-blf-refresh onclick="window.CMSFolder && window.CMSFolder.refreshFolderInfo()" style="display:none;padding:12px 20px;border:2px solid #0a7d4f;border-radius:10px;background:#fff;color:#0a7d4f;font-weight:bold;cursor:pointer;" data-i18n="folder_refresh">🔄 Refresh folder info</button>
       </div>
       <p class="meta" style="margin-top:12px;">A folder you create, or a folder you already have — your choice.</p>
       <p class="meta">In the window that opens, press “New folder” and name it CMS — or pick a folder you already have.</p>
       <p class="meta" data-blf-mobile style="display:none;">On mobile, browsers cannot keep a folder connected — download a copy instead.</p>
       <div data-blf-fallback style="display:none;margin-top:10px;">
         <label class="meta">Choose a folder on this device</label><br>
-        <input type="file" webkitdirectory multiple onchange="window.CMSFolder && window.CMSFolder.previewPickedFolder(this)" style="margin-top:6px;">
+        <input type="file" webkitdirectory multiple onchange="window.CMSFolder && window.CMSFolder.previewPickedFolder(this)" style="margin-top:6px;" aria-label="input">
         <p class="meta" data-blf-fbinfo style="margin:6px 0 0;"></p>
         <p class="meta">On mobile, your browser cannot grant lasting folder access.</p>
       </div>
@@ -239,25 +239,25 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
         <img src="https://www.google.com/s2/favicons?domain=whatsapp.com&sz=128" alt="WhatsApp" width="48" height="48" style="border-radius:12px;">
         <b style="font-size:17px;">WhatsApp</b> <span id="waBadge" style="display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:bold;background:#f5f5f5;color:#666;border:1px solid #999;">Not connected</span>
         <p class="meta" style="margin:8px 0 12px;">Send campaigns and reply to customers from your own verified WhatsApp business number.</p>
-        <p class="meta" id="waStatus" style="margin:0 0 10px;"></p><button id="waBtn" onclick="connectWhatsApp()" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Connect WhatsApp</button> <button id="waDisc" onclick="disconnectChannel('whatsapp')" style="display:none;width:auto;padding:11px 18px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Disconnect</button>
+        <p class="meta" id="waStatus" style="margin:0 0 10px;"></p><button type="button" id="waBtn" onclick="connectWhatsApp()" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Connect WhatsApp</button> <button type="button" id="waDisc" onclick="disconnectChannel('whatsapp')" style="display:none;width:auto;padding:11px 18px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Disconnect</button>
       </div>
       <div class="logo-card" style="border:1px solid #e0e0e0;border-radius:12px;padding:18px;background:#fafafa;">
         <img src="https://www.google.com/s2/favicons?domain=messenger.com&sz=128" alt="Messenger" width="48" height="48" style="border-radius:12px;">
         <div><b style="font-size:17px;">Messenger</b> <span id="msBadge" style="display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:bold;background:#f5f5f5;color:#666;border:1px solid #999;">Not connected</span></div>
         <p class="meta" style="margin:8px 0 12px;">Reply to Facebook Page messages and comment-to-DM in the 24-hour window.</p>
-        <p class="meta" id="msStatus" style="margin:0 0 10px;"></p><button onclick="connectMetaPages()" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Connect Messenger</button> <button id="msDisc" onclick="disconnectChannel('messenger')" style="display:none;width:auto;padding:11px 18px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Disconnect</button>
+        <p class="meta" id="msStatus" style="margin:0 0 10px;"></p><button type="button" onclick="connectMetaPages()" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Connect Messenger</button> <button type="button" id="msDisc" onclick="disconnectChannel('messenger')" style="display:none;width:auto;padding:11px 18px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Disconnect</button>
       </div>
       <div class="logo-card" style="border:1px solid #e0e0e0;border-radius:12px;padding:18px;background:#fafafa;">
         <div style="font-size:30px;">✉️</div>
         <b style="font-size:17px;">Email</b> <span id="emBadge" style="display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:bold;background:#f5f5f5;color:#666;border:1px solid #999;">Not connected</span>
         <p class="meta" style="margin:8px 0 12px;">Send email campaigns from your business address with delivery tracking.</p>
-        <p class="meta" id="emStatus" style="margin:0 0 10px;"></p><button onclick="wizQuick('email')" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Connect Email</button> <button id="emDisc" onclick="wizDisconnectChannel('email')" style="display:none;width:auto;padding:11px 18px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Disconnect</button>
+        <p class="meta" id="emStatus" style="margin:0 0 10px;"></p><button type="button" onclick="wizQuick('email')" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Connect Email</button> <button type="button" id="emDisc" onclick="wizDisconnectChannel('email')" style="display:none;width:auto;padding:11px 18px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Disconnect</button>
       </div>
       <div class="logo-card" style="border:1px solid #e0e0e0;border-radius:12px;padding:18px;background:#fafafa;">
         <div style="font-size:30px;">📱</div>
         <b style="font-size:17px;">SMS</b> <span style="display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:bold;background:#fff3cd;color:#8a6d00;border:1px solid #f5a623;">Coming Soon / On Demand</span>
         <p class="meta" style="margin:8px 0 12px;">Send SMS campaigns in your country with your own sender ID (mask).</p>
-        <button onclick="showInfo('sms')" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Connect SMS</button>
+        <button type="button" onclick="showInfo('sms')" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Connect SMS</button>
       </div>
     </div>
     </div>
@@ -270,67 +270,67 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
         <img src="https://www.google.com/s2/favicons?domain=facebook.com&sz=128" alt="Facebook" width="48" height="48" style="border-radius:12px;">
         <b style="font-size:17px;">Facebook</b> <span id="fbBadge" style="display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;background:#eee;color:#666;">Not connected</span>
         <p class="meta" style="margin:8px 0 12px;">Page posts, Messenger replies and comment-to-DM.</p>
-        <button onclick="connectMetaPages()" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Connect Facebook</button> <button id="fbDisc" onclick="disconnectChannel('facebook')" style="display:none;width:auto;padding:11px 18px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Disconnect</button>
+        <button type="button" onclick="connectMetaPages()" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Connect Facebook</button> <button type="button" id="fbDisc" onclick="disconnectChannel('facebook')" style="display:none;width:auto;padding:11px 18px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Disconnect</button>
       </div>
       <div class="logo-card" style="border:1px solid #e0e0e0;border-radius:12px;padding:18px;background:#fafafa;">
         <img src="https://www.google.com/s2/favicons?domain=instagram.com&sz=128" alt="Instagram" width="48" height="48" style="border-radius:12px;">
         <b style="font-size:17px;">Instagram</b> <span id="igBadge" style="display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;background:#eee;color:#666;">Not connected</span>
         <p class="meta" style="margin:8px 0 12px;">Posts, Reels, DM replies in the 24-hour window.</p>
-        <p class="meta" id="igStatus" style="margin:0 0 10px;"></p><button onclick="connectMetaPages()" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Connect Instagram</button> <button id="igDisc" onclick="disconnectChannel('instagram')" style="display:none;width:auto;padding:11px 18px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Disconnect</button>
+        <p class="meta" id="igStatus" style="margin:0 0 10px;"></p><button type="button" onclick="connectMetaPages()" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Connect Instagram</button> <button type="button" id="igDisc" onclick="disconnectChannel('instagram')" style="display:none;width:auto;padding:11px 18px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Disconnect</button>
       </div>
       <div class="logo-card" style="border:1px solid #e0e0e0;border-radius:12px;padding:18px;background:#fafafa;">
         <img src="https://www.google.com/s2/favicons?domain=tiktok.com&sz=128" alt="TikTok" width="48" height="48" style="border-radius:12px;">
         <b style="font-size:17px;">TikTok</b> <span id="ttBadge" style="display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;background:#eee;color:#666;">Not connected</span>
         <p class="meta" style="margin:8px 0 12px;">Video posting and results tracking.</p>
-        <p class="meta" id="ttStatus" style="margin:0 0 10px;"></p><button onclick="wizQuick('tiktok')" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Connect TikTok</button> <button id="ttDisc" onclick="wizDisconnectChannel('tiktok')" style="display:none;width:auto;padding:11px 18px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Disconnect</button>
+        <p class="meta" id="ttStatus" style="margin:0 0 10px;"></p><button type="button" onclick="wizQuick('tiktok')" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Connect TikTok</button> <button type="button" id="ttDisc" onclick="wizDisconnectChannel('tiktok')" style="display:none;width:auto;padding:11px 18px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Disconnect</button>
       </div>
       <div class="logo-card" style="border:1px solid #e0e0e0;border-radius:12px;padding:18px;background:#fafafa;">
         <img src="https://www.google.com/s2/favicons?domain=linkedin.com&sz=128" alt="LinkedIn" width="48" height="48" style="border-radius:12px;">
         <b style="font-size:17px;">LinkedIn</b> <span id="liBadge" style="display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:bold;background:#fff3cd;color:#8a6d00;border:1px solid #f5a623;">Coming Soon / On Demand</span>
         <p class="meta" style="margin:8px 0 12px;">Company page posts and leads.</p>
-        <p class="meta" id="liStatus" style="margin:0 0 10px;"></p><button onclick="wizQuick('linkedin')" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Connect LinkedIn</button> <button id="liDisc" onclick="wizDisconnectChannel('linkedin')" style="display:none;width:auto;padding:11px 18px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Disconnect</button>
+        <p class="meta" id="liStatus" style="margin:0 0 10px;"></p><button type="button" onclick="wizQuick('linkedin')" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Connect LinkedIn</button> <button type="button" id="liDisc" onclick="wizDisconnectChannel('linkedin')" style="display:none;width:auto;padding:11px 18px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Disconnect</button>
       </div>
       <div class="logo-card" style="border:1px solid #e0e0e0;border-radius:12px;padding:18px;background:#fafafa;">
         <img src="https://www.google.com/s2/favicons?domain=x.com&sz=128" alt="X" width="48" height="48" style="border-radius:12px;">
         <b style="font-size:17px;">X (Twitter)</b> <span id="xBadge" style="display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:bold;background:#fff3cd;color:#8a6d00;border:1px solid #f5a623;">Coming Soon / On Demand</span>
         <p class="meta" style="margin:8px 0 12px;">Posts and mentions tracking.</p>
-        <button onclick="showInfo('social')" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Connect X</button> <button id="xDisc" onclick="wizDisconnectChannel('x')" style="display:none;width:auto;padding:11px 18px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Disconnect</button>
+        <button type="button" onclick="showInfo('social')" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Connect X</button> <button type="button" id="xDisc" onclick="wizDisconnectChannel('x')" style="display:none;width:auto;padding:11px 18px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Disconnect</button>
       </div>
       <div class="logo-card" style="border:1px solid #e0e0e0;border-radius:12px;padding:18px;background:#fafafa;">
         <img src="https://www.google.com/s2/favicons?domain=youtube.com&sz=128" alt="YouTube" width="48" height="48" style="border-radius:12px;">
         <b style="font-size:17px;">YouTube</b> <span id="ytBadge" style="display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;background:#eee;color:#666;">Not connected</span>
         <p class="meta" style="margin:8px 0 12px;">Video uploads and channel results.</p>
-        <p class="meta" id="ytStatus" style="margin:0 0 10px;"></p><button onclick="wizQuick('youtube')" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Connect YouTube</button> <button id="ytDisc" onclick="wizDisconnectChannel('youtube')" style="display:none;width:auto;padding:11px 18px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Disconnect</button>
+        <p class="meta" id="ytStatus" style="margin:0 0 10px;"></p><button type="button" onclick="wizQuick('youtube')" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Connect YouTube</button> <button type="button" id="ytDisc" onclick="wizDisconnectChannel('youtube')" style="display:none;width:auto;padding:11px 18px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Disconnect</button>
       </div>
       <div class="logo-card" style="border:1px solid #e0e0e0;border-radius:12px;padding:18px;background:#fafafa;">
         <img src="https://www.google.com/s2/favicons?domain=pinterest.com&sz=128" alt="Pinterest" width="48" height="48" style="border-radius:12px;">
         <b style="font-size:17px;">Pinterest</b> <span id="pinBadge" style="display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;background:#eee;color:#666;">Not connected</span>
         <p class="meta" style="margin:8px 0 12px;">Pins that bring website traffic.</p>
-        <p class="meta" id="pinStatus" style="margin:0 0 10px;"></p><button onclick="wizQuick('pinterest')" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Connect Pinterest</button> <button id="pinDisc" onclick="wizDisconnectChannel('pinterest')" style="display:none;width:auto;padding:11px 18px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Disconnect</button>
+        <p class="meta" id="pinStatus" style="margin:0 0 10px;"></p><button type="button" onclick="wizQuick('pinterest')" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Connect Pinterest</button> <button type="button" id="pinDisc" onclick="wizDisconnectChannel('pinterest')" style="display:none;width:auto;padding:11px 18px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Disconnect</button>
       </div>
       <div class="logo-card" style="border:1px solid #e0e0e0;border-radius:12px;padding:18px;background:#fafafa;">
         <img src="https://www.google.com/s2/favicons?domain=threads.net&sz=128" alt="Threads" width="48" height="48" style="border-radius:12px;">
         <b style="font-size:17px;">Threads</b> <span id="thBadge" style="display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;background:#eee;color:#666;">Not connected</span>
         <p class="meta" style="margin:8px 0 12px;">Posts and replies.</p>
-        <button onclick="showInfo('social')" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Connect Threads</button> <button id="thDisc" onclick="wizDisconnectChannel('threads')" style="display:none;width:auto;padding:11px 18px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Disconnect</button>
+        <button type="button" onclick="showInfo('social')" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Connect Threads</button> <button type="button" id="thDisc" onclick="wizDisconnectChannel('threads')" style="display:none;width:auto;padding:11px 18px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Disconnect</button>
       </div>
       <div class="logo-card" style="border:1px solid #e0e0e0;border-radius:12px;padding:18px;background:#fafafa;">
         <img src="https://www.google.com/s2/favicons?domain=telegram.org&sz=128" alt="Telegram" width="48" height="48" style="border-radius:12px;">
         <b style="font-size:17px;">Telegram</b> <span id="tgBadge" style="display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;background:#eee;color:#666;">Not connected</span>
         <p class="meta" style="margin:8px 0 12px;">Bot messages and channel broadcast to members.</p>
-        <button onclick="showInfo('social')" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Connect Telegram</button> <button id="tgDisc" onclick="wizDisconnectChannel('telegram')" style="display:none;width:auto;padding:11px 18px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Disconnect</button>
+        <button type="button" onclick="showInfo('social')" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Connect Telegram</button> <button type="button" id="tgDisc" onclick="wizDisconnectChannel('telegram')" style="display:none;width:auto;padding:11px 18px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Disconnect</button>
       </div>
       <div class="logo-card" style="border:1px solid #e0e0e0;border-radius:12px;padding:18px;background:#fafafa;">
         <img src="https://www.google.com/s2/favicons?domain=snapchat.com&sz=128" alt="Snapchat" width="48" height="48" style="border-radius:12px;">
         <b style="font-size:17px;">Snapchat</b> <span id="scBadge" style="display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;background:#eee;color:#666;">Not connected</span>
         <p class="meta" style="margin:8px 0 12px;">Tracking only.</p>
-        <button onclick="showInfo('social')" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Connect Snapchat</button> <button id="scDisc" onclick="wizDisconnectChannel('snapchat')" style="display:none;width:auto;padding:11px 18px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Disconnect</button>
+        <button type="button" onclick="showInfo('social')" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Connect Snapchat</button> <button type="button" id="scDisc" onclick="wizDisconnectChannel('snapchat')" style="display:none;width:auto;padding:11px 18px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Disconnect</button>
       </div>
       <div class="logo-card" style="border:1px solid #e0e0e0;border-radius:12px;padding:18px;background:#fafafa;">
         <div style="font-size:30px;">🌐</div>
         <b style="font-size:17px;">Your Website</b> <span style="display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;background:#eee;color:#666;">Not connected</span>
         <p class="meta" style="margin:8px 0 12px;">Connect your own website — your AI can work on it through this software, and visitors can become contacts.</p>
-        <button onclick="showInfo('social')" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Connect Your Website</button>
+        <button type="button" onclick="showInfo('social')" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Connect Your Website</button>
       </div>
     </div>
     </div>
@@ -343,14 +343,14 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
         <div style="font-size:30px;">🌿</div>
         <div><b style="font-size:17px;" data-i18n="ai_included_title">Branleash AI (included)</b> <span id="brlAiBadge" style="display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:bold;background:#e8f6ef;color:#0a7d4f;border:1px solid #0a7d4f;" data-i18n="wiz_live">Live</span></div>
         <p class="meta" style="margin:8px 0 12px;" data-i18n="ai_included_text">Already on — smart drafting included in your plan. No key needed.</p>
-        <p class="meta" id="brlAiStatus" style="margin:0 0 10px;"></p><button onclick="useBranleashAI()" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;" data-i18n="ai_use_included">Use Branleash AI</button> <button onclick="showAiGuide('branleash')" style="width:auto;padding:11px 18px;border:2px solid #0a7d4f;border-radius:10px;background:#fff;color:#0a7d4f;font-weight:bold;cursor:pointer;">📖 Guide</button>
+        <p class="meta" id="brlAiStatus" style="margin:0 0 10px;"></p><button type="button" onclick="useBranleashAI()" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;" data-i18n="ai_use_included">Use Branleash AI</button> <button type="button" onclick="showAiGuide('branleash')" style="width:auto;padding:11px 18px;border:2px solid #0a7d4f;border-radius:10px;background:#fff;color:#0a7d4f;font-weight:bold;cursor:pointer;">📖 Guide</button>
       </div>
       <div class="logo-card" style="border:2px solid #0a7d4f;border-radius:12px;padding:18px;background:#e8f6ef;">
         <div style="width:48px;height:48px;border-radius:12px;background:#5b5bd6;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold;">M</div>
         <div><b style="font-size:17px;">Muse</b> <span style="display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:bold;background:#e8f6ef;color:#0a7d4f;border:1px solid #0a7d4f;">Included</span></div>
         <p class="meta" style="margin:8px 0 12px;">Muse — included, powered by Branleash AI. No key needed. Command it from the Command Center — it drafts, plans and runs your work after your approval.</p>
         <p class="meta" style="margin:8px 0 12px;">Example command: "Plan my January marketing and show the budget before spending."</p>
-        <p class="meta" style="margin:0 0 10px;"></p><button onclick="location.href='command.html'" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Use Muse</button> <button onclick="showAiGuide('muse')" style="width:auto;padding:11px 18px;border:2px solid #0a7d4f;border-radius:10px;background:#fff;color:#0a7d4f;font-weight:bold;cursor:pointer;">📖 Guide</button>
+        <p class="meta" style="margin:0 0 10px;"></p><button type="button" onclick="location.href='command.html'" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Use Muse</button> <button type="button" onclick="showAiGuide('muse')" style="width:auto;padding:11px 18px;border:2px solid #0a7d4f;border-radius:10px;background:#fff;color:#0a7d4f;font-weight:bold;cursor:pointer;">📖 Guide</button>
       </div>
       <div class="logo-card" style="border:1px solid #e0e0e0;border-radius:12px;padding:18px;background:#fafafa;">
         <img src="https://www.google.com/s2/favicons?domain=chatgpt.com&sz=128" alt="ChatGPT" width="48" height="48" style="border-radius:12px;">
@@ -358,7 +358,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
         <p class="meta" style="margin:8px 0 12px;">Manage this account by chatting with your ChatGPT.</p>
         <p class="meta" style="margin:8px 0 12px;">Example command: "Plan my January marketing and show the budget before spending."</p>
         <p class="meta" style="margin:8px 0 12px;">Connect with your API key / MCP steps below — your AI drafts, you approve.</p>
-        <p class="meta" id="aiStatus_openai" style="margin:0 0 10px;"></p><button onclick="openAiKey('openai')" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Connect ChatGPT</button> <button id="aiDisc_openai" onclick="disconnectAiProvider('openai')" style="display:none;width:auto;padding:11px 18px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Disconnect</button> <button onclick="showAiGuide('openai')" style="width:auto;padding:11px 18px;border:2px solid #0a7d4f;border-radius:10px;background:#fff;color:#0a7d4f;font-weight:bold;cursor:pointer;">📖 Guide</button>
+        <p class="meta" id="aiStatus_openai" style="margin:0 0 10px;"></p><button type="button" onclick="openAiKey('openai')" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Connect ChatGPT</button> <button type="button" id="aiDisc_openai" onclick="disconnectAiProvider('openai')" style="display:none;width:auto;padding:11px 18px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Disconnect</button> <button type="button" onclick="showAiGuide('openai')" style="width:auto;padding:11px 18px;border:2px solid #0a7d4f;border-radius:10px;background:#fff;color:#0a7d4f;font-weight:bold;cursor:pointer;">📖 Guide</button>
       </div>
       <div class="logo-card" style="border:1px solid #e0e0e0;border-radius:12px;padding:18px;background:#fafafa;">
         <img src="https://www.google.com/s2/favicons?domain=gemini.google.com&sz=128" alt="Gemini" width="48" height="48" style="border-radius:12px;">
@@ -366,7 +366,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
         <p class="meta" style="margin:8px 0 12px;">Manage this account by chatting with your Gemini.</p>
         <p class="meta" style="margin:8px 0 12px;">Example command: "Analyse my market trend and suggest campaigns."</p>
         <p class="meta" style="margin:8px 0 12px;">Connect with your API key / MCP steps below — your AI drafts, you approve.</p>
-        <p class="meta" id="aiStatus_gemini" style="margin:0 0 10px;"></p><button onclick="openAiKey('gemini')" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Connect Gemini</button> <button id="aiDisc_gemini" onclick="disconnectAiProvider('gemini')" style="display:none;width:auto;padding:11px 18px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Disconnect</button> <button onclick="showAiGuide('gemini')" style="width:auto;padding:11px 18px;border:2px solid #0a7d4f;border-radius:10px;background:#fff;color:#0a7d4f;font-weight:bold;cursor:pointer;">📖 Guide</button>
+        <p class="meta" id="aiStatus_gemini" style="margin:0 0 10px;"></p><button type="button" onclick="openAiKey('gemini')" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Connect Gemini</button> <button type="button" id="aiDisc_gemini" onclick="disconnectAiProvider('gemini')" style="display:none;width:auto;padding:11px 18px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Disconnect</button> <button type="button" onclick="showAiGuide('gemini')" style="width:auto;padding:11px 18px;border:2px solid #0a7d4f;border-radius:10px;background:#fff;color:#0a7d4f;font-weight:bold;cursor:pointer;">📖 Guide</button>
       </div>
       <div class="logo-card" style="border:1px solid #e0e0e0;border-radius:12px;padding:18px;background:#fafafa;">
         <img src="https://www.google.com/s2/favicons?domain=claude.ai&sz=128" alt="Claude" width="48" height="48" style="border-radius:12px;">
@@ -374,7 +374,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
         <p class="meta" style="margin:8px 0 12px;">Manage this account by chatting with your Claude.</p>
         <p class="meta" style="margin:8px 0 12px;">Example command: "Make my monthly business plan and wait for my approval."</p>
         <p class="meta" style="margin:8px 0 12px;">Connect with your API key / MCP steps below — your AI drafts, you approve.</p>
-        <p class="meta" id="aiStatus_anthropic" style="margin:0 0 10px;"></p><button onclick="openAiKey('anthropic')" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Connect Claude</button> <button id="aiDisc_anthropic" onclick="disconnectAiProvider('anthropic')" style="display:none;width:auto;padding:11px 18px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Disconnect</button> <button onclick="showAiGuide('anthropic')" style="width:auto;padding:11px 18px;border:2px solid #0a7d4f;border-radius:10px;background:#fff;color:#0a7d4f;font-weight:bold;cursor:pointer;">📖 Guide</button>
+        <p class="meta" id="aiStatus_anthropic" style="margin:0 0 10px;"></p><button type="button" onclick="openAiKey('anthropic')" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Connect Claude</button> <button type="button" id="aiDisc_anthropic" onclick="disconnectAiProvider('anthropic')" style="display:none;width:auto;padding:11px 18px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Disconnect</button> <button type="button" onclick="showAiGuide('anthropic')" style="width:auto;padding:11px 18px;border:2px solid #0a7d4f;border-radius:10px;background:#fff;color:#0a7d4f;font-weight:bold;cursor:pointer;">📖 Guide</button>
       </div>
       <div class="logo-card" style="border:1px solid #e0e0e0;border-radius:12px;padding:18px;background:#fafafa;">
         <img src="https://www.google.com/s2/favicons?domain=deepseek.com&sz=128" alt="DeepSeek" width="48" height="48" style="border-radius:12px;">
@@ -382,7 +382,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
         <p class="meta" style="margin:8px 0 12px;">Manage this account by chatting with your DeepSeek.</p>
         <p class="meta" style="margin:8px 0 12px;">Example command: "Filter my contacts and tell me the campaign fit."</p>
         <p class="meta" style="margin:8px 0 12px;">Connect with your API key / MCP steps below — your AI drafts, you approve.</p>
-        <p class="meta" id="aiStatus_deepseek" style="margin:0 0 10px;"></p><button onclick="openAiKey('deepseek')" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Connect DeepSeek</button> <button id="aiDisc_deepseek" onclick="disconnectAiProvider('deepseek')" style="display:none;width:auto;padding:11px 18px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Disconnect</button> <button onclick="showAiGuide('deepseek')" style="width:auto;padding:11px 18px;border:2px solid #0a7d4f;border-radius:10px;background:#fff;color:#0a7d4f;font-weight:bold;cursor:pointer;">📖 Guide</button>
+        <p class="meta" id="aiStatus_deepseek" style="margin:0 0 10px;"></p><button type="button" onclick="openAiKey('deepseek')" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Connect DeepSeek</button> <button type="button" id="aiDisc_deepseek" onclick="disconnectAiProvider('deepseek')" style="display:none;width:auto;padding:11px 18px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Disconnect</button> <button type="button" onclick="showAiGuide('deepseek')" style="width:auto;padding:11px 18px;border:2px solid #0a7d4f;border-radius:10px;background:#fff;color:#0a7d4f;font-weight:bold;cursor:pointer;">📖 Guide</button>
       </div>
       <div class="logo-card" style="border:1px solid #e0e0e0;border-radius:12px;padding:18px;background:#fafafa;">
         <img src="https://www.google.com/s2/favicons?domain=grok.com&sz=128" alt="Grok" width="48" height="48" style="border-radius:12px;">
@@ -390,7 +390,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
         <p class="meta" style="margin:8px 0 12px;">Manage this account by chatting with your Grok.</p>
         <p class="meta" style="margin:8px 0 12px;">Example command: "Show my report and suggest the next campaign."</p>
         <p class="meta" style="margin:8px 0 12px;">Connect with your API key / MCP steps below — your AI drafts, you approve.</p>
-        <p class="meta" id="aiStatus_xai" style="margin:0 0 10px;"></p><button onclick="openAiKey('xai')" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Connect Grok</button> <button id="aiDisc_xai" onclick="disconnectAiProvider('xai')" style="display:none;width:auto;padding:11px 18px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Disconnect</button> <button onclick="showAiGuide('xai')" style="width:auto;padding:11px 18px;border:2px solid #0a7d4f;border-radius:10px;background:#fff;color:#0a7d4f;font-weight:bold;cursor:pointer;">📖 Guide</button>
+        <p class="meta" id="aiStatus_xai" style="margin:0 0 10px;"></p><button type="button" onclick="openAiKey('xai')" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Connect Grok</button> <button type="button" id="aiDisc_xai" onclick="disconnectAiProvider('xai')" style="display:none;width:auto;padding:11px 18px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Disconnect</button> <button type="button" onclick="showAiGuide('xai')" style="width:auto;padding:11px 18px;border:2px solid #0a7d4f;border-radius:10px;background:#fff;color:#0a7d4f;font-weight:bold;cursor:pointer;">📖 Guide</button>
       </div>
       <div class="logo-card" style="border:1px solid #e0e0e0;border-radius:12px;padding:18px;background:#fafafa;">
         <img src="https://www.google.com/s2/favicons?domain=perplexity.ai&sz=128" alt="Perplexity" width="48" height="48" style="border-radius:12px;">
@@ -398,7 +398,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
         <p class="meta" style="margin:8px 0 12px;">Manage this account by chatting with your Perplexity.</p>
         <p class="meta" style="margin:8px 0 12px;">Example command: "Research my market and draft a campaign from the latest trends."</p>
         <p class="meta" style="margin:8px 0 12px;">Connect with your API key / MCP steps below — your AI drafts, you approve.</p>
-        <p class="meta" id="aiStatus_perplexity" style="margin:0 0 10px;"></p><button onclick="openAiKey('perplexity')" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Connect Perplexity</button> <button id="aiDisc_perplexity" onclick="disconnectAiProvider('perplexity')" style="display:none;width:auto;padding:11px 18px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Disconnect</button> <button onclick="showAiGuide('perplexity')" style="width:auto;padding:11px 18px;border:2px solid #0a7d4f;border-radius:10px;background:#fff;color:#0a7d4f;font-weight:bold;cursor:pointer;">📖 Guide</button>
+        <p class="meta" id="aiStatus_perplexity" style="margin:0 0 10px;"></p><button type="button" onclick="openAiKey('perplexity')" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Connect Perplexity</button> <button type="button" id="aiDisc_perplexity" onclick="disconnectAiProvider('perplexity')" style="display:none;width:auto;padding:11px 18px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Disconnect</button> <button type="button" onclick="showAiGuide('perplexity')" style="width:auto;padding:11px 18px;border:2px solid #0a7d4f;border-radius:10px;background:#fff;color:#0a7d4f;font-weight:bold;cursor:pointer;">📖 Guide</button>
       </div>
       <div class="logo-card" style="border:1px solid #e0e0e0;border-radius:12px;padding:18px;background:#fafafa;">
         <img src="https://www.google.com/s2/favicons?domain=mistral.ai&sz=128" alt="Mistral" width="48" height="48" style="border-radius:12px;">
@@ -406,7 +406,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
         <p class="meta" style="margin:8px 0 12px;">Manage this account by chatting with your Mistral.</p>
         <p class="meta" style="margin:8px 0 12px;">Example command: "Write a short campaign in my language and show it before sending."</p>
         <p class="meta" style="margin:8px 0 12px;">Connect with your API key / MCP steps below — your AI drafts, you approve.</p>
-        <p class="meta" id="aiStatus_mistral" style="margin:0 0 10px;"></p><button onclick="openAiKey('mistral')" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Connect Mistral</button> <button id="aiDisc_mistral" onclick="disconnectAiProvider('mistral')" style="display:none;width:auto;padding:11px 18px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Disconnect</button> <button onclick="showAiGuide('mistral')" style="width:auto;padding:11px 18px;border:2px solid #0a7d4f;border-radius:10px;background:#fff;color:#0a7d4f;font-weight:bold;cursor:pointer;">📖 Guide</button>
+        <p class="meta" id="aiStatus_mistral" style="margin:0 0 10px;"></p><button type="button" onclick="openAiKey('mistral')" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Connect Mistral</button> <button type="button" id="aiDisc_mistral" onclick="disconnectAiProvider('mistral')" style="display:none;width:auto;padding:11px 18px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Disconnect</button> <button type="button" onclick="showAiGuide('mistral')" style="width:auto;padding:11px 18px;border:2px solid #0a7d4f;border-radius:10px;background:#fff;color:#0a7d4f;font-weight:bold;cursor:pointer;">📖 Guide</button>
       </div>
       <div class="logo-card" style="border:1px solid #e0e0e0;border-radius:12px;padding:18px;background:#fafafa;">
         <img src="https://www.google.com/s2/favicons?domain=z.ai&sz=128" alt="Z.ai" width="48" height="48" style="border-radius:12px;">
@@ -414,14 +414,14 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
         <p class="meta" style="margin:8px 0 12px;">Manage this account by chatting with your Z.ai (GLM).</p>
         <p class="meta" style="margin:8px 0 12px;">Example command: "Plan my week of posts and show the budget before spending."</p>
         <p class="meta" style="margin:8px 0 12px;">Connect with your API key / MCP steps below — your AI drafts, you approve.</p>
-        <p class="meta" id="aiStatus_zai" style="margin:0 0 10px;"></p><button onclick="openAiKey('zai')" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Connect Z.ai</button> <button id="aiDisc_zai" onclick="disconnectAiProvider('zai')" style="display:none;width:auto;padding:11px 18px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Disconnect</button> <button onclick="showAiGuide('zai')" style="width:auto;padding:11px 18px;border:2px solid #0a7d4f;border-radius:10px;background:#fff;color:#0a7d4f;font-weight:bold;cursor:pointer;">📖 Guide</button>
+        <p class="meta" id="aiStatus_zai" style="margin:0 0 10px;"></p><button type="button" onclick="openAiKey('zai')" style="width:auto;padding:11px 22px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Connect Z.ai</button> <button type="button" id="aiDisc_zai" onclick="disconnectAiProvider('zai')" style="display:none;width:auto;padding:11px 18px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Disconnect</button> <button type="button" onclick="showAiGuide('zai')" style="width:auto;padding:11px 18px;border:2px solid #0a7d4f;border-radius:10px;background:#fff;color:#0a7d4f;font-weight:bold;cursor:pointer;">📖 Guide</button>
       </div>
       <div class="logo-card" style="border:1px solid #e0e0e0;border-radius:12px;padding:18px;background:#fafafa;">
         <img src="https://www.google.com/s2/favicons?domain=copilot.microsoft.com&sz=128" alt="Microsoft Copilot" width="48" height="48" style="border-radius:12px;">
         <div><b style="font-size:17px;">Microsoft Copilot</b> <span style="display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:bold;background:#fff3cd;color:#8a6d00;border:1px solid #f5a623;">Coming Soon / On Demand</span></div>
         <p class="meta" style="margin:8px 0 12px;">Manage this account with Microsoft Copilot.</p>
         <p class="meta" style="margin:8px 0 12px;">Copilot works through Azure OpenAI (endpoint + key) — coming soon. Use ChatGPT or Gemini for now.</p>
-        <p class="meta" style="margin:0 0 10px;"></p><button onclick="showAiGuide('copilot')" style="width:auto;padding:11px 18px;border:2px solid #0a7d4f;border-radius:10px;background:#fff;color:#0a7d4f;font-weight:bold;cursor:pointer;">📖 Guide</button>
+        <p class="meta" style="margin:0 0 10px;"></p><button type="button" onclick="showAiGuide('copilot')" style="width:auto;padding:11px 18px;border:2px solid #0a7d4f;border-radius:10px;background:#fff;color:#0a7d4f;font-weight:bold;cursor:pointer;">📖 Guide</button>
       </div>
     </div>
     </div>
@@ -438,13 +438,13 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
       <label style="display:block;margin:6px 0;"><input type="checkbox" id="permApprove"> Approve plans</label>
       <p class="meta">⚠️ Spending money and sending messages always need your own approval — no key can do that alone.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
-        <button onclick="generateApiKey()" style="width:auto;padding:12px 24px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">🔑 Generate API Key</button>
-        <button onclick="revokeApiKey()" style="width:auto;padding:12px 24px;border:2px solid #c62828;border-radius:10px;background:white;color:#c62828;font-weight:bold;cursor:pointer;">🚫 Revoke Key</button>
+        <button type="button" onclick="generateApiKey()" style="width:auto;padding:12px 24px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">🔑 Generate API Key</button>
+        <button type="button" onclick="revokeApiKey()" style="width:auto;padding:12px 24px;border:2px solid #c62828;border-radius:10px;background:white;color:#c62828;font-weight:bold;cursor:pointer;">🚫 Revoke Key</button>
       </div>
       <div id="apiKeyBox" style="display:none;margin-top:14px;border:1px solid #f57f17;background:#fff8e1;border-radius:12px;padding:16px;">
         <p class="meta" style="margin:0 0 8px;"><b>Copy your key now — it is shown only once.</b> Keep it secret, like a password. Never share it in chat or email.</p>
         <code id="apiKeyValue" style="display:block;word-break:break-all;background:white;border:1px solid #ddd;border-radius:8px;padding:12px;font-size:14px;"></code>
-        <button onclick="copyApiKey()" style="width:auto;padding:10px 20px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;margin-top:10px;">📋 Copy Key</button>
+        <button type="button" onclick="copyApiKey()" style="width:auto;padding:10px 20px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;margin-top:10px;">📋 Copy Key</button>
       </div>
       <p class="meta" id="apiKeyStatus" style="margin-top:12px;"></p>
     </div>
@@ -490,7 +490,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
 
     <p id="msg"></p>
     <div class="prevnext">
-      <a href="/social_inbox.html">← Previous</a>
+      
       <a href="/reviews.html">Next →</a>
     </div>
   </div>
@@ -505,9 +505,9 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <p class="meta" style="margin:10px 0 0;" data-i18n="ai_saved">Key saved on the server. It is never shown again.</p>
     <p class="meta" id="aiKeyMsg" style="margin:10px 0 0;font-weight:bold;"></p>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
-      <button onclick="testAiKey()" style="width:auto;padding:12px 24px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;" data-i18n="ai_test">Test connection</button>
-      <button onclick="saveAiKey()" style="width:auto;padding:12px 24px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;" data-i18n="ai_save">Save key</button>
-      <button onclick="closeAiKey()" style="width:auto;padding:12px 24px;border:2px solid #999;border-radius:10px;background:#fff;color:#333;font-weight:bold;cursor:pointer;">Cancel</button>
+      <button type="button" onclick="testAiKey()" style="width:auto;padding:12px 24px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;" data-i18n="ai_test">Test connection</button>
+      <button type="button" onclick="saveAiKey()" style="width:auto;padding:12px 24px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;" data-i18n="ai_save">Save key</button>
+      <button type="button" onclick="closeAiKey()" style="width:auto;padding:12px 24px;border:2px solid #999;border-radius:10px;background:#fff;color:#333;font-weight:bold;cursor:pointer;">Cancel</button>
     </div>
   </div>
 </div>
@@ -516,7 +516,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <h2 id="aiGuideTitle" style="margin:0 0 10px;"></h2>
     <div id="aiGuideBody" style="color:#555;line-height:1.65;"></div>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
-      <button id="aiGuideCloseBtn" onclick="closeAiGuide()" style="width:auto;padding:12px 28px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Close</button>
+      <button type="button" id="aiGuideCloseBtn" onclick="closeAiGuide()" style="width:auto;padding:12px 28px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;">Close</button>
     </div>
   </div>
 </div>
@@ -525,7 +525,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <h2 id="infoTitle" style="margin:0 0 10px;"></h2>
     <p id="infoBody" style="color:#555;line-height:1.65;margin:0;"></p>
     <div id="infoExtra" style="margin-top:16px;"></div>
-    <button onclick="closeInfo()" style="width:auto;padding:12px 28px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;margin-top:14px;">OK</button>
+    <button type="button" onclick="closeInfo()" style="width:auto;padding:12px 28px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;margin-top:14px;">OK</button>
   </div>
 </div>
 <script>
@@ -636,7 +636,7 @@ function closeInfo(){ document.getElementById("infoModal").style.display = "none
   }catch(e){}
 })();
 </script>
-<script src="/support.js?v=cms9"></script>
+<script src="/support.js?v=cms12"></script>
 <script>
 // PWA: register service worker + Install App button
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("/sw.js").catch(function(){}); }
@@ -670,7 +670,7 @@ window.addEventListener("appinstalled", function(){ document.querySelectorAll("[
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){
       e.preventDefault();
       if (document.getElementById("lmSearch")) return;
-      const tabs = [["Dashboard","dashboard"],["Command Center","command"],["Customers","customers"],["Contacts","contacts"],["Contact Sources","sources"],["Pipeline","deals"],["Tasks","tasks"],["Timeline","timeline"],["Tickets","tickets"],["Segments","segments"],["Automation","automation"],["Customer Folder","folder"],["AI Assistant","assistant"],["Inbox","inbox"],["Social Inbox","social_inbox"],["Templates","templates"],["Approvals","approvals"],["Lead Forms","forms"],["Channels","channels"],["Reports","reports"],["Reviews","reviews"],["Services","services"],["Subscription","subscription"],["Checkout","checkout"],["Team","team"],["Agency","agency"],["Integrations","integrations"],["User Guide","guide"],["FAQs","faq"],["Cart","cart"]];
+      const tabs = [["Dashboard","dashboard"],["Command Center","command"],["Customers","customers"],["Contact Sources","sources"],["Pipeline","deals"],["Tasks","tasks"],["Timeline","timeline"],["Tickets","tickets"],["Segments","segments"],["Automation","automation"],["Customer Folder","folder"],["AI Assistant","assistant"],["Inbox","inbox"],["Templates","templates"],["Approvals","approvals"],["Lead Forms","forms"],["Reports","reports"],["Reviews","reviews"],["Services","services"],["Subscription","subscription"],["Checkout","checkout"],["Team","team"],["Agency","agency"],["Integrations","integrations"],["User Guide","guide"],["FAQs","faq"],["Cart","cart"]];
       const ov = document.createElement("div"); ov.id = "lmSearch";
       ov.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10000;display:flex;align-items:flex-start;justify-content:center;padding:60px 16px";
       ov.innerHTML = '<div style="background:#fff;border-radius:14px;max-width:480px;width:100%;padding:16px;color:#222"><input id="lmSearchIn" placeholder="🔍 Tab ya feature dhundein..." style="width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:16px"><div id="lmSearchList" style="margin-top:10px;max-height:320px;overflow:auto"></div></div>';
@@ -812,7 +812,7 @@ lmKeyStatus();
 
 <script>
 // ===== Meta Embedded Signup (WhatsApp) + Messenger/Instagram Page linking =====
-// Owner pastes PUBLIC IDs only in the separate Owner Panel settings: meta_app_id + meta_config_id.
+// Owner pastes PUBLIC IDs only in owner settings: meta_app_id + meta_config_id.
 // The App Secret never reaches the browser; code exchange happens in the
 // meta-connect Edge Function, which stores the token encrypted server-side.
 let _metaCfg = null, _fbReady = null, _waSession = {};
@@ -1093,7 +1093,7 @@ var AI_GUIDES = {
   openai: { name: "ChatGPT", key: "ai_guide_key_yes", cost: "ai_guide_paid_billing", url: "https://platform.openai.com/api-keys", steps: ["ai_guide_step_open","ai_guide_step_create_once","ai_guide_step_paste","ai_guide_step_save"], best: "ai_guide_best_openai" },
   gemini: { name: "Gemini", key: "ai_guide_key_yes", cost: "ai_guide_free", url: "https://aistudio.google.com/apikey", steps: ["ai_guide_step_open_google","ai_guide_step_getkey","ai_guide_step_paste","ai_guide_step_save"], best: "ai_guide_best_gemini" },
   anthropic: { name: "Claude", key: "ai_guide_key_yes", cost: "ai_guide_paid_5", url: "https://console.anthropic.com/settings/keys", steps: ["ai_guide_step_open","ai_guide_step_credits","ai_guide_step_paste","ai_guide_step_save"], best: "ai_guide_best_anthropic" },
-  deepseek: { name: "DeepSeek", key: "ai_guide_key_yes", cost: "ai_guide_cheap", url: "https://platform.deepseek.com/api_keys", steps: ["ai_guide_step_open","ai_guide_step_create","ai_guide_step_paste","ai_guide_step_save"], best: "ai_guide_best_deepseek" },
+  deepseek: { name: "DeepSeek", key: "ai_guide_key_yes", cost: "ai_guide_payg", url: "https://platform.deepseek.com/api_keys", steps: ["ai_guide_step_open","ai_guide_step_create","ai_guide_step_paste","ai_guide_step_save"], best: "ai_guide_best_deepseek" },
   xai: { name: "Grok", key: "ai_guide_key_yes", cost: "ai_guide_paid", url: "https://console.x.ai/", steps: ["ai_guide_step_open","ai_guide_step_apikeys","ai_guide_step_paste","ai_guide_step_save"], best: "ai_guide_best_xai" },
   perplexity: { name: "Perplexity", key: "ai_guide_key_yes", cost: "ai_guide_paid", url: "https://www.perplexity.ai/settings/api", steps: ["ai_guide_step_open","ai_guide_step_create","ai_guide_step_paste","ai_guide_step_save"], best: "ai_guide_best_perplexity" },
   mistral: { name: "Mistral", key: "ai_guide_key_yes", cost: "ai_guide_paid_trial", url: "https://console.mistral.ai/api-keys", steps: ["ai_guide_step_open","ai_guide_step_create","ai_guide_step_paste","ai_guide_step_save"], best: "ai_guide_best_mistral" },
@@ -1193,7 +1193,7 @@ function handleOAuthReturn(){
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ handleOAuthReturn(); wizRefresh(); aiRefresh(); });
 else { handleOAuthReturn(); wizRefresh(); aiRefresh(); }
 </script>
-<script>/* CMS v9 double-submit guard: one tap = one action on mutating buttons. */
+<script>/* CMS v12 double-submit guard: one tap = one action on mutating buttons. */
 (function(){var FNS=/^(?:CMS4\.(?:addCustomer|delCustomer|addNote|toggleOptin|addDeal|moveDeal|delDeal|addSegment|delSegment|approveSegment|decide|addForm|addField|delForm|submitForm|addRule|toggleRule|delRule|runRule|addTask|doneTask|snoozeTask|delTask|addTicket|cycleTicket|delTicket|addTimeline|addTemplate|delTemplate|importCsv|confirmImport|cancelImport|mergeDuplicates|recalcScores)|confirmOrder|placeOrder|signIn|signUp|saveKyc|submitReview|registerPartner|loginPartner|sendReply|sendSiReply|saveCustomer|createDeal|createTask|addTicket|addForm|addSegment|addRule|addTemplate|addStage|inviteMember|addClient|addContact|saveContact|createSegment|saveTemplate|decidePost|decideAi|deleteMyAccount|addBusiness|generateApiKey|saveAiKey|testAiKey|saveItem|saveMonthlyReport|selectPlan|joinTeam|saveRecovery|verify2FA|importContacts|saveAsCustomerDeal|createTicketFromChat|assignChat|addInternalNote|removeDuplicates|seedSector|applySector|disconnectChannel|disconnectAiProvider|revokeApiKey|changeRole|removeMember|completeTask|missTask|deleteTask|deleteDeal|deleteCustomer|markWon|markLost|saveDealEdit|closeDealWon|moveDeal|toggleRule|deleteRule|deleteTemplate|deleteStage|resolveTicket|addEntry|addRecordNote|aiSummary|submit|saveBio|publishBio)$/;
 document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("button"):null;if(!b||b.disabled)return;
 var oc=b.getAttribute("onclick")||"";var m=oc.match(/^\s*([A-Za-z_$][\w$.]*)\s*\(/);if(!m||!FNS.test(m[1]))return;

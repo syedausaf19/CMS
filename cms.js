@@ -1,15 +1,15 @@
-// Branleash CMS v9 (protocol final: lead scoring, duplicate merge,
+// Branleash CMS v12 (micro audit fix: trial/opt-in/approval/team/identity; v10/v11 kept) —
 // import wizard preview, reminders, weighted forecast — all real in-browser) — Customer Management (customers/results side of the
 // BMS -> Content Creation -> Branleash -> CMS cycle).
 // Every workspace below works right now in this browser (localStorage).
-// Cloud/team sync: run cms-v9.sql in Supabase, then connect — until then
+// Cloud/team sync: Coming Soon (cms-v10.sql is the schema for when it connects) — until then
 // the cloud sections on each page stay honest (sign-in / Coming Soon).
 // Rules: opt-in only, full calculation + approval before any send/spend,
 // never fake a send, prices owner-adjustable (badges are defaults).
 window.escHtml = function (s) { return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); };
 window.CMS = {
-  version: "cms9",
-  branleashUrl: "https://marketing-outreach-lac.vercel.app",
+  version: "cms12",
+  branleashUrl: "https://cms-sigma-indol.vercel.app", scmsUrl: "https://marketing-outreach-lac.vercel.app",
   honest: function (live) { return live ? "Connected" : "Coming Soon"; },
   sources: ["consented", "extractor", "uploaded"],
   cycle: ["BMS", "Content Creation", "Branleash", "CMS"]
@@ -19,13 +19,13 @@ window.CMS = {
   var KEY = "cms4_db";
   var STAGES = ["New", "Contacted", "Qualified", "Quoted", "Negotiation", "Won", "Lost"];
   function uid() { return "id" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
-  function today(offset) { var d = new Date(); d.setDate(d.getDate() + (offset || 0)); return d.toISOString().slice(0, 10); }
+  function today(offset) { var d = new Date(); d.setDate(d.getDate() + (offset || 0)); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
   function seed() {
     var c1 = uid(), c2 = uid(), c3 = uid(), c4 = uid();
     return {
       customers: [
         { id: c1, name: "Sample — Ahmed Raza", phone: "+92 300 0000001", city: "Lahore", tag: "VIP", source: "consented", optin: true, score: 85, value: 45000 },
-        { id: c2, name: "Sample — Fatima Noor", phone: "+92 321 0000002", city: "Karachi", tag: "New", source: "uploaded", optin: true, score: 60, value: 12000 },
+        { id: c2, name: "Sample — Fatima Noor", phone: "+92 321 0000002", city: "Karachi", tag: "New", source: "uploaded", optin: false, score: 35, value: 12000 },
         { id: c3, name: "Sample — City Clinic", phone: "+92 42 0000003", city: "Lahore", tag: "Clinic", source: "extractor", optin: false, score: 40, value: 0 },
         { id: c4, name: "Sample — Bilal Khan", phone: "+92 333 0000004", city: "Islamabad", tag: "VIP", source: "consented", optin: true, score: 72, value: 28000 }
       ],
@@ -47,17 +47,39 @@ window.CMS = {
       approvals: [], submissions: [], runs: []
     };
   }
-  var db;
-  try { db = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { db = null; }
-  if (!db || !db.customers) { db = seed(); save(); }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) {} }
-  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  var db, rawDb = null;
+  try { rawDb = localStorage.getItem(KEY); db = JSON.parse(rawDb || "null"); } catch (e) { db = null; }
+  if (!db || !Array.isArray(db.customers)) {
+    if (rawDb) { try { localStorage.setItem(KEY + "_backup_" + Date.now(), rawDb); } catch (e) {} }
+    db = seed(); save();
+  }
+  ["deals","tasks","tickets","timeline","templates","forms","segments","rules","approvals","submissions","runs"].forEach(function (k) { if (!Array.isArray(db[k])) db[k] = []; });
+  function safeId(v) { var x = String(v || "").replace(/[^A-Za-z0-9_-]/g, ""); return x || uid(); }
+  db.customers = db.customers.filter(function (c) { return c && typeof c === "object"; });
+  db.customers.forEach(function (c) {
+    c.id = safeId(c.id); c.name = String(c.name || ""); c.phone = String(c.phone || ""); c.city = String(c.city || "");
+    c.tag = String(c.tag || ""); c.email = String(c.email || "");
+    if (["consented","uploaded","extractor"].indexOf(c.source) < 0) c.source = "uploaded";
+    c.optin = !!c.optin && c.source !== "extractor";
+    c.value = Math.max(0, Number(c.value || 0) || 0); c.score = Math.max(0, Math.min(100, Number(c.score || 0) || 0));
+  });
+  ["deals","tasks","tickets","timeline","templates","forms","segments","rules","approvals","submissions"].forEach(function (k) {
+    db[k] = db[k].filter(function (x) { return x && typeof x === "object"; });
+    db[k].forEach(function (x) { x.id = safeId(x.id); if (x.customerId) x.customerId = safeId(x.customerId); });
+  });
+  db.deals.forEach(function (d) { if (STAGES.indexOf(d.stage) < 0) d.stage = "New"; d.value = Math.max(0, Number(d.value || 0) || 0); d.title = String(d.title || ""); d.close = String(d.close || ""); });
+  db.forms.forEach(function (f) { if (!Array.isArray(f.fields)) f.fields = []; f.fields = f.fields.filter(function (x) { return x && typeof x === "object"; }); });
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(db)); return true; }
+    catch (e) { var m = document.getElementById("cms4msg"); if (m) m.textContent = "Storage is full — export CSV now, then delete old sample rows. Latest change may not be saved."; return false; }
+  }
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
   function cust(id) { return db.customers.find(function (c) { return c.id === id; }); }
   function cname(id) { var c = cust(id); return c ? c.name : "—"; }
   function log(customerId, kind, text) { db.timeline.unshift({ id: uid(), customerId: customerId || "", kind: kind, text: text, at: today(0) }); }
   function money(n) { return "Rs " + Number(n || 0).toLocaleString(); }
   function csvDownload(name, rows) {
-    var csv = rows.map(function (r) { return r.map(function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; }).join(","); }).join("\n");
+    var csv = rows.map(function (r) { return r.map(function (v) { var s = String(v == null ? "" : v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; }).join(","); }).join("\n");
     var a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv" }));
     a.download = name; document.body.appendChild(a); a.click(); a.remove();
@@ -75,13 +97,13 @@ window.CMS = {
   var PROB = { "New": 10, "Contacted": 25, "Qualified": 40, "Quoted": 60, "Negotiation": 75, "Won": 100, "Lost": 0 };
   function normPhone(p) { var d = String(p || "").replace(/\D/g, ""); if (d.indexOf("92") === 0 && d.length > 10) d = d.slice(2); if (d.indexOf("0") === 0) d = d.slice(1); return d; }
   function scoreCustomer(c) {
-    var score = 10, reasons = [];
+    var score = 10, reasons = [["Base score", 10]];
     function add(n, label) { score += n; reasons.push([label, n]); }
     if (c.optin) add(20, "Opted in");
-    if (c.source === "consented") add(15, "Consented source"); else if (c.source === "uploaded") add(5, "Consented source");
+    if (c.source === "consented") add(15, "Consented source"); else if (c.source === "uploaded") add(5, "Uploaded source");
     if (normPhone(c.phone).length >= 7) add(10, "Has phone");
     if (c.city) add(5, "Has city");
-    if (/vip/i.test(c.tag || "")) add(10, "VIP tag"); else if (c.tag) add(5, "VIP tag");
+    if (/vip/i.test(c.tag || "")) add(10, "VIP tag"); else if (c.tag) add(5, "Has tag");
     if (Number(c.value || 0) >= 50000) add(15, "Lifetime value"); else if (Number(c.value || 0) >= 10000) add(10, "Lifetime value"); else if (Number(c.value || 0) > 0) add(5, "Lifetime value");
     var myDeals = db.deals.filter(function (d) { return d.customerId === c.id; });
     var open = myDeals.filter(function (d) { return d.stage !== "Won" && d.stage !== "Lost"; });
@@ -94,13 +116,16 @@ window.CMS = {
   }
   function scoreBand(n) { return n >= 70 ? "Hot" : n >= 40 ? "Warm" : "Cold"; }
   function dupPairs() {
-    var pairs = [], seen = {};
-    for (var i = 0; i < db.customers.length; i++) for (var j = i + 1; j < db.customers.length; j++) {
-      var a = db.customers[i], b = db.customers[j];
-      var samePhone = normPhone(a.phone).length >= 7 && normPhone(a.phone) === normPhone(b.phone);
-      var sameNameCity = a.name.trim().toLowerCase() === b.name.trim().toLowerCase() && a.city && a.city.trim().toLowerCase() === String(b.city || "").trim().toLowerCase();
-      if ((samePhone || sameNameCity) && !seen[a.id + b.id]) { seen[a.id + b.id] = 1; pairs.push([a, b]); }
-    }
+    var byPhone = {}, byNameCity = {}, pairs = [], seen = {};
+    db.customers.forEach(function (c) {
+      var p = normPhone(c.phone), nc = c.city ? String(c.name || "").trim().toLowerCase() + "|" + String(c.city).trim().toLowerCase() : "";
+      [["p:" + p, p.length >= 7], ["n:" + nc, !!nc]].forEach(function (pair) {
+        if (!pair[1]) return;
+        var first = pair[0].charAt(0) === "p" ? byPhone[p] : byNameCity[nc];
+        if (first && first.id !== c.id && !seen[first.id + "|" + c.id]) { seen[first.id + "|" + c.id] = 1; pairs.push([first, c]); }
+        if (!first) { if (pair[0].charAt(0) === "p") byPhone[p] = c; else byNameCity[nc] = c; }
+      });
+    });
     return pairs;
   }
   function forecast() {
@@ -111,13 +136,17 @@ window.CMS = {
     var closing = open.filter(function (d) { return String(d.close || "").slice(0, 7) === month; })
       .reduce(function (a, d) { return a + Number(d.value || 0) * (PROB[d.stage] || 0) / 100; }, 0);
     var overdue = open.filter(function (d) { return d.close && d.close < today(0); }).length;
-    return { weighted: Math.round(weighted), won: won, total: Math.round(weighted) + won, closing: Math.round(closing), overdue: overdue, open: open };
+    return { weighted: Math.round(weighted), won: won, total: Math.round(weighted), closing: Math.round(closing), overdue: overdue, open: open };
   }
   function reminderTasks() {
-    return db.tasks.filter(function (t) { return !t.done && t.due <= today(7); })
+    return db.tasks.filter(function (t) { return !t.done && t.due && t.due <= today(7); })
       .sort(function (a, b) { return String(a.due).localeCompare(String(b.due)); });
   }
   function parseCsv(text) {
+    var firstLine = String(text || "").split(/\r?\n/)[0] || "";
+    if (firstLine.indexOf(",") < 0 && (firstLine.indexOf(";") > -1 || firstLine.indexOf("\t") > -1)) {
+      text = String(text).split(/\r?\n/).map(function (l) { return l.replace(/[;\t]/g, ","); }).join("\n");
+    }
     var rows = [], row = [], cell = "", q = false, i, ch;
     for (i = 0; i < text.length; i++) { ch = text[i];
       if (q) { if (ch === '"' && text[i + 1] === '"') { cell += '"'; i++; } else if (ch === '"') q = false; else cell += ch; }
@@ -127,24 +156,32 @@ window.CMS = {
       else cell += ch;
     }
     row.push(cell.trim()); if (row.join("")) rows.push(row);
-    if (!rows.length) return { ready: [], dup: 0, invalid: 0 };
-    var headRow = rows[0].map(function (x) { return x.toLowerCase(); });
-    var isHeader = headRow.some(function (x) { return /name|phone|mobile|whatsapp|city|tag/.test(x); });
-    var idx = { name: 0, phone: 1, city: 2, tag: 3 };
+    if (!rows.length) return { ready: [], dup: 0, invalid: 0, truncated: 0 };
+    var headRow = rows[0].map(function (x) { return x.toLowerCase().trim(); });
+    var headHits = headRow.filter(function (x) { return /^(name|customer|phone|mobile|whatsapp|city|tag|segment|email|e-mail)$/.test(x); }).length;
+    var isHeader = headHits >= 2;
+    var idx = { name: 0, phone: 1, city: 2, tag: 3, email: -1 };
     if (isHeader) { headRow.forEach(function (x, k) {
-      if (/name/.test(x)) idx.name = k; else if (/phone|mobile|whatsapp/.test(x)) idx.phone = k;
-      else if (/city/.test(x)) idx.city = k; else if (/tag|segment/.test(x)) idx.tag = k; }); rows = rows.slice(1); }
-    var ready = [], dup = 0, invalid = 0, seenPhones = {};
+      if (/^(name|customer)$/.test(x)) idx.name = k; else if (/^(phone|mobile|whatsapp)$/.test(x)) idx.phone = k;
+      else if (x === "city") idx.city = k; else if (/^(tag|segment)$/.test(x)) idx.tag = k;
+      else if (/^(email|e-mail)$/.test(x)) idx.email = k; }); rows = rows.slice(1); }
+    var truncated = Math.max(0, rows.length - 5000);
+    if (rows.length > 5000) rows = rows.slice(0, 5000);
+    var ready = [], dup = 0, invalid = 0, seenPhones = {}, seenNameCity = {};
+    db.customers.forEach(function (c) { if (c.city) seenNameCity[String(c.name||"").trim().toLowerCase() + "|" + String(c.city).trim().toLowerCase()] = 1; });
     db.customers.forEach(function (c) { var p = normPhone(c.phone); if (p.length >= 7) seenPhones[p] = 1; });
     rows.forEach(function (r) {
       var name = r[idx.name] || "", phone = r[idx.phone] || "";
       if (!name || (phone && normPhone(phone).length < 7)) { invalid++; return; }
       var p = normPhone(phone);
       if (p.length >= 7 && seenPhones[p]) { dup++; return; }
+      var nc = name.trim().toLowerCase() + "|" + String(r[idx.city] || "").trim().toLowerCase();
+      if (r[idx.city] && seenNameCity[nc]) { dup++; return; }
       if (p.length >= 7) seenPhones[p] = 1;
-      ready.push({ name: name, phone: phone, city: r[idx.city] || "", tag: r[idx.tag] || "" });
+      if (r[idx.city]) seenNameCity[nc] = 1;
+      ready.push({ name: name, phone: phone, city: r[idx.city] || "", tag: r[idx.tag] || "", email: idx.email > -1 ? (r[idx.email] || "") : "" });
     });
-    return { ready: ready, dup: dup, invalid: invalid };
+    return { ready: ready, dup: dup, invalid: invalid, truncated: truncated };
   }
   var page = (location.pathname.split("/").pop() || "index.html").replace(".html", "");
   var PAGES = ["dashboard", "customers", "deals", "segments", "forms", "automation", "tasks", "tickets", "timeline", "templates", "reports", "approvals", "sources"];
@@ -167,14 +204,14 @@ window.CMS = {
   function head(title) {
     return "<h2>" + title + "</h2><p class=\"note\"><span class=\"badge\">Working now</span> "
       + "Saved in this browser (localStorage). Sample rows are labelled Sample — delete them anytime. "
-      + "Team/cloud sync: run cms-v9.sql in Supabase and sign in below. "
+      + "Cloud/team sync: Coming Soon — this workspace is saved in this browser only. "
       + "Opt-in only — full calculation + your approval before any send or spend. Nothing is sent from here.</p>"
       + "<p class=\"note\"><span class=\"badge\">Included in plan</span> <span class=\"badge warn\">Credits</span> <span class=\"badge warn\">Coming Soon</span></p>"
       + "<p class=\"msg\" id=\"cms4msg\"></p>";
   }
   function say(t) { var m = document.getElementById("cms4msg"); if (m) m.textContent = t; }
   function custOptions(sel) {
-    return db.customers.map(function (c) { return "<option value=\"" + c.id + "\"" + (c.id === sel ? " selected" : "") + ">" + esc(c.name) + "</option>"; }).join("");
+    return db.customers.map(function (c) { return "<option value=\"" + esc(c.id) + "\"" + (c.id === sel ? " selected" : "") + ">" + esc(c.name) + "</option>"; }).join("");
   }
   function val(id) { var e = document.getElementById(id); return e ? e.value.trim() : ""; }
   var R = {};
@@ -182,17 +219,22 @@ window.CMS = {
     var open = db.deals.filter(function (d) { return d.stage !== "Won" && d.stage !== "Lost"; });
     var pipe = open.reduce(function (a, d) { return a + Number(d.value || 0); }, 0);
     var fc = forecast();
-    var hot = db.customers.slice().sort(function (a, b) { return (b.score || 0) - (a.score || 0); }).slice(0, 5);
+    var hot = db.customers.filter(function (c) { return (c.score || 0) >= 70; }).sort(function (a, b) { return (b.score || 0) - (a.score || 0); }).slice(0, 5);
     var rem = reminderTasks();
-    var q = (window._cms9q || "").toLowerCase();
+    var q = (window._cms10q || "").toLowerCase();
     var results = "";
     if (q) {
       var hits = [];
-      db.customers.forEach(function (c) { if ((c.name + c.phone + c.city + c.tag).toLowerCase().indexOf(q) > -1) hits.push(["customers.html", c.name]); });
-      db.deals.forEach(function (d) { if ((d.title + cname(d.customerId)).toLowerCase().indexOf(q) > -1) hits.push(["deals.html", d.title]); });
-      db.tasks.forEach(function (t) { if ((t.title + cname(t.customerId)).toLowerCase().indexOf(q) > -1) hits.push(["tasks.html", t.title]); });
-      db.tickets.forEach(function (t) { if ((t.subject + cname(t.customerId)).toLowerCase().indexOf(q) > -1) hits.push(["tickets.html", t.subject]); });
-      results = hits.length ? hits.map(function (x) { return "<div class=\"card\"><a href=\"/" + x[0] + "\">" + esc(x[1]) + "</a></div>"; }).join("") : "<p>No results.</p>";
+      db.customers.forEach(function (c) { if ([c.name,c.phone,c.city,c.tag].join(" ").toLowerCase().indexOf(q) > -1) hits.push(["customers.html", "Customer: " + c.name]); });
+      db.deals.forEach(function (d) { if ([d.title,cname(d.customerId)].join(" ").toLowerCase().indexOf(q) > -1) hits.push(["deals.html", "Deal: " + d.title]); });
+      db.tasks.forEach(function (t) { if ([t.title,cname(t.customerId)].join(" ").toLowerCase().indexOf(q) > -1) hits.push(["tasks.html", "Task: " + t.title]); });
+      db.tickets.forEach(function (t) { if ([t.subject,cname(t.customerId)].join(" ").toLowerCase().indexOf(q) > -1) hits.push(["tickets.html", "Ticket: " + t.subject]); });
+      db.templates.forEach(function (t) { if ((t.name + " " + t.body).toLowerCase().indexOf(q) > -1) hits.push(["templates.html", "Template: " + t.name]); });
+      db.segments.forEach(function (t) { if (String(t.name || "").toLowerCase().indexOf(q) > -1) hits.push(["segments.html", "Segment: " + t.name]); });
+      db.forms.forEach(function (t) { if (String(t.name || "").toLowerCase().indexOf(q) > -1) hits.push(["forms.html", "Form: " + t.name]); });
+      db.timeline.forEach(function (t) { if ((t.text + " " + cname(t.customerId)).toLowerCase().indexOf(q) > -1) hits.push(["timeline.html", "Timeline: " + t.text]); });
+      results = hits.length ? hits.slice(0, 50).map(function (x) { return "<div class=\"card\"><a href=\"/" + x[0] + "\">" + esc(x[1]) + "</a></div>"; }).join("")
+        + (hits.length > 50 ? "<p class=\"note\">Showing first 50 of " + hits.length + " results — search more words to narrow.</p>" : "") : "<p>No results.</p>";
     }
     var cards = [["Customers", db.customers.length, "customers.html"], ["Open deals", open.length, "deals.html"],
       ["Pipeline value", money(pipe), "deals.html"], ["Weighted forecast", money(fc.total), "reports.html"],
@@ -201,22 +243,22 @@ window.CMS = {
       ["Waiting approval", db.approvals.filter(function (a) { return a.status === "Waiting"; }).length, "approvals.html"]];
     return head("🎯 CMS Workspace — one window")
       + "<p class=\"note\">Branleash cycle: BMS → Content Creation → Branleash → <b>CMS (customers &amp; results)</b>. "
-      + "Prices (owner-adjustable defaults): <span class=\"badge\">Premium</span> <span class=\"badge\">Base $72/mo</span> <span class=\"badge\">Advance $149/mo</span> <span class=\"badge\">Pro $199/mo</span></p>"
+      + "Plans: <span class=\"badge\">Base</span> <span class=\"badge\">Advance</span> <span class=\"badge\">Pro</span> — prices are set by the owner and shown on the Subscription page.</p>"
       + "<div class=\"grid\">" + cards.map(function (c) {
         return "<a class=\"card\" href=\"/" + c[2] + "\" style=\"text-decoration:none;color:#222\"><b style=\"font-size:24px;color:#0a7d4f\">" + c[1] + "</b><br>" + c[0] + "</a>";
       }).join("") + "</div>"
       + "<h3>Global search</h3><div class=\"grid\"><div><label>Global search</label>"
-      + "<input id=\"g9q\" value=\"" + esc(window._cms9q || "") + "\" placeholder=\"Search customers, deals, tasks, tickets\"></div></div>"
-      + "<button class=\"btn\" onclick=\"CMS4.globalSearch()\">Global search</button>" + results
+      + "<input id=\"g9q\" value=\"" + esc(window._cms10q || "") + "\" placeholder=\"Search customers, deals, tasks, tickets, templates\"></div></div>"
+      + "<button type=\"button\" class=\"btn\" onclick=\"CMS4.globalSearch()\">Global search</button>" + results
       + "<h3>🔥 Hot leads</h3>" + (hot.map(function (c) {
           return "<div class=\"card\"><b>" + esc(c.name) + "</b> · <span>Lead score</span> " + (c.score || 0)
             + " <span class=\"badge\">" + scoreBand(c.score || 0) + "</span> " + (c.optin ? "<span class=\"badge\">Opted in</span>" : "<span class=\"badge bad\">No opt-in</span>") + "</div>";
         }).join("") || "<p>No results.</p>")
       + "<h3>🔔 Reminders — overdue, today and next 7 days</h3>"
       + (rem.slice(0, 5).map(function (t) {
-          return "<div class=\"card\">" + (t.due < today(0) ? "<span class=\"badge bad\">Overdue</span> " : "") + "<b>" + esc(t.title) + "</b> — " + esc(cname(t.customerId)) + " · " + t.due + "</div>";
+          return "<div class=\"card\">" + (t.due < today(0) ? "<span class=\"badge bad\">Overdue</span> " : "") + "<b>" + esc(t.title) + "</b> — " + esc(cname(t.customerId)) + " · " + esc(t.due) + "</div>";
         }).join("") || "<p>No results.</p>")
-      + "<button class=\"btn ghost\" onclick=\"CMS4.enableReminders()\">Enable browser reminders</button>"
+      + "<button type=\"button\" class=\"btn ghost\" onclick=\"CMS4.enableReminders()\">Enable browser reminders</button>"
       + "<p class=\"note\">Reminders work while this app is open on this device.</p>";
   };
   var selCust = "";
@@ -224,29 +266,30 @@ window.CMS = {
     var q = (window._cms4q || "").toLowerCase();
     var list = db.customers.filter(function (c) { return !q || (c.name + c.city + c.tag + c.phone).toLowerCase().indexOf(q) > -1; });
     var h = head("👥 Customer 360")
-      + "<div class=\"grid\"><div><label>Search</label><input id=\"c4q\" value=\"" + esc(window._cms4q || "") + "\" placeholder=\"Name, city, tag, phone\"></div></div>"
-      + "<button class=\"btn\" onclick=\"CMS4.search()\">Search</button>"
-      + "<button class=\"btn ghost\" onclick=\"CMS4.exportCustomers()\">⬇ CSV</button>"
-      + "<button class=\"btn ghost\" onclick=\"CMS4.recalcScores()\">Recalculate scores</button>"
+      + "<div class=\"grid\"><div><label for=\"c4q\">Search</label><input id=\"c4q\" value=\"" + esc(window._cms4q || "") + "\" placeholder=\"Name, city, tag, phone\"></div></div>"
+      + "<button type=\"button\" class=\"btn\" onclick=\"CMS4.search()\">Search</button>"
+      + "<button type=\"button\" class=\"btn ghost\" onclick=\"CMS4.exportCustomers()\">⬇ CSV</button>"
+      + "<button type=\"button\" class=\"btn ghost\" onclick=\"CMS4.recalcScores()\">Recalculate scores</button>"
       + "<h3>➕ Add customer</h3><div class=\"grid\">"
-      + "<div><label>Name</label><input id=\"c4name\"></div><div><label>Phone / WhatsApp</label><input id=\"c4phone\"></div>"
-      + "<div><label>City</label><input id=\"c4city\"></div><div><label>Tag</label><input id=\"c4tag\"></div>"
-      + "<div><label>Source</label><select id=\"c4source\"><option value=\"consented\">Consented</option><option value=\"uploaded\">Uploaded sheet</option><option value=\"extractor\">Public business listing</option></select></div>"
-      + "<div><label>Opt-in (permission to message)</label><select id=\"c4optin\"><option value=\"0\">No</option><option value=\"1\">Yes — opted in</option></select></div></div>"
-      + "<button class=\"btn\" onclick=\"CMS4.addCustomer()\">Add customer</button>"
+      + "<div><label for=\"c4name\">Name</label><input id=\"c4name\"></div><div><label for=\"c4phone\">Phone / WhatsApp</label><input id=\"c4phone\"></div>"
+      + "<div><label for=\"c4city\">City</label><input id=\"c4city\"></div><div><label for=\"c4tag\">Tag</label><input id=\"c4tag\"></div>"
+      + "<div><label for=\"c4source\">Source</label><select id=\"c4source\"><option value=\"consented\">Consented</option><option value=\"uploaded\">Uploaded sheet</option><option value=\"extractor\">Public business listing</option></select></div>"
+      + "<div><label for=\"c4optin\">Opt-in (permission to message)</label><select id=\"c4optin\"><option value=\"0\">No</option><option value=\"1\">Yes — opted in</option></select></div></div>"
+      + "<button type=\"button\" class=\"btn\" onclick=\"CMS4.addCustomer()\">Add customer</button>"
       + "<h3>Customers (" + list.length + ")</h3><div class=\"grid\">"
-      + (list.map(function (c) {
+      + (list.slice(0, 200).map(function (c) {
         return "<div class=\"card\"><b>" + esc(c.name) + "</b><br>" + esc(c.phone) + " · " + esc(c.city)
           + "<br><span class=\"badge" + (c.optin ? "" : " bad") + "\">" + (c.optin ? "Opted in" : "No opt-in") + "</span> "
           + "<span class=\"badge warn\">" + esc(c.tag || "—") + "</span> <span class=\"badge\">Score " + (c.score || 0) + "</span> <span class=\"badge\">" + scoreBand(c.score || 0) + "</span>"
-          + "<br><button class=\"btn\" onclick=\"CMS4.open360('" + c.id + "')\">Open 360</button>"
-          + "<button class=\"btn danger\" onclick=\"CMS4.delCustomer('" + c.id + "')\">Delete</button></div>";
-      }).join("") || "<p>No customers found.</p>") + "</div>";
+          + "<br><button type=\"button\" class=\"btn\" onclick=\"CMS4.open360('" + esc(c.id) + "')\">Open 360</button>"
+          + "<button type=\"button\" class=\"btn danger\" onclick=\"CMS4.delCustomer('" + esc(c.id) + "')\">Delete</button></div>";
+      }).join("") || "<p>No customers found.</p>") + "</div>"
+      + (list.length > 200 ? "<p class=\"note\">Showing first 200 of " + list.length + " customers — use Search to narrow.</p>" : "");
     var dups = dupPairs();
     h += "<h3>Duplicate customers</h3><p class=\"note\">Same phone or same name and city.</p>"
       + (dups.map(function (pr) {
           return "<div class=\"card\"><b>" + esc(pr[0].name) + "</b> (" + esc(pr[0].phone) + ") ↔ <b>" + esc(pr[1].name) + "</b> (" + esc(pr[1].phone) + ")"
-            + "<br><button class=\"btn\" onclick=\"CMS4.mergeDuplicates('" + pr[0].id + "','" + pr[1].id + "')\">Merge into first</button></div>";
+            + "<br><button type=\"button\" class=\"btn\" onclick=\"CMS4.mergeDuplicates('" + pr[0].id + "','" + esc(pr[1].id) + "')\">Merge into first</button></div>";
         }).join("") || "<p>No duplicates found.</p>");
     var c = cust(selCust);
     if (c) {
@@ -257,13 +300,13 @@ window.CMS = {
       h += "<h3>🔎 " + esc(c.name) + " — full record</h3><div class=\"card\">"
         + esc(c.phone) + " · " + esc(c.city) + " · Source: " + esc(c.source) + " · Lifetime value: " + money(c.value)
         + "<br><b>Score reasons</b>: " + scoreCustomer(c).reasons.map(function (r) { return "<span class=\"badge\"><span>" + r[0] + "</span> " + (r[1] > 0 ? "+" : "") + r[1] + "</span>"; }).join(" ")
-        + "<br><b>Deals:</b> " + (deals.map(function (d) { return esc(d.title) + " (" + d.stage + ", " + money(d.value) + ")"; }).join("; ") || "none")
-        + "<br><b>Open tasks:</b> " + (tasks.map(function (t) { return esc(t.title) + " — " + t.due; }).join("; ") || "none")
+        + "<br><b>Deals:</b> " + (deals.map(function (d) { return esc(d.title) + " (" + esc(d.stage) + ", " + money(d.value) + ")"; }).join("; ") || "none")
+        + "<br><b>Open tasks:</b> " + (tasks.map(function (t) { return esc(t.title) + " — " + esc(t.due); }).join("; ") || "none")
         + "<br><b>Tickets:</b> " + (tickets.map(function (t) { return esc(t.subject) + " (" + escHtml(t.status) + ")"; }).join("; ") || "none")
-        + "<br><b>Timeline:</b><br>" + (tl.map(function (t) { return "• " + t.at + " [" + t.kind + "] " + esc(t.text); }).join("<br>") || "nothing yet")
-        + "<label>Add note</label><input id=\"c4note\" placeholder=\"Note for this customer\">"
-        + "<button class=\"btn\" onclick=\"CMS4.addNote('" + c.id + "')\">Save note</button>"
-        + "<button class=\"btn ghost\" onclick=\"CMS4.toggleOptin('" + c.id + "')\">" + (c.optin ? "Remove opt-in" : "Mark opted in") + "</button></div>";
+        + "<br><b>Timeline:</b><br>" + (tl.map(function (t) { return "• " + esc(t.at) + " [" + esc(t.kind) + "] " + esc(t.text); }).join("<br>") || "nothing yet")
+        + "<label for=\"c4note\">Add note</label><input id=\"c4note\" placeholder=\"Note for this customer\">"
+        + "<button type=\"button\" class=\"btn\" onclick=\"CMS4.addNote('" + esc(c.id) + "')\">Save note</button>"
+        + "<button type=\"button\" class=\"btn ghost\" onclick=\"CMS4.toggleOptin('" + esc(c.id) + "')\">" + (c.optin ? "Remove opt-in" : "Mark opted in") + "</button></div>";
     }
     return h;
   };
@@ -272,61 +315,61 @@ window.CMS = {
     var h = head("📊 Pipeline — drag deals between stages")
       + "<div class=\"card\"><span>Weighted forecast</span>: <b>" + money(fc.total) + "</b> · <span>Closing this month</span>: <b>" + money(fc.closing) + "</b>"
       + (fc.overdue ? " · <span class=\"badge bad\">Overdue close date</span> " + fc.overdue : "") + "</div>"
-      + "<h3>➕ New deal</h3><div class=\"grid\"><div><label>Deal title</label><input id=\"d4title\"></div>"
-      + "<div><label>Customer</label><select id=\"d4cust\">" + custOptions() + "</select></div>"
-      + "<div><label>Value (Rs)</label><input id=\"d4value\" type=\"number\" value=\"0\"></div>"
-      + "<div><label>Expected close</label><input id=\"d4close\" type=\"date\"></div>"
-      + "<div><label>Stage</label><select id=\"d4stage\">" + STAGES.map(function (s) { return "<option>" + s + "</option>"; }).join("") + "</select></div></div>"
-      + "<button class=\"btn\" onclick=\"CMS4.addDeal()\">Add deal</button><div class=\"board\">";
+      + "<h3>➕ New deal</h3><div class=\"grid\"><div><label for=\"d4title\">Deal title</label><input id=\"d4title\"></div>"
+      + "<div><label for=\"d4cust\">Customer</label><select id=\"d4cust\">" + custOptions() + "</select></div>"
+      + "<div><label for=\"d4value\">Value (Rs)</label><input id=\"d4value\" type=\"number\" value=\"0\"></div>"
+      + "<div><label for=\"d4close\">Expected close</label><input id=\"d4close\" type=\"date\"></div>"
+      + "<div><label for=\"d4stage\">Stage</label><select id=\"d4stage\">" + STAGES.map(function (s) { return "<option>" + s + "</option>"; }).join("") + "</select></div></div>"
+      + "<button type=\"button\" class=\"btn\" onclick=\"CMS4.addDeal()\">Add deal</button><div class=\"board\">";
     STAGES.forEach(function (s) {
       var ds = db.deals.filter(function (d) { return d.stage === s; });
       var tot = ds.reduce(function (a, d) { return a + Number(d.value || 0); }, 0);
       h += "<div class=\"col\" ondragover=\"event.preventDefault()\" ondrop=\"CMS4.drop(event,'" + s + "')\"><b>" + s + "</b><br><span class=\"badge\">" + ds.length + " · " + money(tot) + "</span>"
         + ds.map(function (d) {
-          return "<div class=\"deal\" draggable=\"true\" ondragstart=\"event.dataTransfer.setData('text','" + d.id + "')\"><b>" + esc(d.title) + "</b><br>"
+          return "<div class=\"deal\" draggable=\"true\" ondragstart=\"event.dataTransfer.setData('text','" + esc(d.id) + "')\"><b>" + esc(d.title) + "</b><br>"
             + esc(cname(d.customerId)) + "<br>" + money(d.value)
             + "<br><span>Probability</span> " + (PROB[d.stage] || 0) + "% · <span>Weighted value</span> " + money(Math.round(Number(d.value || 0) * (PROB[d.stage] || 0) / 100))
             + (d.close ? "<br><span>Expected close</span> " + esc(d.close) + (d.close < today(0) && d.stage !== "Won" && d.stage !== "Lost" ? " <span class=\"badge bad\">Overdue close date</span>" : "") : "")
-            + "<br><button class=\"btn ghost\" onclick=\"CMS4.moveDeal('" + d.id + "',-1)\">◀</button>"
-            + "<button class=\"btn ghost\" onclick=\"CMS4.moveDeal('" + d.id + "',1)\">▶</button>"
-            + "<button class=\"btn danger\" onclick=\"CMS4.delDeal('" + d.id + "')\">Delete</button></div>";
+            + "<br><button type=\"button\" class=\"btn ghost\" onclick=\"CMS4.moveDeal('" + d.id + "',-1)\">◀</button>"
+            + "<button type=\"button\" class=\"btn ghost\" onclick=\"CMS4.moveDeal('" + d.id + "',1)\">▶</button>"
+            + "<button type=\"button\" class=\"btn danger\" onclick=\"CMS4.delDeal('" + esc(d.id) + "')\">Delete</button></div>";
         }).join("") + "</div>";
     });
     return h + "</div>";
   };
   R.segments = function () {
     var h = head("🧩 Segments — filter, calculate, approve")
-      + "<h3>➕ New segment</h3><div class=\"grid\"><div><label>Segment name</label><input id=\"s4name\"></div>"
-      + "<div><label>Rule</label><select id=\"s4field\"><option value=\"tag\">Tag contains</option><option value=\"city\">City is</option>"
+      + "<h3>➕ New segment</h3><div class=\"grid\"><div><label for=\"s4name\">Segment name</label><input id=\"s4name\"></div>"
+      + "<div><label for=\"s4field\">Rule</label><select id=\"s4field\"><option value=\"tag\">Tag contains</option><option value=\"city\">City is</option>"
       + "<option value=\"source\">Source is</option><option value=\"score\">Lead score at least</option><option value=\"optin\">Opted in</option></select></div>"
-      + "<div><label>Value</label><input id=\"s4value\"></div></div>"
-      + "<button class=\"btn\" onclick=\"CMS4.addSegment()\">Create segment</button><h3>Your segments</h3>";
+      + "<div><label for=\"s4value\">Value</label><input id=\"s4value\"></div></div>"
+      + "<button type=\"button\" class=\"btn\" onclick=\"CMS4.addSegment()\">Create segment</button><h3>Your segments</h3>";
     h += db.segments.map(function (s) {
       var members = db.customers.filter(function (c) { return matchSegment(s, c); });
       var opt = members.filter(function (c) { return c.optin; });
-      return "<div class=\"card\"><b>" + esc(s.name) + "</b> — " + s.field + ": " + esc(s.value)
+      return "<div class=\"card\"><b>" + esc(s.name) + "</b> — " + esc(s.field) + ": " + esc(s.value)
         + "<br>" + members.length + " customers · <span class=\"badge\">" + opt.length + " opted in</span> "
         + (members.length - opt.length) + " excluded (no opt-in)"
-        + "<br>" + members.map(function (c) { return esc(c.name); }).join(", ")
+        + "<br>" + members.slice(0, 20).map(function (c) { return esc(c.name); }).join(", ") + (members.length > 20 ? " … +" + (members.length - 20) + " more" : "")
         + "<div class=\"grid\"><div><label>Rate per message (Rs)</label><input id=\"rate-" + s.id + "\" type=\"number\" value=\"5\"></div></div>"
-        + "<button class=\"btn\" onclick=\"CMS4.calcSegment('" + s.id + "')\">🧮 Full calculation</button> <span id=\"calc-" + s.id + "\"></span>"
+        + "<button type=\"button\" class=\"btn\" onclick=\"CMS4.calcSegment('" + esc(s.id) + "')\">🧮 Full calculation</button> <span id=\"calc-" + s.id + "\"></span>"
         + "<br><label><input type=\"checkbox\" id=\"appr-" + s.id + "\" style=\"width:auto\"> I approve this send and its cost</label><br>"
-        + "<button class=\"btn\" onclick=\"CMS4.approveSegment('" + s.id + "')\">✅ Approve (does not send yet)</button>"
-        + "<button class=\"btn danger\" onclick=\"CMS4.delSegment('" + s.id + "')\">Delete</button></div>";
+        + "<button type=\"button\" class=\"btn\" onclick=\"CMS4.approveSegment('" + esc(s.id) + "')\">✅ Approve (does not send yet)</button>"
+        + "<button type=\"button\" class=\"btn danger\" onclick=\"CMS4.delSegment('" + esc(s.id) + "')\">Delete</button></div>";
     }).join("") || "<p>No segments yet.</p>";
     return h + "<p class=\"note\">Approved sends wait in Approvals. Live channel sending is <b>Coming Soon</b> until the channel is connected — never faked.</p>";
   };
   R.forms = function () {
     var h = head("📝 Lead Forms — builder + live preview")
-      + "<h3>➕ New form</h3><div class=\"grid\"><div><label>Form name</label><input id=\"f4name\" placeholder=\"e.g. Book a visit\"></div></div>"
-      + "<button class=\"btn\" onclick=\"CMS4.addForm()\">Create form</button>";
+      + "<h3>➕ New form</h3><div class=\"grid\"><div><label for=\"f4name\">Form name</label><input id=\"f4name\" placeholder=\"e.g. Book a visit\"></div></div>"
+      + "<button type=\"button\" class=\"btn\" onclick=\"CMS4.addForm()\">Create form</button>";
     h += db.forms.map(function (f) {
       return "<div class=\"card\"><b>" + esc(f.name) + "</b> <span class=\"badge warn\">Public link: Coming Soon</span>"
         + "<div class=\"grid\"><div><label>Field label</label><input id=\"fl-" + f.id + "\"></div>"
         + "<div><label>Field type</label><select id=\"ft-" + f.id + "\"><option value=\"text\">Text</option><option value=\"tel\">Phone</option>"
         + "<option value=\"email\">Email</option><option value=\"textarea\">Long text</option></select></div></div>"
-        + "<button class=\"btn ghost\" onclick=\"CMS4.addField('" + f.id + "')\">Add field</button>"
-        + "<button class=\"btn danger\" onclick=\"CMS4.delForm('" + f.id + "')\">Delete form</button>"
+        + "<button type=\"button\" class=\"btn ghost\" onclick=\"CMS4.addField('" + esc(f.id) + "')\">Add field</button>"
+        + "<button type=\"button\" class=\"btn danger\" onclick=\"CMS4.delForm('" + esc(f.id) + "')\">Delete form</button>"
         + "<h3>Preview — submit creates a customer</h3>"
         + f.fields.map(function (fd, i) {
           return "<label>" + esc(fd.label) + "</label>" + (fd.type === "textarea"
@@ -334,31 +377,32 @@ window.CMS = {
             : "<input id=\"fv-" + f.id + "-" + i + "\" type=\"" + escHtml(fd.type) + "\">");
         }).join("")
         + "<label><input type=\"checkbox\" id=\"fopt-" + f.id + "\" style=\"width:auto\"> I agree to be contacted (opt-in)</label><br>"
-        + "<button class=\"btn\" onclick=\"CMS4.submitForm('" + f.id + "')\">Submit preview</button></div>";
+        + "<button type=\"button\" class=\"btn\" onclick=\"CMS4.submitForm('" + esc(f.id) + "')\">Submit preview</button></div>";
     }).join("");
-    h += "<h3>Submissions (" + db.submissions.length + ")</h3>" + (db.submissions.map(function (s) {
-      return "<div class=\"card\">" + s.at + " — " + esc(s.summary) + "</div>";
+    h += "<h3>Submissions (" + db.submissions.length + ")</h3>" + (db.submissions.slice(0, 50).map(function (s) {
+      return "<div class=\"card\">" + esc(s.at) + " — " + esc(s.summary) + "</div>";
     }).join("") || "<p>None yet.</p>");
     return h;
   };
   R.automation = function () {
     var h = head("⚙️ Automation rules")
-      + "<h3>➕ New rule</h3><div class=\"grid\"><div><label>Rule name</label><input id=\"a4name\"></div>"
-      + "<div><label>When (trigger)</label><select id=\"a4trigger\"><option value=\"new_lead\">New lead</option><option value=\"quote_sent\">Quote sent</option>"
+      + "<h3>➕ New rule</h3><div class=\"grid\"><div><label for=\"a4name\">Rule name</label><input id=\"a4name\"></div>"
+      + "<div><label for=\"a4trigger\">When (trigger)</label><select id=\"a4trigger\"><option value=\"new_lead\">New lead</option><option value=\"quote_sent\">Quote sent</option>"
       + "<option value=\"deal_won\">Deal won</option><option value=\"no_reply\">No reply</option></select></div>"
-      + "<div><label>Then (action)</label><select id=\"a4action\"><option value=\"create_task\">Create follow-up task</option>"
+      + "<div><label for=\"a4action\">Then (action)</label><select id=\"a4action\"><option value=\"create_task\">Create follow-up task</option>"
       + "<option value=\"request_approval\">Prepare message for approval</option></select></div>"
-      + "<div><label>Delay (days)</label><input id=\"a4delay\" type=\"number\" value=\"0\"></div></div>"
-      + "<button class=\"btn\" onclick=\"CMS4.addRule()\">Create rule</button><h3>Your rules</h3>";
+      + "<div><label for=\"a4delay\">Delay (days)</label><input id=\"a4delay\" type=\"number\" value=\"0\"></div>"
+      + "<div><label for=\"a4rate\">Rate per message (Rs)</label><input id=\"a4rate\" type=\"number\" value=\"5\"></div></div>"
+      + "<button type=\"button\" class=\"btn\" onclick=\"CMS4.addRule()\">Create rule</button><h3>Your rules</h3>";
     h += db.rules.map(function (r) {
-      return "<div class=\"card\"><b>" + esc(r.name) + "</b> — " + r.trigger + " → " + r.action + " (+" + r.delay + " days) "
+      return "<div class=\"card\"><b>" + esc(r.name) + "</b> — " + esc(r.trigger) + " → " + esc(r.action) + " (+" + esc(r.delay) + " days) "
         + "<span class=\"badge" + (r.active ? "" : " warn") + "\">" + (r.active ? "On" : "Off") + "</span><br>"
-        + "<button class=\"btn\" onclick=\"CMS4.runRule('" + r.id + "')\">▶ Run now (this browser)</button>"
-        + "<button class=\"btn ghost\" onclick=\"CMS4.toggleRule('" + r.id + "')\">" + (r.active ? "Turn off" : "Turn on") + "</button>"
-        + "<button class=\"btn danger\" onclick=\"CMS4.delRule('" + r.id + "')\">Delete</button></div>";
+        + "<button type=\"button\" class=\"btn\" onclick=\"CMS4.runRule('" + esc(r.id) + "')\">▶ Run now (this browser)</button>"
+        + "<button type=\"button\" class=\"btn ghost\" onclick=\"CMS4.toggleRule('" + esc(r.id) + "')\">" + (r.active ? "Turn off" : "Turn on") + "</button>"
+        + "<button type=\"button\" class=\"btn danger\" onclick=\"CMS4.delRule('" + esc(r.id) + "')\">Delete</button></div>";
     }).join("") || "<p>No rules yet.</p>";
     h += "<h3>Run log</h3>" + (db.runs.slice(0, 10).map(function (r) {
-      return "<div class=\"card\">" + r.at + " — " + esc(r.text) + "</div>";
+      return "<div class=\"card\">" + esc(r.at) + " — " + esc(r.text) + "</div>";
     }).join("") || "<p>No runs yet.</p>")
       + "<p class=\"note\">Server-side 24/7 runner: <b>Coming Soon</b> until connected. Message actions never send directly — they go to Approvals with a full calculation.</p>";
     return h;
@@ -367,38 +411,39 @@ window.CMS = {
     var rem = reminderTasks();
     var h = head("✅ Tasks — follow-ups")
       + "<h3>🔔 Reminders — overdue, today and next 7 days</h3>"
-      + (rem.map(function (t) { return "<div class=\"card\">" + (t.due < today(0) ? "<span class=\"badge bad\">Overdue</span> " : "") + "<b>" + esc(t.title) + "</b> — " + esc(cname(t.customerId)) + " · " + t.due + "</div>"; }).join("") || "<p>No results.</p>")
-      + "<button class=\"btn ghost\" onclick=\"CMS4.enableReminders()\">Enable browser reminders</button>"
+      + (rem.map(function (t) { return "<div class=\"card\">" + (t.due < today(0) ? "<span class=\"badge bad\">Overdue</span> " : "") + "<b>" + esc(t.title) + "</b> — " + esc(cname(t.customerId)) + " · " + esc(t.due) + "</div>"; }).join("") || "<p>No results.</p>")
+      + "<button type=\"button\" class=\"btn ghost\" onclick=\"CMS4.enableReminders()\">Enable browser reminders</button>"
       + "<p class=\"note\">Reminders work while this app is open on this device.</p>"
-      + "<h3>➕ New task</h3><div class=\"grid\"><div><label>Task</label><input id=\"t4title\"></div>"
-      + "<div><label>Customer</label><select id=\"t4cust\">" + custOptions() + "</select></div>"
-      + "<div><label>Due date</label><input id=\"t4due\" type=\"date\" value=\"" + today(0) + "\"></div>"
-      + "<div><label>Priority</label><select id=\"t4pri\"><option>High</option><option selected>Medium</option><option>Low</option></select></div></div>"
-      + "<button class=\"btn\" onclick=\"CMS4.addTask()\">Add task</button><h3>Tasks</h3>";
+      + "<h3>➕ New task</h3><div class=\"grid\"><div><label for=\"t4title\">Task</label><input id=\"t4title\"></div>"
+      + "<div><label for=\"t4cust\">Customer</label><select id=\"t4cust\">" + custOptions() + "</select></div>"
+      + "<div><label for=\"t4due\">Due date</label><input id=\"t4due\" type=\"date\" value=\"" + today(0) + "\"></div>"
+      + "<div><label for=\"t4pri\">Priority</label><select id=\"t4pri\"><option>High</option><option selected>Medium</option><option>Low</option></select></div></div>"
+      + "<button type=\"button\" class=\"btn\" onclick=\"CMS4.addTask()\">Add task</button><h3>Tasks</h3>";
     h += db.tasks.slice().sort(function (a, b) { return (a.done - b.done) || String(a.due).localeCompare(String(b.due)); }).map(function (t) {
       var overdue = !t.done && t.due < today(0);
       return "<div class=\"card\">" + (t.done ? "✔ " : "") + "<b>" + esc(t.title) + "</b> — " + esc(cname(t.customerId))
-        + " · Due " + t.due + " · " + t.priority + (overdue ? " <span class=\"badge bad\">Overdue</span>" : "")
-        + "<br>" + (t.done ? "" : "<button class=\"btn\" onclick=\"CMS4.doneTask('" + t.id + "')\">Done</button>"
-        + "<button class=\"btn ghost\" onclick=\"CMS4.snoozeTask('" + t.id + "')\">Snooze 1 day</button>")
-        + "<button class=\"btn danger\" onclick=\"CMS4.delTask('" + t.id + "')\">Delete</button></div>";
+        + " · Due " + esc(t.due) + " · " + esc(t.priority) + (overdue ? " <span class=\"badge bad\">Overdue</span>" : (!t.done && t.due === today(0) ? " <span class=\"badge warn\">Due today</span>" : ""))
+        + "<br>" + (t.done ? "" : "<button type=\"button\" class=\"btn\" onclick=\"CMS4.doneTask('" + esc(t.id) + "')\">Done</button>"
+        + "<button type=\"button\" class=\"btn ghost\" onclick=\"CMS4.snoozeTask('" + esc(t.id) + "',1)\">Snooze 1 day</button>"
+        + "<button type=\"button\" class=\"btn ghost\" onclick=\"CMS4.snoozeTask('" + esc(t.id) + "',7)\">Snooze 7 days</button>")
+        + "<button type=\"button\" class=\"btn danger\" onclick=\"CMS4.delTask('" + esc(t.id) + "')\">Delete</button></div>";
     }).join("") || "<p>No tasks yet.</p>";
     return h;
   };
   R.tickets = function () {
     var h = head("🎫 Support tickets")
-      + "<h3>➕ New ticket</h3><div class=\"grid\"><div><label>Subject</label><input id=\"k4subject\"></div>"
-      + "<div><label>Customer</label><select id=\"k4cust\">" + custOptions() + "</select></div>"
-      + "<div><label>Priority</label><select id=\"k4pri\"><option>High</option><option selected>Medium</option><option>Low</option></select></div>"
-      + "<div><label>Reply by (SLA)</label><input id=\"k4due\" type=\"date\" value=\"" + today(1) + "\"></div></div>"
-      + "<button class=\"btn\" onclick=\"CMS4.addTicket()\">Create ticket</button><h3>Tickets</h3>";
+      + "<h3>➕ New ticket</h3><div class=\"grid\"><div><label for=\"k4subject\">Subject</label><input id=\"k4subject\"></div>"
+      + "<div><label for=\"k4cust\">Customer</label><select id=\"k4cust\">" + custOptions() + "</select></div>"
+      + "<div><label for=\"k4pri\">Priority</label><select id=\"k4pri\"><option>High</option><option selected>Medium</option><option>Low</option></select></div>"
+      + "<div><label for=\"k4due\">Reply by (SLA)</label><input id=\"k4due\" type=\"date\" value=\"" + today(1) + "\"></div></div>"
+      + "<button type=\"button\" class=\"btn\" onclick=\"CMS4.addTicket()\">Create ticket</button><h3>Tickets</h3>";
     h += db.tickets.map(function (t) {
       var late = t.status !== "Resolved" && t.due < today(0);
-      return "<div class=\"card\"><b>" + esc(t.subject) + "</b> — " + esc(cname(t.customerId)) + " · " + t.priority
-        + " · <span class=\"badge" + (t.status === "Resolved" ? "" : " warn") + "\">" + escHtml(t.status) + "</span> Reply by " + t.due
-        + (late ? " <span class=\"badge bad\">SLA missed</span>" : "")
-        + "<br><button class=\"btn ghost\" onclick=\"CMS4.cycleTicket('" + t.id + "')\">Next status</button>"
-        + "<button class=\"btn danger\" onclick=\"CMS4.delTicket('" + t.id + "')\">Delete</button></div>";
+      return "<div class=\"card\"><b>" + esc(t.subject) + "</b> — " + esc(cname(t.customerId)) + " · " + esc(t.priority)
+        + " · <span class=\"badge" + (t.status === "Resolved" ? "" : " warn") + "\">" + escHtml(t.status) + "</span> Reply by " + esc(t.due)
+        + (late ? " <span class=\"badge bad\">SLA missed</span>" : (t.status !== "Resolved" && t.due === today(0) ? " <span class=\"badge warn\">SLA due today</span>" : ""))
+        + "<br><button type=\"button\" class=\"btn ghost\" onclick=\"CMS4.cycleTicket('" + esc(t.id) + "')\">Next status</button>"
+        + "<button type=\"button\" class=\"btn danger\" onclick=\"CMS4.delTicket('" + esc(t.id) + "')\">Delete</button></div>";
     }).join("") || "<p>No tickets yet.</p>";
     return h;
   };
@@ -406,29 +451,29 @@ window.CMS = {
     var f = window._cms4tl || "";
     var rows = db.timeline.filter(function (t) { return !f || t.customerId === f; });
     return head("🕘 Timeline — every customer touch")
-      + "<div class=\"grid\"><div><label>Filter by customer</label><select id=\"tl4cust\" onchange=\"CMS4.filterTimeline()\">"
+      + "<div class=\"grid\"><div><label for=\"tl4cust\">Filter by customer</label><select id=\"tl4cust\" onchange=\"CMS4.filterTimeline()\">"
       + "<option value=\"\">All customers</option>" + custOptions(f) + "</select></div></div>"
-      + "<h3>➕ Add entry</h3><div class=\"grid\"><div><label>Customer</label><select id=\"tl4who\">" + custOptions() + "</select></div>"
-      + "<div><label>Type</label><select id=\"tl4kind\"><option value=\"note\">Note</option><option value=\"call\">Call</option>"
+      + "<h3>➕ Add entry</h3><div class=\"grid\"><div><label for=\"tl4who\">Customer</label><select id=\"tl4who\">" + custOptions() + "</select></div>"
+      + "<div><label for=\"tl4kind\">Type</label><select id=\"tl4kind\"><option value=\"note\">Note</option><option value=\"call\">Call</option>"
       + "<option value=\"message\">Message</option><option value=\"deal\">Deal</option><option value=\"ticket\">Ticket</option></select></div>"
-      + "<div><label>What happened</label><input id=\"tl4text\"></div></div>"
-      + "<button class=\"btn\" onclick=\"CMS4.addTimeline()\">Add to timeline</button><h3>Entries (" + rows.length + ")</h3>"
-      + (rows.map(function (t) {
-        return "<div class=\"card\">" + t.at + " <span class=\"badge\">" + t.kind + "</span> <b>" + esc(cname(t.customerId)) + "</b> — " + esc(t.text) + "</div>";
+      + "<div><label for=\"tl4text\">What happened</label><input id=\"tl4text\"></div></div>"
+      + "<button type=\"button\" class=\"btn\" onclick=\"CMS4.addTimeline()\">Add to timeline</button><h3>Entries (" + rows.length + ")</h3>"
+      + (rows.slice(0, 200).map(function (t) {
+        return "<div class=\"card\">" + esc(t.at) + " <span class=\"badge\">" + esc(t.kind) + "</span> <b>" + esc(cname(t.customerId)) + "</b> — " + esc(t.text) + "</div>";
       }).join("") || "<p>Nothing yet.</p>");
   };
   R.templates = function () {
     var who = cust(window._cms4tpl) || db.customers[0];
     var h = head("📝 Message templates")
-      + "<div class=\"grid\"><div><label>Preview for customer</label><select id=\"tp4who\" onchange=\"CMS4.tplWho()\">" + custOptions(who && who.id) + "</select></div></div>"
-      + "<h3>➕ New template</h3><div class=\"grid\"><div><label>Template name</label><input id=\"tp4name\"></div></div>"
-      + "<label>Message — use {name} and {business}</label><textarea id=\"tp4body\" rows=\"3\"></textarea>"
-      + "<button class=\"btn\" onclick=\"CMS4.addTemplate()\">Save template</button><h3>Your templates</h3>";
+      + "<div class=\"grid\"><div><label for=\"tp4who\">Preview for customer</label><select id=\"tp4who\" onchange=\"CMS4.tplWho()\">" + custOptions(who && who.id) + "</select></div></div>"
+      + "<h3>➕ New template</h3><div class=\"grid\"><div><label for=\"tp4name\">Template name</label><input id=\"tp4name\"></div></div>"
+      + "<label for=\"tp4body\">Message — use {name} and {business}</label><textarea id=\"tp4body\" rows=\"3\"></textarea>"
+      + "<button type=\"button\" class=\"btn\" onclick=\"CMS4.addTemplate()\">Save template</button><h3>Your templates</h3>";
     h += db.templates.map(function (t) {
       var preview = t.body.replace(/\{name\}/g, who ? who.name.replace("Sample — ", "") : "Customer").replace(/\{business\}/g, "Your Business");
       return "<div class=\"card\"><b>" + esc(t.name) + "</b><br>" + esc(preview)
-        + "<br><button class=\"btn ghost\" onclick=\"CMS4.copyTemplate('" + t.id + "')\">Copy</button>"
-        + "<button class=\"btn danger\" onclick=\"CMS4.delTemplate('" + t.id + "')\">Delete</button></div>";
+        + "<br><button type=\"button\" class=\"btn ghost\" onclick=\"CMS4.copyTemplate('" + esc(t.id) + "')\">Copy</button>"
+        + "<button type=\"button\" class=\"btn danger\" onclick=\"CMS4.delTemplate('" + esc(t.id) + "')\">Delete</button></div>";
     }).join("") || "<p>No templates yet.</p>";
     return h + "<p class=\"note\">Sending a template needs opt-in + calculation + approval (Segments page). Direct channel send: <b>Coming Soon</b> until connected.</p>";
   };
@@ -444,26 +489,26 @@ window.CMS = {
         .map(function (c) { return "<div class=\"card\"><b style=\"font-size:22px;color:#0a7d4f\">" + c[1] + "</b><br>" + c[0] + "</div>"; }).join("")
       + "</div><h3>Forecast by stage</h3><p class=\"note\"><span>Weighted forecast</span>: <b>" + money(forecast().total) + "</b> · <span>Closing this month</span>: <b>" + money(forecast().closing) + "</b></p>"
       + "<table><tr><th>Stage</th><th>Deals</th><th>Value</th><th>Probability</th><th>Weighted value</th></tr>"
-      + STAGES.map(function (s) {
+      + STAGES.filter(function (s) { return s !== "Won" && s !== "Lost"; }).map(function (s) {
         var ds = db.deals.filter(function (d) { return d.stage === s; });
         var tot = ds.reduce(function (a, d) { return a + Number(d.value || 0); }, 0);
         return "<tr><td>" + s + "</td><td>" + ds.length + "</td><td>" + money(tot) + "</td><td>" + (PROB[s] || 0) + "%</td><td>" + money(Math.round(tot * (PROB[s] || 0) / 100)) + "</td></tr>";
-      }).join("") + "</table><h3>⬇ Download CSV</h3>"
-      + "<button class=\"btn\" onclick=\"CMS4.exportCustomers()\">Customers CSV</button>"
-      + "<button class=\"btn\" onclick=\"CMS4.exportDeals()\">Deals CSV</button>"
-      + "<button class=\"btn\" onclick=\"CMS4.exportTasks()\">Tasks CSV</button>"
-      + "<button class=\"btn\" onclick=\"CMS4.exportTickets()\">Tickets CSV</button>"
-      + "<button class=\"btn ghost\" onclick=\"CMS4.exportForecast()\">Weighted forecast</button> <span class=\"badge\">Free</span>";
+      }).join("") + "</table><p class=\"note\">Forecast counts open deals only — Won and Lost are excluded.</p><h3>⬇ Download CSV</h3>"
+      + "<button type=\"button\" class=\"btn\" onclick=\"CMS4.exportCustomers()\">Customers CSV</button>"
+      + "<button type=\"button\" class=\"btn\" onclick=\"CMS4.exportDeals()\">Deals CSV</button>"
+      + "<button type=\"button\" class=\"btn\" onclick=\"CMS4.exportTasks()\">Tasks CSV</button>"
+      + "<button type=\"button\" class=\"btn\" onclick=\"CMS4.exportTickets()\">Tickets CSV</button>"
+      + "<button type=\"button\" class=\"btn ghost\" onclick=\"CMS4.exportForecast()\">Weighted forecast</button> <span class=\"badge\">Free</span>";
     return h;
   };
   R.approvals = function () {
     var h = head("✅ Approvals — calculation first, then your decision")
       + (db.approvals.map(function (a) {
-        return "<div class=\"card\"><b>" + esc(a.title) + "</b><br>" + a.at + " · " + a.count + " opted-in customers × "
+        return "<div class=\"card\"><b>" + esc(a.title) + "</b><br>" + esc(a.at) + " · " + esc(a.count) + " opted-in customers × "
           + money(a.rate) + " = <b>" + money(a.total) + "</b> · <span class=\"badge warn\">" + escHtml(a.status) + "</span>"
           + (a.status === "Waiting"
-            ? "<br><button class=\"btn\" onclick=\"CMS4.decide('" + a.id + "','Approved')\">Approve</button>"
-              + "<button class=\"btn danger\" onclick=\"CMS4.decide('" + a.id + "','Rejected')\">Reject</button>" : "")
+            ? "<br><button type=\"button\" class=\"btn\" onclick=\"CMS4.decide('" + a.id + "','Approved')\">Approve</button>"
+              + "<button type=\"button\" class=\"btn danger\" onclick=\"CMS4.decide('" + a.id + "','Rejected')\">Reject</button>" : "")
           + "</div>";
       }).join("") || "<p>No approvals yet. Create one from the Segments page.</p>")
       + "<p class=\"note\">Approved ≠ sent. Wallet deduction + live sending start only when the channel is connected — <b>Coming Soon</b>, never faked.</p>";
@@ -479,31 +524,33 @@ window.CMS = {
       + "<div class=\"card\"><b style=\"font-size:22px;color:#0a7d4f\">" + counts.extractor + "</b><br>Public business listings — extractor: Coming Soon</div></div>"
       + "<h3>Import wizard — preview first, then approve</h3>"
       + "<p class=\"note\">CSV columns: name, phone, city, tag (header row optional, quoted commas supported). Nothing is imported until you confirm.</p>"
-      + "<textarea id=\"src4csv\" rows=\"5\" placeholder=\"Ali Khan,+92 300 1234567,Lahore,VIP\"></textarea>"
+      + "<textarea id=\"src4csv\" rows=\"5\" placeholder=\"Ali Khan,+92 300 1234567,Lahore,VIP\">" + esc(window._cms10csv || "") + "</textarea>"
       + "<p class=\"note\">Imported customers start with <b>no opt-in</b>. Messaging needs their permission first.</p>"
-      + "<button class=\"btn\" onclick=\"CMS4.importCsv()\">Preview import</button> <span id=\"src4msg\"></span>"
+      + "<button type=\"button\" class=\"btn\" onclick=\"CMS4.importCsv()\">Preview import</button> <span id=\"src4msg\"></span>"
       + importPreviewHtml();
   };
 
   function importPreviewHtml() {
-    var p = window._cms9import;
+    var p = window._cms10import;
     if (!p) return "";
     return "<div class=\"card\"><b>Preview import</b><br><span>Rows ready</span>: <b>" + p.ready.length + "</b>"
       + " · <span>Duplicates skipped</span>: <b>" + p.dup + "</b> · <span>Invalid rows skipped</span>: <b>" + p.invalid + "</b>"
+      + (p.truncated ? "<br><span class=\"badge warn\">Only first 5,000 rows previewed — " + p.truncated + " extra rows were not read. Split the file and import again.</span>" : "")
       + p.ready.slice(0, 10).map(function (r) { return "<br>" + esc(r.name) + " · " + esc(r.phone) + " · " + esc(r.city) + " · " + esc(r.tag); }).join("")
-      + "<br><button class=\"btn\" onclick=\"CMS4.confirmImport()\">Confirm import</button>"
-      + "<button class=\"btn danger\" onclick=\"CMS4.cancelImport()\">Cancel</button></div>";
+      + "<br><button type=\"button\" class=\"btn\" onclick=\"CMS4.confirmImport()\">Confirm import</button>"
+      + "<button type=\"button\" class=\"btn danger\" onclick=\"CMS4.cancelImport()\">Cancel</button></div>";
   }
   function render() {
+    db.customers.forEach(function (c) { c.score = scoreCustomer(c).score; });
     var main = document.querySelector(".main") || document.body;
     var box = document.getElementById("cms4ws");
     if (!box) { box = document.createElement("section"); box.id = "cms4ws"; main.insertBefore(box, main.firstChild); }
     box.innerHTML = R[page]();
     try {
       if ((page === "dashboard" || page === "tasks") && window.Notification && Notification.permission === "granted"
-          && !sessionStorage.getItem("cms9_reminded")) {
+          && !sessionStorage.getItem("cms10_reminded")) {
         var due = reminderTasks().filter(function (t) { return t.due <= today(0); });
-        if (due.length) { new Notification("CMS reminders", { body: due.length + " follow-up(s) due. Open Tasks." }); sessionStorage.setItem("cms9_reminded", "1"); }
+        if (due.length) { new Notification("CMS reminders", { body: due.length + " follow-up(s) due. Open Tasks." }); sessionStorage.setItem("cms10_reminded", "1"); }
       }
     } catch (e) {}
   }
@@ -511,44 +558,59 @@ window.CMS = {
     search: function () { window._cms4q = val("c4q"); render(); },
     addCustomer: function () {
       if (!val("c4name")) { say("Write the customer name first."); return; }
+      if (val("c4phone") && normPhone(val("c4phone")).length < 7) { say("Check the phone number — it looks too short."); return; }
+      if (val("c4source") === "extractor" && val("c4optin") === "1") { say("A public listing is not opt-in. Save with No opt-in until the customer gives permission."); return; }
+      if (val("c4source") === "consented" && val("c4optin") !== "1") { say("Consented source needs opt-in Yes. If permission was not given, choose Uploaded sheet with No opt-in."); return; }
+      if (val("c4optin") === "1" && !confirm("Only save opt-in Yes if this customer gave you permission to message them. Continue?")) return;
       var dupPhone = normPhone(val("c4phone"));
       if (dupPhone.length >= 7 && db.customers.some(function (x) { return normPhone(x.phone) === dupPhone; })) {
         say("Duplicate check: this phone already exists — open that customer or merge duplicates below."); return;
+      }
+      if (val("c4city") && db.customers.some(function (x) { return x.name.trim().toLowerCase() === val("c4name").toLowerCase() && String(x.city || "").trim().toLowerCase() === val("c4city").toLowerCase(); })) {
+        say("Duplicate check: same name and city already exists — open that customer or merge duplicates below."); return;
       }
       var c = { id: uid(), name: val("c4name"), phone: val("c4phone"), city: val("c4city"), tag: val("c4tag"),
         source: val("c4source"), optin: val("c4optin") === "1", score: 50, value: 0 };
       c.score = scoreCustomer(c).score;
       db.customers.unshift(c); log(c.id, "note", "Customer added (" + c.source + ")."); save(); render(); say("Customer added.");
     },
-    delCustomer: function (id) { db.customers = db.customers.filter(function (c) { return c.id !== id; }); if (selCust === id) selCust = ""; save(); render(); },
+    delCustomer: function (id) { var c = cust(id); if (!c) return; if (!confirm("Delete " + c.name + " and their deals, tasks, tickets and timeline? This cannot be undone.")) return;
+      ["deals","tasks","tickets","timeline"].forEach(function (k) { db[k] = db[k].filter(function (x) { return x.customerId !== id; }); });
+      db.customers = db.customers.filter(function (x) { return x.id !== id; }); if (selCust === id) selCust = ""; save(); render(); say("Customer deleted."); },
     open360: function (id) { selCust = id; render(); },
     addNote: function (id) { if (!val("c4note")) return; log(id, "note", val("c4note")); save(); render(); say("Note saved on timeline."); },
-    toggleOptin: function (id) { var c = cust(id); if (c) { c.optin = !c.optin; log(id, "note", c.optin ? "Opt-in recorded." : "Opt-in removed."); save(); render(); } },
+    toggleOptin: function (id) { var c = cust(id); if (c && !c.optin && !confirm("Only mark opted in if this customer gave you permission to message them. Continue?")) return; if (c) { c.optin = !c.optin; if (c.optin && c.source === "extractor") c.source = "consented"; log(id, "note", c.optin ? "Opt-in recorded." : "Opt-in removed."); c.score = scoreCustomer(c).score; save(); render(); } },
     addDeal: function () {
       if (!val("d4title")) { say("Write the deal title first."); return; }
-      var d = { id: uid(), title: val("d4title"), customerId: val("d4cust"), value: Number(val("d4value") || 0), stage: val("d4stage"), close: val("d4close") };
-      db.deals.unshift(d); log(d.customerId, "deal", "Deal created: " + d.title + " (" + d.stage + ")."); save(); render(); say("Deal added.");
+      if (!cust(val("d4cust"))) { say("Add a customer first, then create the deal."); return; }
+      if (!(Number(val("d4value") || 0) >= 0)) { say("Deal value cannot be negative."); return; }
+      var d = { id: uid(), title: val("d4title"), customerId: val("d4cust"), value: Number(val("d4value") || 0), stage: STAGES.indexOf(val("d4stage")) > -1 ? val("d4stage") : "New", close: val("d4close") };
+      db.deals.unshift(d); log(d.customerId, "deal", "Deal created: " + d.title + " (" + d.stage + ")."); var cc = cust(d.customerId); if (cc) cc.score = scoreCustomer(cc).score; save(); render(); say("Deal added.");
     },
     drop: function (ev, stage) {
       ev.preventDefault(); var id = ev.dataTransfer.getData("text");
       var d = db.deals.find(function (x) { return x.id === id; });
-      if (d && d.stage !== stage) { d.stage = stage; log(d.customerId, "deal", "Deal moved to " + stage + ": " + d.title); save(); render(); }
+      if (d && d.stage !== stage) { d.stage = stage; log(d.customerId, "deal", "Deal moved to " + stage + ": " + d.title); var cc = cust(d.customerId); if (cc) cc.score = scoreCustomer(cc).score; save(); render(); }
     },
     moveDeal: function (id, dir) {
       var d = db.deals.find(function (x) { return x.id === id; }); if (!d) return;
       var i = Math.min(STAGES.length - 1, Math.max(0, STAGES.indexOf(d.stage) + dir));
-      d.stage = STAGES[i]; log(d.customerId, "deal", "Deal moved to " + d.stage + ": " + d.title); save(); render();
+      d.stage = STAGES[i]; log(d.customerId, "deal", "Deal moved to " + d.stage + ": " + d.title);
+      var cc = cust(d.customerId); if (cc) cc.score = scoreCustomer(cc).score; save(); render();
     },
-    delDeal: function (id) { db.deals = db.deals.filter(function (d) { return d.id !== id; }); save(); render(); },
+    delDeal: function (id) { if (!confirm("Delete this deal? This cannot be undone.")) return; db.deals = db.deals.filter(function (d) { return d.id !== id; }); save(); render(); },
     addSegment: function () {
       if (!val("s4name")) { say("Write the segment name first."); return; }
+      if (val("s4field") !== "optin" && !val("s4value")) { say("Write the segment value first."); return; }
       db.segments.unshift({ id: uid(), name: val("s4name"), field: val("s4field"), value: val("s4value") }); save(); render(); say("Segment created — filter applied below.");
     },
-    delSegment: function (id) { db.segments = db.segments.filter(function (s) { return s.id !== id; }); save(); render(); },
+    delSegment: function (id) { if (!confirm("Delete this segment? This cannot be undone.")) return; db.segments = db.segments.filter(function (s) { return s.id !== id; }); save(); render(); },
     calcSegment: function (id) {
       var s = db.segments.find(function (x) { return x.id === id; }); if (!s) return;
       var opt = db.customers.filter(function (c) { return matchSegment(s, c) && c.optin; }).length;
       var rate = Number((document.getElementById("rate-" + id) || {}).value || 0);
+      if (!(rate > 0)) { say("Write a rate above zero, then calculate."); return; }
+      window._cms10calc = window._cms10calc || {}; window._cms10calc[id] = { opt: opt, rate: rate, total: opt * rate };
       document.getElementById("calc-" + id).innerHTML = "<b>" + opt + " opted-in × " + money(rate) + " = " + money(opt * rate)
         + "</b> (prepaid wallet; balance checked before any real send)";
     },
@@ -557,11 +619,26 @@ window.CMS = {
       if (!document.getElementById("appr-" + id).checked) { say("Tick the approval box first — nothing moves without your approval."); return; }
       var opt = db.customers.filter(function (c) { return matchSegment(s, c) && c.optin; }).length;
       var rate = Number((document.getElementById("rate-" + id) || {}).value || 0);
-      db.approvals.unshift({ id: uid(), title: "Send to segment: " + s.name, count: opt, rate: rate, total: opt * rate, status: "Waiting", at: today(0) });
+      var calc = (window._cms10calc || {})[id];
+      if (!opt) { say("No opted-in customers in this segment — nothing to approve."); return; }
+      if (!calc || calc.opt !== opt || calc.rate !== rate) { say("Tap Full calculation first and check the total, then approve."); return; }
+      db.approvals.unshift({ id: uid(), title: "Send to segment: " + s.name, count: opt, rate: rate, total: opt * rate, status: "Waiting", at: today(0), segmentId: s.id });
       save(); render(); say("Saved to Approvals. Not sent — live channel is Coming Soon until connected.");
     },
     decide: function (id, status) {
-      var a = db.approvals.find(function (x) { return x.id === id; }); if (a) a.status = status; save(); render();
+      var a = db.approvals.find(function (x) { return x.id === id; }); if (!a || a.status !== "Waiting") return;
+      if (status === "Approved") {
+        var count = Number(a.count || 0), rate = Number(a.rate || 0);
+        if (!(count > 0) || !(rate > 0) || Number(a.total || 0) !== count * rate) { say("Calculation does not match — create a fresh calculation from Segments. Nothing approved."); return; }
+        var nowOpt = null;
+        if (a.segmentId) { var seg = db.segments.find(function (x) { return x.id === a.segmentId; });
+          if (!seg) { say("Segment was deleted — create a fresh calculation. Nothing approved."); return; }
+          nowOpt = db.customers.filter(function (c) { return matchSegment(seg, c) && c.optin; }).length; }
+        else if (a.scope === "all_optin") nowOpt = db.customers.filter(function (c) { return c.optin; }).length;
+        if (nowOpt !== null && nowOpt !== count) { say("Opted-in count changed (" + count + " → " + nowOpt + ") — tap Full calculation again. Nothing approved."); return; }
+        if (!confirm("Full calculation: " + count + " opted-in customers x " + money(rate) + " = " + money(count * rate) + ". Approve? Nothing is sent yet.")) return;
+      }
+      a.status = status; save(); render();
       say(status === "Approved" ? "Approved. Sending starts when the channel is connected — not faked." : "Rejected. Nothing will be sent.");
     },
     addForm: function () {
@@ -573,41 +650,62 @@ window.CMS = {
       var f = db.forms.find(function (x) { return x.id === id; }); if (!f || !val("fl-" + id)) { say("Write the field label first."); return; }
       f.fields.push({ label: val("fl-" + id), type: val("ft-" + id) }); save(); render();
     },
-    delForm: function (id) { db.forms = db.forms.filter(function (f) { return f.id !== id; }); save(); render(); },
+    delForm: function (id) { if (!confirm("Delete this form? Submissions stay saved.")) return; db.forms = db.forms.filter(function (f) { return f.id !== id; }); save(); render(); },
     submitForm: function (id) {
       var f = db.forms.find(function (x) { return x.id === id; }); if (!f) return;
       var vals = f.fields.map(function (fd, i) { return fd.label + ": " + val("fv-" + id + "-" + i); });
-      var name = val("fv-" + id + "-0") || "Form lead";
+      var nameField = f.fields.findIndex(function (fd) { return fd.type === "text" && /name/i.test(fd.label); });
+      var name = (nameField > -1 ? val("fv-" + id + "-" + nameField) : val("fv-" + id + "-0")) || "";
+      if (!name) { say("Write your name first — the form needs a name."); return; }
       var phoneField = f.fields.findIndex(function (fd) { return fd.type === "tel"; });
-      var c = { id: uid(), name: name, phone: phoneField > -1 ? val("fv-" + id + "-" + phoneField) : "", city: "", tag: "Form lead",
-        source: "consented", optin: document.getElementById("fopt-" + id).checked, score: 55, value: 0 };
-      db.customers.unshift(c);
-      db.submissions.unshift({ id: uid(), formId: id, at: today(0), summary: f.name + " — " + vals.join(" · ") });
+      var phone = phoneField > -1 ? val("fv-" + id + "-" + phoneField) : "";
+      if (phone && normPhone(phone).length < 7) { say("Check the phone number — it looks too short."); return; }
+      var emailField = f.fields.findIndex(function (fd) { return fd.type === "email"; });
+      var email = emailField > -1 ? val("fv-" + id + "-" + emailField) : "";
+      if (email && email.indexOf("@") < 1) { say("Check the email address."); return; }
+      var opted = document.getElementById("fopt-" + id).checked;
+      var c = phone && normPhone(phone).length >= 7 ? db.customers.find(function (x) { return normPhone(x.phone) === normPhone(phone); }) : null;
+      var existed = !!c;
+      if (c) { if (opted) { c.optin = true; if (c.source === "extractor") c.source = "consented"; } if (email && !c.email) c.email = email; c.score = scoreCustomer(c).score; }
+      else { c = { id: uid(), name: name, phone: phone, email: email, city: "", tag: "Form lead",
+        source: opted ? "consented" : "uploaded", optin: opted, score: 55, value: 0 };
+        c.score = scoreCustomer(c).score; db.customers.unshift(c); }
+      db.submissions.unshift({ id: uid(), formId: id, customerId: c.id, at: today(0), summary: f.name + " — " + vals.join(" · ") });
       log(c.id, "note", "Lead form submitted: " + f.name + (c.optin ? " (opted in)" : " (no opt-in)"));
       db.rules.filter(function (r) { return r.active && r.trigger === "new_lead" && r.action === "create_task"; }).forEach(function (r) {
-        db.tasks.unshift({ id: uid(), title: r.name + ": " + c.name, customerId: c.id, due: today(r.delay || 0), done: false, priority: "High" });
+        var title = r.name + ": " + c.name;
+        if (!db.tasks.some(function (x) { return !x.done && x.customerId === c.id && x.title === title; }))
+          db.tasks.unshift({ id: uid(), title: title, customerId: c.id, due: today(r.delay || 0), done: false, priority: "High" });
       });
-      save(); render(); say("Submitted — customer created" + (c.optin ? " with opt-in." : " (no opt-in, cannot message yet)."));
+      save(); render(); say("Submitted — " + (existed ? "existing customer updated" : "customer created") + (c.optin ? " with opt-in." : " (no opt-in, cannot message yet)."));
     },
     addRule: function () {
       if (!val("a4name")) { say("Write the rule name first."); return; }
-      db.rules.unshift({ id: uid(), name: val("a4name"), trigger: val("a4trigger"), action: val("a4action"), delay: Number(val("a4delay") || 0), active: true });
+      var rate = Number(val("a4rate") || 0);
+      if (val("a4action") === "request_approval" && !(rate > 0)) { say("Write a rate above zero for the message calculation."); return; }
+      db.rules.unshift({ id: uid(), name: val("a4name"), trigger: val("a4trigger"), action: val("a4action"), delay: Math.min(365, Math.max(0, Number(val("a4delay") || 0) || 0)), rate: rate > 0 ? rate : 5, active: true });
       save(); render(); say("Rule created.");
     },
     toggleRule: function (id) { var r = db.rules.find(function (x) { return x.id === id; }); if (r) r.active = !r.active; save(); render(); },
-    delRule: function (id) { db.rules = db.rules.filter(function (r) { return r.id !== id; }); save(); render(); },
+    delRule: function (id) { if (!confirm("Delete this automation rule?")) return; db.rules = db.rules.filter(function (r) { return r.id !== id; }); save(); render(); },
     runRule: function (id) {
       var r = db.rules.find(function (x) { return x.id === id; }); if (!r) return;
       if (!r.active) { say("Rule is off — turn it on first."); return; }
       var n = 0;
       if (r.action === "create_task") {
         db.customers.forEach(function (c) {
-          db.tasks.unshift({ id: uid(), title: r.name + ": " + c.name, customerId: c.id, due: today(r.delay || 0), done: false, priority: "Medium" }); n++;
+          var title = r.name + ": " + c.name;
+          if (db.tasks.some(function (x) { return !x.done && x.customerId === c.id && x.title === title; })) return;
+          db.tasks.unshift({ id: uid(), title: title, customerId: c.id, due: today(r.delay || 0), done: false, priority: "Medium" }); n++;
         });
-        db.runs.unshift({ id: uid(), at: today(0), text: r.name + " — created " + n + " follow-up tasks." });
+        db.runs.unshift({ id: uid(), at: today(0), text: r.name + " — created " + n + " follow-up tasks (duplicates skipped)." });
       } else {
         var opt = db.customers.filter(function (c) { return c.optin; }).length;
-        db.approvals.unshift({ id: uid(), title: "Automation: " + r.name, count: opt, rate: 5, total: opt * 5, status: "Waiting", at: today(0) });
+        if (!opt) { say("No opted-in customers — nothing to prepare."); return; }
+        var rate = Number(r.rate || 5);
+        if (!(rate > 0)) { say("This rule has no valid rate — delete and recreate it with a rate above zero."); return; }
+        if (!confirm("Full calculation: " + opt + " opted-in customers x " + money(rate) + " = " + money(opt * rate) + ". Prepare this for approval? Nothing is sent yet.")) { say("Cancelled — nothing prepared."); return; }
+        db.approvals.unshift({ id: uid(), title: "Automation: " + r.name, count: opt, rate: rate, total: opt * rate, status: "Waiting", at: today(0), scope: "all_optin" });
         db.runs.unshift({ id: uid(), at: today(0), text: r.name + " — message prepared for " + opt + " opted-in customers, waiting in Approvals (not sent)." });
       }
       save(); render(); say("Rule ran in this browser. See run log / Tasks / Approvals.");
@@ -621,7 +719,7 @@ window.CMS = {
       var t = db.tasks.find(function (x) { return x.id === id; });
       if (t) { t.done = true; log(t.customerId, "note", "Task done: " + t.title); } save(); render();
     },
-    delTask: function (id) { db.tasks = db.tasks.filter(function (t) { return t.id !== id; }); save(); render(); },
+    delTask: function (id) { if (!confirm("Delete this task?")) return; db.tasks = db.tasks.filter(function (t) { return t.id !== id; }); save(); render(); },
     addTicket: function () {
       if (!val("k4subject")) { say("Write the ticket subject first."); return; }
       var t = { id: uid(), subject: val("k4subject"), customerId: val("k4cust"), priority: val("k4pri"), status: "Open", due: val("k4due") || today(1) };
@@ -630,9 +728,9 @@ window.CMS = {
     cycleTicket: function (id) {
       var t = db.tickets.find(function (x) { return x.id === id; }); if (!t) return;
       t.status = t.status === "Open" ? "In progress" : t.status === "In progress" ? "Resolved" : "Open";
-      log(t.customerId, "ticket", "Ticket " + escHtml(t.status) + ": " + t.subject); save(); render();
+      log(t.customerId, "ticket", "Ticket " + t.status + ": " + t.subject); var cc = cust(t.customerId); if (cc) cc.score = scoreCustomer(cc).score; save(); render();
     },
-    delTicket: function (id) { db.tickets = db.tickets.filter(function (t) { return t.id !== id; }); save(); render(); },
+    delTicket: function (id) { if (!confirm("Delete this ticket?")) return; db.tickets = db.tickets.filter(function (t) { return t.id !== id; }); save(); render(); },
     filterTimeline: function () { window._cms4tl = val("tl4cust"); render(); },
     addTimeline: function () {
       if (!val("tl4text")) { say("Write what happened first."); return; }
@@ -647,30 +745,33 @@ window.CMS = {
       var t = db.templates.find(function (x) { return x.id === id; }); if (!t) return;
       var who = cust(window._cms4tpl) || db.customers[0];
       var text = t.body.replace(/\{name\}/g, who ? who.name.replace("Sample — ", "") : "Customer").replace(/\{business\}/g, "Your Business");
-      if (navigator.clipboard) navigator.clipboard.writeText(text);
-      say("Copied: " + text);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { say("Copied: " + text); }, function () { say("Copy failed — select and copy manually: " + text); });
+      } else say("Copy is not available here — copy manually: " + text);
     },
-    delTemplate: function (id) { db.templates = db.templates.filter(function (t) { return t.id !== id; }); save(); render(); },
+    delTemplate: function (id) { if (!confirm("Delete this template?")) return; db.templates = db.templates.filter(function (t) { return t.id !== id; }); save(); render(); },
     importCsv: function () {
       if (!val("src4csv")) { say("Paste CSV lines first (name,phone,city,tag)."); return; }
-      window._cms9import = parseCsv(val("src4csv"));
+      window._cms10csv = val("src4csv");
+      window._cms10import = parseCsv(val("src4csv"));
       render();
       say("Preview ready — nothing is imported until you confirm.");
     },
     confirmImport: function () {
-      var p = window._cms9import; if (!p) { say("Preview import first."); return; }
+      var p = window._cms10import; if (!p) { say("Preview import first."); return; }
       var added = 0;
       p.ready.forEach(function (r) {
         if (normPhone(r.phone).length >= 7 && db.customers.some(function (c) { return normPhone(c.phone) === normPhone(r.phone); })) return;
-        var c = { id: uid(), name: r.name, phone: r.phone, city: r.city, tag: r.tag, source: "uploaded", optin: false, score: 30, value: 0 };
+        if (r.city && db.customers.some(function (c) { return c.name.trim().toLowerCase() === r.name.trim().toLowerCase() && String(c.city || "").trim().toLowerCase() === r.city.trim().toLowerCase(); })) return;
+        var c = { id: uid(), name: r.name, phone: r.phone, email: r.email || "", city: r.city, tag: r.tag, source: "uploaded", optin: false, score: 30, value: 0 };
         c.score = scoreCustomer(c).score;
         db.customers.unshift(c); added++;
       });
-      window._cms9import = null;
+      window._cms10import = null; window._cms10csv = "";
       save(); render();
       say("Imported " + added + " customers (no opt-in). Duplicates skipped: " + p.dup + ". Invalid rows skipped: " + p.invalid + ".");
     },
-    cancelImport: function () { window._cms9import = null; render(); say("Import cancelled. Nothing was imported."); },
+    cancelImport: function () { window._cms10import = null; render(); say("Import cancelled. Nothing was imported."); },
     recalcScores: function () {
       db.customers.forEach(function (c) { c.score = scoreCustomer(c).score; });
       save(); render(); say("Lead scores recalculated from opt-in, source, deals and activity.");
@@ -678,6 +779,7 @@ window.CMS = {
     mergeDuplicates: function (keepId, dupId) {
       var keep = cust(keepId), dup = cust(dupId);
       if (!keep || !dup || keepId === dupId) return;
+      if (!confirm("Merge " + dup.name + " into " + keep.name + "? Deals, tasks, tickets and timeline move to the kept customer.")) return;
       keep.optin = !!(keep.optin || dup.optin);
       keep.value = Math.max(Number(keep.value || 0), Number(dup.value || 0));
       if (!keep.city) keep.city = dup.city;
@@ -685,7 +787,9 @@ window.CMS = {
       var tags = [keep.tag, dup.tag].filter(Boolean).join(", ").split(",").map(function (x) { return x.trim(); })
         .filter(function (x, i, a) { return x && a.indexOf(x) === i; });
       keep.tag = tags.join(", ");
-      ["deals", "tasks", "tickets", "timeline"].forEach(function (k) {
+      if (keep.optin && (keep.source === "consented" || dup.source === "consented")) keep.source = "consented";
+      if (!keep.email && dup.email) keep.email = dup.email;
+      ["deals", "tasks", "tickets", "timeline", "submissions"].forEach(function (k) {
         db[k].forEach(function (x) { if (x.customerId === dupId) x.customerId = keepId; });
       });
       db.customers = db.customers.filter(function (c) { return c.id !== dupId; });
@@ -694,14 +798,16 @@ window.CMS = {
       if (selCust === dupId) selCust = keepId;
       save(); render(); say("Merged into first: " + keep.name);
     },
-    snoozeTask: function (id) {
+    snoozeTask: function (id, days) {
       var t = db.tasks.find(function (x) { return x.id === id; }); if (!t) return;
+      days = days === 7 ? 7 : 1;
       var base = t.due && t.due > today(0) ? t.due : today(0);
-      var d = new Date(base + "T00:00:00"); d.setDate(d.getDate() + 1);
-      t.due = d.toISOString().slice(0, 10);
-      save(); render(); say("Snoozed 1 day: " + t.title + " → " + t.due);
+      var d = new Date(base + "T00:00:00"); d.setDate(d.getDate() + days);
+      t.snoozeCount = Number(t.snoozeCount || 0) + 1;
+      t.due = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      save(); render(); say("Snoozed " + days + (days === 1 ? " day: " : " days: ") + t.title + " → " + t.due);
     },
-    globalSearch: function () { window._cms9q = val("g9q"); render(); },
+    globalSearch: function () { window._cms10q = val("g9q"); render(); },
     enableReminders: function () {
       if (!window.Notification) { say("Reminders work while this app is open on this device."); return; }
       Notification.requestPermission().then(function (perm) {
@@ -714,15 +820,15 @@ window.CMS = {
     },
     exportForecast: function () {
       csvDownload("cms-forecast.csv", [["Stage", "Deals", "Value", "Probability %", "Weighted value"]]
-        .concat(STAGES.map(function (st) {
+        .concat(STAGES.filter(function (st) { return st !== "Won" && st !== "Lost"; }).map(function (st) {
           var ds = db.deals.filter(function (d) { return d.stage === st; });
           var tot = ds.reduce(function (a, d) { return a + Number(d.value || 0); }, 0);
           return [st, ds.length, tot, PROB[st] || 0, Math.round(tot * (PROB[st] || 0) / 100)];
         })));
     },
     exportCustomers: function () {
-      csvDownload("cms-customers.csv", [["Name", "Phone", "City", "Tag", "Source", "Opt-in", "Score", "Lifetime value"]]
-        .concat(db.customers.map(function (c) { return [c.name, c.phone, c.city, c.tag, c.source, c.optin ? "yes" : "no", c.score, c.value]; })));
+      csvDownload("cms-customers.csv", [["Name", "Phone", "Email", "City", "Tag", "Source", "Opt-in", "Score", "Lifetime value"]]
+        .concat(db.customers.map(function (c) { return [c.name, c.phone, c.email || "", c.city, c.tag, c.source, c.optin ? "yes" : "no", c.score, c.value]; })));
     },
     exportDeals: function () {
       csvDownload("cms-deals.csv", [["Deal", "Customer", "Stage", "Value"]]

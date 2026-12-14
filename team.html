@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><link rel="manifest" href="/manifest.json?v=cmsv9"><link rel="icon" href="/favicon.ico?v=cmsv9" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v9"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v9"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v9">
+<head><link rel="manifest" href="/manifest.json?v=cmsv12"><link rel="icon" href="/favicon.ico?v=cmsv12" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v12"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v12"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v12">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="My Team — Branleash CMS — Branleash CMS by HiFive Matrix. Customers, pipeline, follow-ups, tickets and reports in your own language.">
@@ -9,11 +9,11 @@
   <meta name="theme-color" content="#0a7d4f">
   
 <title>My Team — Branleash CMS</title>
-<script src="/lang.js?v=cms9"></script>
-<script src="/conn.js?v=cms9"></script>
-<script src="/media.js?v=cms9"></script>
-<script src="/world-channels.js?v=cms9"></script>
-<script src="/cms.js?v=cms9"></script>
+<script src="/lang.js?v=cms12"></script>
+<script src="/conn.js?v=cms12"></script>
+<script src="/media.js?v=cms12"></script>
+<script src="/world-channels.js?v=cms12"></script>
+<script src="/cms.js?v=cms12"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   * { box-sizing: border-box; }
@@ -152,7 +152,7 @@ button:has(>img[src*="s2/favicons"]) img{width:20px!important;height:20px!import
 h1 img[src*="s2/favicons"],h3 img[src*="s2/favicons"],b img[src*="s2/favicons"]{vertical-align:-4px!important}
 label img[src*="s2/favicons"]{vertical-align:-3px!important}
 </style>
-<style id="cms9-polish">html,body{overflow-x:hidden}img,video{max-width:100%}button:disabled{opacity:.55;cursor:not-allowed}:focus-visible{outline:3px solid #0a7d4f;outline-offset:2px}</style>
+<style id="cms12-polish">html,body{overflow-x:hidden}img,video{max-width:100%}button:disabled{opacity:.55;cursor:not-allowed}:focus-visible{outline:3px solid #0a7d4f;outline-offset:2px}</style>
 </head>
 <body>
 <div class="layout">
@@ -162,7 +162,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <a href="/dashboard.html">🏠 Dashboard</a>
     <a href="/command.html">🎯 Command Center</a>
     <a href="/customers.html">👥 Customers</a>
-    <a href="/contacts.html">👥 Contacts</a>
+    
     <a href="/sources.html">📥 Contact Sources</a>
     <a href="/deals.html">📊 Pipeline</a>
     <a href="/tasks.html">✅ Tasks</a>
@@ -173,11 +173,11 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <a href="/folder.html">📁 Customer Folder</a>
     <a href="/assistant.html">🤖 AI Assistant</a>
     <a href="/inbox.html">💬 Inbox</a>
-    <a href="/social_inbox.html">💬 Social Inbox</a>
+    
     <a href="/templates.html">📝 Templates</a>
     <a href="/approvals.html">✅ Approvals</a>
     <a href="/forms.html">📝 Lead Forms</a>
-    <a href="/channels.html">📈 Channels</a>
+    
     <a href="/reports.html">📊 Reports</a>
     <a href="/reviews.html">⭐ Reviews</a>
     <a href="/services.html">🛒 Services</a>
@@ -188,14 +188,14 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <a href="/integrations.html">🔌 Integrations</a>
     <a href="/guide.html">📖 User Guide</a>
     <a href="/faq.html">❓ FAQs</a>
-    <button class="logout" onclick="logout()" data-i18n="logout">Logout</button>
+    <button type="button" class="logout" onclick="logout()" data-i18n="logout">Logout</button>
   </div>
 
 
   <div class="main">
     <div class="topbar">
       <h1 data-i18n="page_team">👥 My Team</h1>
-      <select id="langSelect" onchange="setLang(this.value)">
+      <select id="langSelect" onchange="setLang(this.value)" aria-label="lang Select">
         <option value="en">English</option>
         <option value="ur">اردو (Urdu)</option>
         <option value="ar">العربية (Arabic)</option>
@@ -218,7 +218,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <div class="panel" id="joinCard" style="display:none">
       <h3 data-i18n="teamInvitation">📩 Team Invitation</h3>
       <p id="joinText"></p>
-      <button class="btn" onclick="joinTeam()" data-i18n="joinTeam">✅ Join Team</button>
+      <button type="button" class="btn" onclick="joinTeam()" data-i18n="joinTeam">✅ Join Team</button>
     </div>
 
     <div class="panel" id="memberCard" style="display:none">
@@ -231,17 +231,17 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
       <p id="seatInfo" style="color:#555;"></p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <input id="inviteEmail" type="email" placeholder="Team member email" data-i18n-ph="ph_teamEmail" style="flex:2;min-width:200px;padding:11px;border:1px solid #ccc;border-radius:8px;font-size:15px;" autocomplete="email">
-        <select id="inviteRole" style="padding:11px;border:1px solid #ccc;border-radius:8px;font-size:15px;">
+        <select id="inviteRole" style="padding:11px;border:1px solid #ccc;border-radius:8px;font-size:15px;" aria-label="invite Role">
           <option value="agent">Agent — campaigns &amp; replies</option>
           <option value="manager">Manager — + contacts &amp; reports</option>
           <option value="viewer">Viewer — view only</option>
         </select>
-        <button class="btn" style="width:auto;padding:11px 18px;" onclick="inviteMember()" data-i18n="invite">📨 Invite</button>
+        <button type="button" class="btn" style="width:auto;padding:11px 18px;" onclick="inviteMember()" data-i18n="invite">📨 Invite</button>
       </div>
       <p class="msg" id="inviteMsg"></p>
       <div id="joinLinkBox" style="display:none;margin-top:10px;padding:10px;background:#e8f5ee;border-radius:8px;">
         <b>🔗 Join link:</b> <span id="joinLinkText" style="word-break:break-all;"></span><br>
-        <button class="btn" style="width:auto;padding:8px 14px;margin-top:8px;" onclick="copyJoinLink()" data-i18n="copyLink">📋 Copy Link</button>
+        <button type="button" class="btn" style="width:auto;padding:8px 14px;margin-top:8px;" onclick="copyJoinLink()" data-i18n="copyLink">📋 Copy Link</button>
       </div>
       <p style="color:#888;font-size:13px;">After inviting, copy the <b>Join Link</b> and send it to the member on WhatsApp or email. They open the link, sign up with this email, and join your team automatically. (Automatic email sending will start once the email service is connected.)</p>
     </div>
@@ -269,7 +269,7 @@ async function logout(){
   window.location.href = "/index.html";
 }
 function setLang(l){ var cur = localStorage.getItem("lang") || "en"; localStorage.setItem("lang", l); if (cur !== l) location.reload(); }
-const SEATS = { base: 3, advance: 5, pro: 10 };
+/* Unlimited team users on every plan — no seat limit, no per-seat charge. */
 let currentUser = null;
 let pendingInvite = null;
 let myMembership = null;
@@ -315,20 +315,17 @@ async function loadTeam(){
 }
 
 async function renderTeam(){
-  const _seatAddon = (Array.isArray(myBusiness.addons) ? myBusiness.addons : []).find(a => a.id === "seat");
-  const _paidSeats = _seatAddon && !(_seatAddon.expires_at && new Date(_seatAddon.expires_at) < new Date()) ? (_seatAddon.qty || 1) : 0;
-  const included = myBusiness.billing_mode === "free" ? 999 : (myBusiness.plan === "trial" ? 3 : 1 + _paidSeats);
   const { data: members } = await sb.from("team_members").select("*").eq("business_id", myBusiness.id).order("created_at", { ascending: true });
   const list = members || [];
   const used = 1 + list.length;
-  document.getElementById("seatInfo").innerHTML = "Your plan (<b>" + tier.toUpperCase() + "</b>) includes <b>" + included + "</b> seats. Seats used: <b>" + used + " / " + included + "</b>" + (used >= included ? " — limit reached. Remove a member to invite someone new." : "");
+  document.getElementById("seatInfo").innerHTML = "<b>Unlimited team users included</b> on every plan. Team members: <b>" + used + "</b> (including you).";
   const box = document.getElementById("teamList");
   if (!list.length){ box.innerHTML = '<div class="empty">No team members yet. Invite your first member above.</div>'; return; }
   box.innerHTML = list.map(m => {
     const status = m.auth_user_id ? '<span class="badge sent">Joined</span>' : '<span class="badge scheduled">Invite pending</span>';
     const copyBtn = m.auth_user_id ? "" : ' &nbsp; <a href="#" onclick="copyJoinLink();return false;">📋 Copy Join Link</a>';
     return '<div class="campaign"><b>' + escHtml(m.email || "-") + '</b> ' + status +
-      '<div class="meta">Role: <select onchange="changeRole(\'' + m.id + '\', this.value)" style="padding:4px;border-radius:6px;">' +
+      '<div class="meta">Role: <select onchange="changeRole(\'' + m.id + '\', this.value)" style="padding:4px;border-radius:6px;" aria-label="select">' +
       ["manager","agent","viewer"].map(r => '<option value="' + r + '"' + (m.role === r ? " selected" : "") + '>' + r + '</option>').join("") +
       '</select> &nbsp; <a href="#" onclick="removeMember(\'' + m.id + '\');return false;" style="color:#c0392b;">Remove</a>' + copyBtn + '</div></div>';
   }).join("");
@@ -348,11 +345,7 @@ async function inviteMember(){
   const email = (document.getElementById("inviteEmail").value || "").trim().toLowerCase();
   const role = document.getElementById("inviteRole").value;
   if (!email || email.indexOf("@") < 0){ msg.textContent = "Please enter a valid email."; return; }
-  const _seatAddon = (Array.isArray(myBusiness.addons) ? myBusiness.addons : []).find(a => a.id === "seat");
-  const _paidSeats = _seatAddon && !(_seatAddon.expires_at && new Date(_seatAddon.expires_at) < new Date()) ? (_seatAddon.qty || 1) : 0;
-  const included = myBusiness.billing_mode === "free" ? 999 : (myBusiness.plan === "trial" ? 3 : 1 + _paidSeats);
-  const { count } = await sb.from("team_members").select("id", { count: "exact", head: true }).eq("business_id", myBusiness.id);
-  if (1 + (count || 0) >= included){ msg.innerHTML = "Seat limit reached (" + included + " seats). Buy <b>Extra Team Seat</b> ($5/seat/month) from <a href=\"/services.html\">Services</a> to add more employees."; return; }
+
   msg.textContent = "Sending invite…";
   const { error } = await sb.from("team_members").insert({ business_id: myBusiness.id, email: email, role: role, invited_by: currentUser.id });
   if (error){ msg.textContent = "Could not invite: " + error.message; return; }
@@ -448,7 +441,7 @@ loadTeam();
   }catch(e){}
 })();
 </script>
-<script src="/support.js?v=cms9"></script>
+<script src="/support.js?v=cms12"></script>
 <script>
 // PWA: register service worker + Install App button
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("/sw.js").catch(function(){}); }
@@ -518,7 +511,7 @@ window.addEventListener("appinstalled", function(){ document.querySelectorAll("[
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){
       e.preventDefault();
       if (document.getElementById("lmSearch")) return;
-      const tabs = [["Dashboard","dashboard"],["Command Center","command"],["Customers","customers"],["Contacts","contacts"],["Contact Sources","sources"],["Pipeline","deals"],["Tasks","tasks"],["Timeline","timeline"],["Tickets","tickets"],["Segments","segments"],["Automation","automation"],["Customer Folder","folder"],["AI Assistant","assistant"],["Inbox","inbox"],["Social Inbox","social_inbox"],["Templates","templates"],["Approvals","approvals"],["Lead Forms","forms"],["Channels","channels"],["Reports","reports"],["Reviews","reviews"],["Services","services"],["Subscription","subscription"],["Checkout","checkout"],["Team","team"],["Agency","agency"],["Integrations","integrations"],["User Guide","guide"],["FAQs","faq"],["Cart","cart"]];
+      const tabs = [["Dashboard","dashboard"],["Command Center","command"],["Customers","customers"],["Contact Sources","sources"],["Pipeline","deals"],["Tasks","tasks"],["Timeline","timeline"],["Tickets","tickets"],["Segments","segments"],["Automation","automation"],["Customer Folder","folder"],["AI Assistant","assistant"],["Inbox","inbox"],["Templates","templates"],["Approvals","approvals"],["Lead Forms","forms"],["Reports","reports"],["Reviews","reviews"],["Services","services"],["Subscription","subscription"],["Checkout","checkout"],["Team","team"],["Agency","agency"],["Integrations","integrations"],["User Guide","guide"],["FAQs","faq"],["Cart","cart"]];
       const ov = document.createElement("div"); ov.id = "lmSearch";
       ov.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10000;display:flex;align-items:flex-start;justify-content:center;padding:60px 16px";
       ov.innerHTML = '<div style="background:#fff;border-radius:14px;max-width:480px;width:100%;padding:16px;color:#222"><input id="lmSearchIn" placeholder="🔍 Tab ya feature dhundein..." style="width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:16px"><div id="lmSearchList" style="margin-top:10px;max-height:320px;overflow:auto"></div></div>';
@@ -584,7 +577,7 @@ window.addEventListener("appinstalled", function(){ document.querySelectorAll("[
   })();
 })();
 </script>
-<script>/* CMS v9 double-submit guard: one tap = one action on mutating buttons. */
+<script>/* CMS v12 double-submit guard: one tap = one action on mutating buttons. */
 (function(){var FNS=/^(?:CMS4\.(?:addCustomer|delCustomer|addNote|toggleOptin|addDeal|moveDeal|delDeal|addSegment|delSegment|approveSegment|decide|addForm|addField|delForm|submitForm|addRule|toggleRule|delRule|runRule|addTask|doneTask|snoozeTask|delTask|addTicket|cycleTicket|delTicket|addTimeline|addTemplate|delTemplate|importCsv|confirmImport|cancelImport|mergeDuplicates|recalcScores)|confirmOrder|placeOrder|signIn|signUp|saveKyc|submitReview|registerPartner|loginPartner|sendReply|sendSiReply|saveCustomer|createDeal|createTask|addTicket|addForm|addSegment|addRule|addTemplate|addStage|inviteMember|addClient|addContact|saveContact|createSegment|saveTemplate|decidePost|decideAi|deleteMyAccount|addBusiness|generateApiKey|saveAiKey|testAiKey|saveItem|saveMonthlyReport|selectPlan|joinTeam|saveRecovery|verify2FA|importContacts|saveAsCustomerDeal|createTicketFromChat|assignChat|addInternalNote|removeDuplicates|seedSector|applySector|disconnectChannel|disconnectAiProvider|revokeApiKey|changeRole|removeMember|completeTask|missTask|deleteTask|deleteDeal|deleteCustomer|markWon|markLost|saveDealEdit|closeDealWon|moveDeal|toggleRule|deleteRule|deleteTemplate|deleteStage|resolveTicket|addEntry|addRecordNote|aiSummary|submit|saveBio|publishBio)$/;
 document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("button"):null;if(!b||b.disabled)return;
 var oc=b.getAttribute("onclick")||"";var m=oc.match(/^\s*([A-Za-z_$][\w$.]*)\s*\(/);if(!m||!FNS.test(m[1]))return;
