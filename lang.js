@@ -9027,7 +9027,7 @@ window.LM_KEY = "sb_publishable_X6wRW5Z4zvMg-bndKplOcA_s9CcRtIa";
     else document.addEventListener("DOMContentLoaded", run);
   }
   var sc = document.createElement("script");
-  sc.src = "dict-" + lang + ".js?v=cms13";
+  sc.src = "dict-" + lang + ".js?v=cms15";
   sc.onload = start;
   document.head.appendChild(sc);
 

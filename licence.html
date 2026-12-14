@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en"><head><link rel="manifest" href="/manifest.json?v=cmsv15"><link rel="icon" href="/favicon.ico?v=cmsv15" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v15"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v15"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v15">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Licence & White-Label — Branleash CMS — Branleash CMS by HiFive Matrix. Customers, pipeline, follow-ups, tickets and reports in your own language.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0a7d4f">
+
+<title>Licence & White-Label — Branleash CMS</title>
+<script src="/lang.js?v=cms15"></script>
+<script src="/conn.js?v=cms15"></script>
+<script src="/media.js?v=cms15"></script>
+<script src="/world-channels.js?v=cms15"></script>
+<script src="/cms.js?v=cms15"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#F2F7F4;margin:0}.layout{display:flex;min-height:100vh}
+.sidebar{width:230px;background:#0a7d4f;color:#fff;padding:20px 14px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{font-size:20px;font-weight:800;text-align:center}.brandsub{font-size:12px;text-align:center;opacity:.85;margin-bottom:16px}
+.sidebar a{display:block;color:#fff;text-decoration:none;padding:9px 12px;border-radius:10px;margin:2px 0;font-size:14px;font-weight:600}
+.sidebar a:hover{background:rgba(255,255,255,.15)}.sidebar a.active{background:#fff;color:#0a7d4f}
+.logout{width:100%;padding:11px;background:transparent;color:#fff;border:2px solid #fff;border-radius:10px;cursor:pointer;margin-top:10px}
+.main{flex:1;padding:22px;max-width:1100px;margin:0 auto;width:100%}h1{color:#0a7d4f;margin:0 0 6px}.sub{color:#555;margin:0 0 16px}
+.panel{background:#fff;border-radius:14px;padding:18px;box-shadow:0 4px 18px rgba(10,125,79,.12);margin-bottom:16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tabs button{padding:10px 16px;border:2px solid #0a7d4f;background:#fff;color:#0a7d4f;border-radius:99px;font-weight:700;cursor:pointer}
+.tabs button.active{background:#0a7d4f;color:#fff}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{border:1px solid #e0e0e0;border-radius:12px;padding:16px;background:#fafafa}.card h3{margin:6px 0;color:#0a7d4f}
+.badge{display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:700}
+.live{background:#e8f6ef;color:#0a7d4f;border:1px solid #0a7d4f}.soon{background:#fff8e1;color:#8d6e00;border:1px solid #f57f17}
+button.btn,a.btn{display:inline-block;padding:11px 18px;background:#0a7d4f;color:#fff;border:0;border-radius:10px;font-weight:700;cursor:pointer;text-decoration:none}
+button.ghost{background:#fff;color:#0a7d4f;border:2px solid #0a7d4f}button:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ccc;border-radius:9px;margin:6px 0 12px;font-size:15px}
+label{font-weight:700;color:#333}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.msg{font-weight:700;color:#0a7d4f;min-height:22px}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #e0e0e0;padding:10px;text-align:left}
+@media(max-width:820px){.layout{flex-direction:column}.sidebar{width:100%;height:auto;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;align-items:center;padding:10px}.sidebar a{flex:0 0 auto;white-space:nowrap}.brandsub{display:none}.logout{flex:0 0 auto;width:auto}}.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.flow span{background:#e8f6ef;border:1px solid #0a7d4f;color:#0a7d4f;border-radius:99px;padding:7px 12px;font-weight:700;font-size:13px}
+.calc{background:#f2f7f4;border:2px solid #0a7d4f;border-radius:12px;padding:14px;line-height:1.8}
+.preview{border:2px dashed #0a7d4f;border-radius:14px;padding:16px;background:#fff}
+.pv-head{display:flex;gap:12px;align-items:center;border-radius:12px;padding:14px;color:#fff}
+.pv-logo{width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;flex:0 0 48px}
+.chip{display:inline-block;padding:3px 11px;border-radius:99px;font-size:12px;font-weight:800;background:#e8f6ef;color:#0a7d4f;border:1px solid #0a7d4f}
+.chip.warn{background:#fff8e1;color:#8d6e00;border-color:#f57f17}.chip.bad{background:#ffebee;color:#c62828;border-color:#c62828}
+.typecard{cursor:pointer}.typecard.sel{border:3px solid #0a7d4f;background:#e8f6ef}
+</style><style id="cms13-polish">html,body{overflow-x:hidden}img,video{max-width:100%}button:disabled{opacity:.55;cursor:not-allowed}:focus-visible{outline:3px solid #0a7d4f;outline-offset:2px}</style>
+<style id="cms13-icon-fix">
+.sidebar a{display:flex!important;align-items:center!important;gap:10px!important}
+.sidebar a .rail-ic,.sidebar svg.rail-ic{width:22px!important;height:22px!important;max-width:22px!important;max-height:22px!important;flex:0 0 22px!important}
+.rail-label{min-width:0;overflow-wrap:anywhere}
+button .btn-ic,.btn .btn-ic,a .btn-ic{width:18px!important;height:18px!important;max-width:18px!important;max-height:18px!important;flex:0 0 18px!important;vertical-align:-3px;margin-inline-end:7px}
+button:has(>.btn-ic),.btn:has(>.btn-ic){display:inline-flex!important;align-items:center!important;justify-content:center!important}
+.h-ic{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:36px!important;height:36px!important;border-radius:10px;background:rgba(10,125,79,.12);margin-inline-end:10px;vertical-align:middle;flex:0 0 36px}
+.h-ic svg{width:20px!important;height:20px!important;max-width:20px!important;max-height:20px!important;margin:0!important}
+.stat-ic{display:flex!important;justify-content:center!important;margin-bottom:6px;color:#0a7d4f}
+.stat-ic svg{width:24px!important;height:24px!important;max-width:24px!important;max-height:24px!important;margin:0!important}
+.empty-ic{display:flex!important;justify-content:center!important;margin-bottom:8px;color:#0a7d4f}
+.empty-ic svg{width:36px!important;height:36px!important;max-width:36px!important;max-height:36px!important;margin:0!important}
+.lang-wrap{display:inline-flex!important;align-items:center!important;gap:6px!important}
+.lang-wrap>svg{width:18px!important;height:18px!important;max-width:18px!important;max-height:18px!important;flex:0 0 18px!important}
+#railTip{position:fixed;z-index:9999;background:#123528;color:#fff;padding:6px 10px;border-radius:8px;font:600 13px system-ui,sans-serif;pointer-events:none;opacity:0;transition:opacity .15s;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+#railTip.on{opacity:1}
+@media(max-width:760px){.sidebar a{gap:7px!important}.sidebar a .rail-ic{width:20px!important;height:20px!important;flex-basis:20px!important}}
+</style></head>
+<body><div class="layout"><div class="sidebar">
+    <div class="brand">🌿 Branleash</div>
+    <div class="brandsub">CMS — Customer Management<br>Business, On Your Command.</div>
+    <a href="/dashboard.html">🏠 Dashboard</a>
+    <a href="/command.html">🎯 Command Center</a>
+    <a href="/customers.html">👥 Customers</a>
+    
+    <a href="/sources.html">📥 Contact Sources</a>
+    <a href="/deals.html">📊 Pipeline</a>
+    <a href="/tasks.html">✅ Tasks</a>
+    <a href="/timeline.html">🕘 Timeline</a>
+    <a href="/tickets.html">🎫 Tickets</a>
+    <a href="/segments.html">🧩 Segments</a>
+    <a href="/automation.html">⚙️ Automation</a>
+    <a href="/folder.html">📁 Customer Folder</a>
+    <a href="/assistant.html">🤖 AI Assistant</a>
+    <a href="/inbox.html">💬 Inbox</a>
+    
+    <a href="/templates.html">📝 Templates</a>
+    <a href="/approvals.html">✅ Approvals</a>
+    <a href="/forms.html">📝 Lead Forms</a>
+    
+    <a href="/reports.html">📊 Reports</a>
+    <a href="/reviews.html">⭐ Reviews</a>
+    <a href="/services.html">🛒 Services</a>
+    <a href="/subscription.html">💳 Subscription</a>
+    <a href="/checkout.html">🧾 Checkout</a>
+    <a href="/team.html">👥 Team</a>
+    <a href="/agency.html">🏢 Agency</a>
+    <a href="/licence.html" class="active">🪪 Licence &amp; White-Label</a>
+    <a href="/integrations.html">🔌 Integrations</a>
+    <a href="/guide.html">📖 User Guide</a>
+    <a href="/faq.html">❓ FAQs</a>
+    <button type="button" class="logout" onclick="logout()" data-i18n="logout">Logout</button>
+  </div>
+  <div class="main">
+<h1>🪪 Licence &amp; White-Label Centre</h1>
+<p class="sub">One place for your CMS licence: direct, Branleash Pack, or agency white-label. <b>Unlimited team</b> on every licence — no per-seat bill. Prices are set by the owner and can change; nothing here hard-codes a final price. Branleash AI is a complementary service with every software — there is no separate Branleash AI subscription.</p>
+
+<div class="panel"><h3>🎫 Your licence</h3>
+<div id="licenceCard">Loading…</div>
+<p class="meta">Licence ID, status and dates are saved in this browser today. Server licence enforcement and real payment open in the connection phase (company registration → bank → payment processor) — until then checkout below is <b>test mode</b> and no card is charged. Nothing is faked as live.</p>
+<div class="row">
+<button type="button" class="btn" onclick="startTrial()">🎁 Start 14-day trial (once)</button>
+<button type="button" class="btn ghost" onclick="copyLicenceId()">📋 Copy licence ID</button>
+</div><p class="msg" id="licMsg" role="status"></p></div>
+
+<div class="panel"><h3>🧭 Choose licence type</h3>
+<div class="grid" id="typeGrid">
+<div class="card typecard" id="type-direct" onclick="pickType('direct')" role="button" tabindex="0"><h3>👤 Direct Single</h3><p>One business, CMS only. Customers, pipeline, follow-ups, tickets, segments and consent in one window. Sending stays in SCMS; orders and accounts stay in BMS.</p><span class="chip">Unlimited team</span></div>
+<div class="card typecard" id="type-pack" onclick="pickType('pack')" role="button" tabindex="0"><h3>📦 Branleash Pack</h3><p>One subscription for the software pack (SCMS, SCCMS, GADMS, BMS, CMS) with Branleash AI complementary. Each software still opens only under its own licence lock.</p><span class="chip">Unlimited team</span> <span class="chip">Branleash AI included</span></div>
+<div class="card typecard" id="type-agency" onclick="pickType('agency')" role="button" tabindex="0"><h3>🏢 Agency White-Label</h3><p>Your agency brand on the software for your clients. You set client tiers and your own client prices; the owner sets your licence price.</p><span class="chip">Unlimited team</span> <span class="chip warn">Custom domain: Coming Soon</span></div>
+</div>
+<label>Agency client tier (agency licence only — limits are owner-set placeholders, edit them)</label>
+<div class="grid">
+<div><label>Starter — client limit</label><input id="tierStarter" type="number" min="0" placeholder="Owner sets client limit"></div>
+<div><label>Growth — client limit</label><input id="tierGrowth" type="number" min="0" placeholder="Owner sets client limit"></div>
+<div><label>Pro — client limit</label><input id="tierPro" type="number" min="0" placeholder="Owner sets client limit"></div>
+</div>
+<label>Selected tier</label>
+<select id="clientTier" aria-label="Client tier"><option value="">— Not agency / no tier —</option><option value="starter">Starter</option><option value="growth">Growth</option><option value="pro">Pro</option></select>
+</div>
+
+<div class="panel"><h3>🧾 Calculation + approval (test-mode checkout)</h3>
+<p class="meta">Full calculation first, your approval second — the same rule as sending. Enter the owner-set price shown to you; CMS does not invent a price.</p>
+<div class="grid">
+<div><label>Owner-set price per month (your currency)</label><input id="ownerPrice" type="number" min="0" step="any" placeholder="Owner sets the price — enter it here" oninput="renderCalc()"></div>
+<div><label>Period (months)</label><input id="periodMonths" type="number" min="1" max="36" value="1" oninput="renderCalc()"></div>
+<div><label>Yearly discount % (owner-set, if offered)</label><input id="yearlyDiscount" type="number" min="0" max="90" value="0" oninput="renderCalc()"></div>
+</div>
+<div class="calc" id="calcBox">Enter the owner-set price to see the full calculation.</div>
+<label style="display:flex;gap:10px;align-items:center;margin:12px 0;"><input type="checkbox" id="approveCheckout" style="width:auto;"> I checked the calculation and approve this test-mode checkout. No card is charged in test mode.</label>
+<button type="button" class="btn" onclick="confirmTestCheckout()">✅ Confirm test-mode checkout</button>
+<p class="meta">Real payment, wallet deduction and server-side licence enforcement: <span class="badge soon">Coming Soon — connection phase</span></p>
+</div>
+
+<div class="panel"><h3>🎨 White-label branding</h3>
+<p class="meta">Agency brand shown to your clients. Saved in this browser now; server-side branding for every client device opens with cloud sync (connection phase).</p>
+<div class="grid">
+<div><label>Agency brand name</label><input id="wlBrand" placeholder="e.g. Your Agency Name" oninput="renderPreview()"></div>
+<div><label>Logo initials (2–3 letters)</label><input id="wlInitials" maxlength="3" placeholder="e.g. YA" oninput="renderPreview()"></div>
+<div><label>Brand colour</label><input id="wlColor" type="color" value="#0a7d4f" oninput="renderPreview()"></div>
+</div>
+<label style="display:flex;gap:10px;align-items:center;margin:10px 0;"><input type="checkbox" id="wlHide" style="width:auto;" onchange="renderPreview()"> Hide Branleash branding (show my agency brand in the sidebar)</label>
+<div class="preview" aria-label="White-label live preview">
+<div class="pv-head" id="pvHead"><div class="pv-logo" id="pvLogo">🌿</div><div><b id="pvBrand" style="font-size:19px;">Branleash</b><div id="pvSub" style="opacity:.9;font-size:13px;">CMS — Customer Management · Business, On Your Command.</div></div></div>
+<p class="meta" id="pvNote">Live preview — this is how the sidebar brand will look.</p>
+</div>
+<div class="row" style="margin-top:12px;"><button type="button" class="btn" onclick="saveWhiteLabel()">💾 Save white-label</button></div>
+<div class="grid" style="margin-top:14px;">
+<div><label>Custom domain</label><input placeholder="youragency.com" disabled><span class="badge soon">Coming Soon</span></div>
+<div><label>Custom email sender</label><input placeholder="hello@youragency.com" disabled><span class="badge soon">Coming Soon</span></div>
+</div>
+<p class="msg" id="wlMsg" role="status"></p></div>
+
+<div class="panel"><h3>🏢 Agency clients (white-label)</h3>
+<p class="meta">Client switcher concept: each client gets a separate workspace under your brand. Clients added here are saved in this browser as the local list; separate cloud workspaces per client open with cloud/team sync — <span class="badge soon">Coming Soon</span>. Existing agency client accounts stay on the <a href="/agency.html">Agency page</a>.</p>
+<label>Active client</label>
+<select id="clientSwitcher" aria-label="Active client" onchange="switchClient()"><option value="">— No client selected —</option></select>
+<div id="clientList" style="margin:12px 0;"></div>
+<label>Add client (local list)</label>
+<input id="newClientName" placeholder="Client business name">
+<button type="button" class="btn" onclick="addWlClient()">➕ Add client</button>
+<p class="msg" id="clientMsg" role="status"></p></div>
+
+<div class="panel"><h3>🤝 Reseller commission ≠ White-label licence</h3>
+<table><tr><th></th><th>Reseller / Referral</th><th>Agency White-Label</th></tr>
+<tr><td><b>Brand customer sees</b></td><td>Branleash</td><td>Your agency brand</td></tr>
+<tr><td><b>You earn</b></td><td>Commission % set by the owner on sales you refer</td><td>You set your client price; you pay the owner-set licence price</td></tr>
+<tr><td><b>Where</b></td><td><a href="/partner.html">Partner / Reseller page</a></td><td>This page + <a href="/agency.html">Agency page</a></td></tr>
+<tr><td><b>Team</b></td><td colspan="2">Unlimited team users — no per-seat charge on either route</td></tr></table>
+<p class="meta">One subscription opens only that software; other softwares stay Locked + Subscribe until their own licence is active. Trial is given once, with limited features and sending locked.</p>
+<div class="row"><a class="btn ghost" href="/subscription.html">💳 Subscription plans</a><a class="btn ghost" href="/agency.html">🏢 Agency</a><a class="btn ghost" href="/guide.html">📖 User Guide</a></div>
+</div>
+<p class="msg" id="msg"></p>
+</div></div>
+<script>
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+function say(id,t){var m=document.getElementById(id);if(m)m.textContent=t;}
+async function logout(){try{var sb=window.supabase.createClient("https://knobvpnvbvdgogkmldby.supabase.co","sb_publishable_X6wRW5Z4zvMg-bndKplOcA_s9CcRtIa");await sb.auth.signOut();}catch(e){}location.href="/index.html";}
+var TYPE_LABEL={direct:"Direct Single",pack:"Branleash Pack",agency:"Agency White-Label"};
+function state(){return CMS15.load();}
+function renderLicence(){var d=state(),l=d.licence,st=CMS15.licenceStatus(l);
+  var chip=st==="Active"?"chip":(st==="Trial"?"chip warn":"chip bad");
+  document.getElementById("licenceCard").innerHTML=
+   '<p style="font-size:18px;"><b>'+esc(l.id)+'</b> <span class="'+chip+'">'+esc(st)+'</span> <span class="chip">'+esc(TYPE_LABEL[l.type]||l.type)+'</span></p>'
+  +'<table><tr><td><b>Licence ID</b></td><td>'+esc(l.id)+'</td></tr>'
+  +'<tr><td><b>Status</b></td><td>'+esc(st)+'</td></tr>'
+  +'<tr><td><b>Start date</b></td><td>'+esc(l.start||"-")+'</td></tr>'
+  +'<tr><td><b>Expiry date</b></td><td>'+esc(l.expiry||"-")+'</td></tr>'
+  +'<tr><td><b>Trial</b></td><td>'+(l.trialUsed?"Already used — trial is given once":"Not used yet")+'</td></tr>'
+  +'<tr><td><b>Team</b></td><td>Unlimited team users</td></tr>'
+  +(l.clientTier?'<tr><td><b>Client tier</b></td><td>'+esc(l.clientTier)+'</td></tr>':"")
+  +'</table>'
+  +((l.history&&l.history.length)?'<p class="meta">History: '+l.history.slice(-3).map(function(h){return esc(h.at)+" — "+esc(h.note);}).join(" · ")+'</p>':"");
+  ["direct","pack","agency"].forEach(function(t){document.getElementById("type-"+t).classList.toggle("sel",l.type===t);});
+  document.getElementById("clientTier").value=l.clientTier||"";
+  if(l.ownerPrice)document.getElementById("ownerPrice").value=l.ownerPrice;
+  if(l.periodMonths)document.getElementById("periodMonths").value=l.periodMonths;
+  var tiers=l.tierLimits||{};
+  document.getElementById("tierStarter").value=tiers.starter||"";
+  document.getElementById("tierGrowth").value=tiers.growth||"";
+  document.getElementById("tierPro").value=tiers.pro||"";
+  renderCalc();}
+function pickType(t){var d=state();d.licence.type=t;CMS15.save(d);renderLicence();
+  say("licMsg","Licence type selected: "+TYPE_LABEL[t]+". Check the calculation below before confirming.");}
+function startTrial(){var d=state(),l=d.licence;
+  if(l.trialUsed){say("licMsg","Trial was already used — trial is given once. Choose a licence type and confirm the test-mode checkout, or wait for real payment in the connection phase.");return;}
+  l.trialUsed=true;l.status="Trial";l.start=CMS15.today(0);l.expiry=CMS15.today(14);
+  l.history.push({at:CMS15.today(0),note:"14-day trial started (once)"});CMS15.save(d);renderLicence();
+  say("licMsg","Trial started for 14 days. Limited features, sending locked, card required when real payment connects.");}
+function copyLicenceId(){var id=state().licence.id;CMS15.copyText(id,function(ok){
+  say("licMsg",ok?("Licence ID copied: "+id):("Copy this licence ID: "+id));});}
+function calc(){var price=Number(document.getElementById("ownerPrice").value||0);
+  var months=Math.max(1,Math.min(36,Number(document.getElementById("periodMonths").value||1)));
+  var disc=Math.max(0,Math.min(90,Number(document.getElementById("yearlyDiscount").value||0)));
+  var sub=price*months, discount=(months>=12)?sub*disc/100:0;
+  return{price:price,months:months,disc:disc,sub:sub,discount:discount,total:sub-discount};}
+function renderCalc(){var d=state(),l=d.licence,c=calc(),box=document.getElementById("calcBox");
+  if(!c.price){box.innerHTML="Enter the owner-set price to see the full calculation. CMS never invents a price — the owner sets it and can change it anytime.";return;}
+  box.innerHTML="<b>Full calculation</b><br>Licence: "+esc(TYPE_LABEL[l.type]||l.type)+" ("+esc(l.id)+")"
+   +"<br>Owner-set price: "+c.price.toLocaleString()+" / month × "+c.months+" month(s) = "+c.sub.toLocaleString()
+   +(c.discount?"<br>Yearly discount ("+c.disc+"%, owner-set): −"+c.discount.toLocaleString():"")
+   +"<br><b>Total to approve: "+c.total.toLocaleString()+"</b>"
+   +"<br>Team: unlimited (no per-seat charge) · Branleash AI: complementary, no separate subscription"
+   +"<br>Test mode: no card is charged. Real payment + server enforcement: connection phase.";}
+function confirmTestCheckout(){var c=calc();
+  if(!c.price){say("licMsg","Enter the owner-set price first — the calculation must be complete before approval.");return;}
+  if(!document.getElementById("approveCheckout").checked){say("licMsg","Tick the approval box after checking the calculation — approval comes before any checkout.");return;}
+  var d=state(),l=d.licence;
+  l.status="Active";l.ownerPrice=c.price;l.periodMonths=c.months;
+  l.clientTier=document.getElementById("clientTier").value;
+  l.tierLimits={starter:document.getElementById("tierStarter").value,growth:document.getElementById("tierGrowth").value,pro:document.getElementById("tierPro").value};
+  var base=(l.expiry&&l.expiry>CMS15.today(0))?new Date(l.expiry+"T00:00:00"):new Date();
+  base.setMonth(base.getMonth()+c.months);
+  if(!l.start)l.start=CMS15.today(0);
+  l.expiry=base.getFullYear()+"-"+String(base.getMonth()+1).padStart(2,"0")+"-"+String(base.getDate()).padStart(2,"0");
+  l.history.push({at:CMS15.today(0),note:"Test-mode checkout approved: "+TYPE_LABEL[l.type]+", "+c.months+" month(s), total "+c.total.toLocaleString()+" (no card charged)"});
+  CMS15.save(d);document.getElementById("approveCheckout").checked=false;renderLicence();
+  say("licMsg","Test-mode checkout confirmed. Licence "+l.id+" is Active until "+l.expiry+" in this browser. No card was charged — real payment opens in the connection phase.");}
+function renderPreview(){var brand=document.getElementById("wlBrand").value.trim();
+  var ini=document.getElementById("wlInitials").value.trim().toUpperCase();
+  var color=document.getElementById("wlColor").value||"#0a7d4f";
+  var hide=document.getElementById("wlHide").checked;
+  document.getElementById("pvHead").style.background=color;
+  document.getElementById("pvLogo").textContent=ini||"🌿";
+  document.getElementById("pvBrand").textContent=(hide&&brand)?brand:"Branleash";
+  document.getElementById("pvSub").textContent="CMS — Customer Management · Business, On Your Command.";
+  document.getElementById("pvNote").textContent=hide?(brand?"Live preview — clients see "+brand+", Branleash branding hidden.":"Type your agency brand name to preview hiding Branleash branding."):"Live preview — Branleash branding is visible. Turn the toggle on to show only your agency brand.";}
+function saveWhiteLabel(){var d=state();
+  d.whiteLabel.brand=document.getElementById("wlBrand").value.trim();
+  d.whiteLabel.initials=document.getElementById("wlInitials").value.trim().toUpperCase();
+  d.whiteLabel.color=document.getElementById("wlColor").value;
+  d.whiteLabel.hideBranding=document.getElementById("wlHide").checked;
+  CMS15.save(d);CMS15.applyWhiteLabel();
+  say("wlMsg","White-label saved in this browser."+(d.whiteLabel.hideBranding&&d.whiteLabel.brand?" Sidebar now shows "+d.whiteLabel.brand+".":"")+" Server-side branding for all client devices: Coming Soon with cloud sync.");}
+function renderClients(){var d=state(),w=d.whiteLabel,sel=document.getElementById("clientSwitcher");
+  sel.innerHTML='<option value="">— No client selected —</option>'+w.clients.map(function(c){
+    return '<option value="'+esc(c.id)+'"'+(c.id===w.activeClient?" selected":"")+'>'+esc(c.name)+'</option>';}).join("");
+  document.getElementById("clientList").innerHTML=w.clients.length?w.clients.map(function(c){
+    return '<div class="card"><b>'+esc(c.name)+'</b>'+(c.id===w.activeClient?' <span class="chip">Active client</span>':"")
+     +'<p class="meta">Added '+esc(c.added||"")+' · Separate cloud workspace: Coming Soon</p></div>';}).join("")
+   :'<p class="meta">No white-label clients yet. Add your first client below — the list is saved in this browser; separate cloud workspaces open with cloud/team sync.</p>';}
+function addWlClient(){var name=document.getElementById("newClientName").value.trim();
+  if(!name){say("clientMsg","Write the client business name first.");return;}
+  var d=state();var c={id:CMS15.uid("client"),name:name,added:CMS15.today(0)};
+  d.whiteLabel.clients.push(c);d.whiteLabel.activeClient=c.id;CMS15.save(d);
+  document.getElementById("newClientName").value="";renderClients();
+  say("clientMsg","Client added to your local white-label list: "+name+". Separate cloud workspace per client: Coming Soon.");}
+function switchClient(){var d=state();d.whiteLabel.activeClient=document.getElementById("clientSwitcher").value;CMS15.save(d);renderClients();
+  var c=d.whiteLabel.clients.find(function(x){return x.id===d.whiteLabel.activeClient;});
+  say("clientMsg",c?("Active client: "+c.name+" (local switcher — cloud workspace switching opens with cloud sync)."):"No client selected.");}
+(function init(){var d=state(),w=d.whiteLabel;
+  document.getElementById("wlBrand").value=w.brand||"";
+  document.getElementById("wlInitials").value=w.initials||"";
+  document.getElementById("wlColor").value=w.color||"#0a7d4f";
+  document.getElementById("wlHide").checked=!!w.hideBranding;
+  renderLicence();renderPreview();renderClients();})();
+</script>
+<script src="/support.js?v=cms15"></script>
+<script>/* CMS v12 double-submit guard: one tap = one action on mutating buttons. */
+(function(){var FNS=/^(?:CMS4\.(?:addCustomer|delCustomer|addNote|toggleOptin|addDeal|moveDeal|delDeal|addSegment|delSegment|approveSegment|decide|addForm|addField|delForm|submitForm|addRule|toggleRule|delRule|runRule|addTask|doneTask|snoozeTask|delTask|addTicket|cycleTicket|delTicket|addTimeline|addTemplate|delTemplate|importCsv|confirmImport|cancelImport|mergeDuplicates|recalcScores)|confirmOrder|placeOrder|signIn|signUp|saveKyc|submitReview|registerPartner|loginPartner|sendReply|sendSiReply|saveCustomer|createDeal|createTask|addTicket|addForm|addSegment|addRule|addTemplate|addStage|inviteMember|addClient|addContact|saveContact|createSegment|saveTemplate|decidePost|decideAi|deleteMyAccount|addBusiness|generateApiKey|saveAiKey|testAiKey|saveItem|saveMonthlyReport|selectPlan|joinTeam|saveRecovery|verify2FA|importContacts|saveAsCustomerDeal|createTicketFromChat|assignChat|addInternalNote|removeDuplicates|seedSector|applySector|disconnectChannel|disconnectAiProvider|revokeApiKey|changeRole|removeMember|completeTask|missTask|deleteTask|deleteDeal|deleteCustomer|markWon|markLost|saveDealEdit|closeDealWon|moveDeal|toggleRule|deleteRule|deleteTemplate|deleteStage|resolveTicket|addEntry|addRecordNote|aiSummary|submit|saveBio|publishBio)$/;
+document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("button"):null;if(!b||b.disabled)return;
+var oc=b.getAttribute("onclick")||"";var m=oc.match(/^\s*([A-Za-z_$][\w$.]*)\s*\(/);if(!m||!FNS.test(m[1]))return;
+if(b.dataset.cmsBusy){e.preventDefault();e.stopImmediatePropagation();return;}
+b.dataset.cmsBusy="1";b.disabled=true;b.setAttribute("aria-busy","true");
+setTimeout(function(){delete b.dataset.cmsBusy;b.disabled=false;b.removeAttribute("aria-busy");},2500);},true);
+document.addEventListener("submit",function(e){var f=e.target;if(f.dataset.cmsBusy){e.preventDefault();return;}f.dataset.cmsBusy="1";setTimeout(function(){delete f.dataset.cmsBusy;},2500);},true);})();
+</script>
+<script src="branleash-hub.js" defer></script><script>if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js").catch(function(){});}</script>
+</body></html>

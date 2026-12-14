@@ -1,3 +1,14 @@
+# CMS v14 — Honesty Cleanup (14 Dec 2026)
+
+Base: `finalize-cms-v13.zip` (76 flat files) → `finalize-cms-v14.zip`
+(76 flat files, same filenames). Wording only — no new features, no new
+SQL, data keys unchanged. Guide heading updated from stale "CMS v10" to
+CMS v14; forbidden positioning word removed from services.html
+(neutral wording; price is the owner's decision). Cache bumped to
+cms-v14, cache-busters updated. Upload finalize-cms-v14.zip flat to repo
+`cms`, say done, verify /sw.js shows cms-v14. Not live until uploaded.
+
+---
 # CMS v13 — Huge Icons Fix (14 Dec 2026)
 
 Root cause: support.js icon runtime created inline SVG icons with no

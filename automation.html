@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="en"><head><link rel="manifest" href="/manifest.json?v=cmsv13"><link rel="icon" href="/favicon.ico?v=cmsv13" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v13"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v13"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v13">
+<html lang="en"><head><link rel="manifest" href="/manifest.json?v=cmsv15"><link rel="icon" href="/favicon.ico?v=cmsv15" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v15"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v15"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v15">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Automation — Branleash CMS — Branleash CMS by HiFive Matrix. Customers, pipeline, follow-ups, tickets and reports in your own language.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0a7d4f">
 
 <title>Automation — Branleash CMS</title>
-<script src="/lang.js?v=cms13"></script>
-<script src="/conn.js?v=cms13"></script>
-<script src="/media.js?v=cms13"></script>
-<script src="/world-channels.js?v=cms13"></script>
-<script src="/cms.js?v=cms13"></script>
+<script src="/lang.js?v=cms15"></script>
+<script src="/conn.js?v=cms15"></script>
+<script src="/media.js?v=cms15"></script>
+<script src="/world-channels.js?v=cms15"></script>
+<script src="/cms.js?v=cms15"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#F2F7F4;margin:0}.layout{display:flex;min-height:100vh}
 .sidebar{width:230px;background:#0a7d4f;color:#fff;padding:20px 14px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto}
@@ -78,6 +78,7 @@ button:has(>.btn-ic),.btn:has(>.btn-ic){display:inline-flex!important;align-item
     <a href="/checkout.html">🧾 Checkout</a>
     <a href="/team.html">👥 Team</a>
     <a href="/agency.html">🏢 Agency</a>
+    <a href="/licence.html">🪪 Licence &amp; White-Label</a>
     <a href="/integrations.html">🔌 Integrations</a>
     <a href="/guide.html">📖 User Guide</a>
     <a href="/faq.html">❓ FAQs</a>
@@ -91,6 +92,14 @@ button:has(>.btn-ic),.btn:has(>.btn-ic){display:inline-flex!important;align-item
 <div class="card"><h3>🕘 Server runner</h3><p>Background rule runner and drip sending run on the server after connection — never faked in the browser.</p><span class="badge soon">Coming Soon</span></div>
 <div class="card"><h3>🔌 API + Webhooks</h3><p>API keys and webhooks for your other tools.</p><span class="badge soon">Coming Soon</span></div>
 </div>
+<div class="panel"><h3>🧩 Automation rule templates</h3>
+<p class="meta">Tap a template to fill the rule form below — then press Save rule. Templates create follow-up tasks or drafts for approval only; nothing sends automatically. Server runner (24/7 background rules and drip sending): <span class="badge soon">Coming Soon — connection phase</span></p>
+<div class="grid">
+<div class="card"><h3>👋 Welcome follow-up</h3><p>New lead → follow-up task the same day. Consent first; any message goes through SCMS with calculation + approval.</p><button type="button" class="btn ghost" onclick="useTemplate('Welcome follow-up','new_lead','create_task',0)">Use template</button></div>
+<div class="card"><h3>🔁 No-reply reminder</h3><p>No reply → reminder task after 2 days. Respect the 24-hour window; bulk DM is prohibited.</p><button type="button" class="btn ghost" onclick="useTemplate('No-reply reminder','no_reply','create_task',2)">Use template</button></div>
+<div class="card"><h3>🏆 Won → BMS order handoff</h3><p>Deal won → handoff task. The order and accounts are created in BMS; CMS keeps the customer result.</p><button type="button" class="btn ghost" onclick="useTemplate('Won - BMS order handoff','deal_won','create_task',0)">Use template</button></div>
+<div class="card"><h3>🎫 Ticket SLA</h3><p>Ticket created → assign task so the SLA clock is owned by a team member.</p><button type="button" class="btn ghost" onclick="useTemplate('Ticket SLA - assign owner','ticket_created','assign',0)">Use template</button></div>
+</div></div>
 <div class="panel"><h3>➕ New rule</h3>
 <label>Rule name</label><input id="aName" placeholder="e.g. New lead: follow up same day">
 <label>When</label><select id="aTrigger" aria-label="a Trigger"><option value="new_lead">New lead</option><option value="quote_sent">Quote sent</option>
@@ -146,7 +155,14 @@ async function addRule(){
     trigger_event:document.getElementById("aTrigger").value,action:document.getElementById("aAction").value,
     action_delay_days:Number(document.getElementById("aDelay").value||0),active:true}]);
   if(error){sqlHint(error);return;}
-  document.getElementById("aName").value="";say("Rule saved. It creates tasks/drafts only — approval before any send.");loadRules();
+  document.getElementById("aName").value="";say("Rule saved. It creates tasks/drafts only — approval before any send.");function useTemplate(name,trigger,action,delay){
+  document.getElementById("aName").value=name;
+  document.getElementById("aTrigger").value=trigger;
+  document.getElementById("aAction").value=action;
+  document.getElementById("aDelay").value=delay;
+  say("Template filled: "+name+". Press Save rule to keep it. Server runner: Coming Soon — rules create tasks/drafts for approval only.");
+  document.getElementById("aName").scrollIntoView({behavior:"smooth"});}
+loadRules();
 }
 async function toggleRule(id,on){
   const {error}=await sb.from("cms_automation_rules").update({active:on}).eq("id",id);
@@ -156,7 +172,7 @@ async function toggleRule(id,on){
 loadRules();
 
 </script>
-<script src="/support.js?v=cms13"></script>
+<script src="/support.js?v=cms15"></script>
 <script>/* CMS v12 double-submit guard: one tap = one action on mutating buttons. */
 (function(){var FNS=/^(?:CMS4\.(?:addCustomer|delCustomer|addNote|toggleOptin|addDeal|moveDeal|delDeal|addSegment|delSegment|approveSegment|decide|addForm|addField|delForm|submitForm|addRule|toggleRule|delRule|runRule|addTask|doneTask|snoozeTask|delTask|addTicket|cycleTicket|delTicket|addTimeline|addTemplate|delTemplate|importCsv|confirmImport|cancelImport|mergeDuplicates|recalcScores)|confirmOrder|placeOrder|signIn|signUp|saveKyc|submitReview|registerPartner|loginPartner|sendReply|sendSiReply|saveCustomer|createDeal|createTask|addTicket|addForm|addSegment|addRule|addTemplate|addStage|inviteMember|addClient|addContact|saveContact|createSegment|saveTemplate|decidePost|decideAi|deleteMyAccount|addBusiness|generateApiKey|saveAiKey|testAiKey|saveItem|saveMonthlyReport|selectPlan|joinTeam|saveRecovery|verify2FA|importContacts|saveAsCustomerDeal|createTicketFromChat|assignChat|addInternalNote|removeDuplicates|seedSector|applySector|disconnectChannel|disconnectAiProvider|revokeApiKey|changeRole|removeMember|completeTask|missTask|deleteTask|deleteDeal|deleteCustomer|markWon|markLost|saveDealEdit|closeDealWon|moveDeal|toggleRule|deleteRule|deleteTemplate|deleteStage|resolveTicket|addEntry|addRecordNote|aiSummary|submit|saveBio|publishBio)$/;
 document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("button"):null;if(!b||b.disabled)return;

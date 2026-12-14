@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><link rel="manifest" href="/manifest.json?v=cmsv13"><link rel="icon" href="/favicon.ico?v=cmsv13" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v13"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v13"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v13">
+<head><link rel="manifest" href="/manifest.json?v=cmsv15"><link rel="icon" href="/favicon.ico?v=cmsv15" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v15"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v15"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v15">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Customers — Branleash CMS — Branleash CMS by HiFive Matrix. Customers, pipeline, follow-ups, tickets and reports in your own language.">
@@ -9,11 +9,11 @@
   <meta name="theme-color" content="#0a7d4f">
   
 <title>Customers — Branleash CMS</title>
-<script src="/lang.js?v=cms13"></script>
-<script src="/conn.js?v=cms13"></script>
-<script src="/media.js?v=cms13"></script>
-<script src="/world-channels.js?v=cms13"></script>
-<script src="/cms.js?v=cms13"></script>
+<script src="/lang.js?v=cms15"></script>
+<script src="/conn.js?v=cms15"></script>
+<script src="/media.js?v=cms15"></script>
+<script src="/world-channels.js?v=cms15"></script>
+<script src="/cms.js?v=cms15"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
 <style>
@@ -208,6 +208,7 @@ button:has(>.btn-ic),.btn:has(>.btn-ic){display:inline-flex!important;align-item
     <a href="/checkout.html">🧾 Checkout</a>
     <a href="/team.html">👥 Team</a>
     <a href="/agency.html">🏢 Agency</a>
+    <a href="/licence.html">🪪 Licence &amp; White-Label</a>
     <a href="/integrations.html">🔌 Integrations</a>
     <a href="/guide.html">📖 User Guide</a>
     <a href="/faq.html">❓ FAQs</a>
@@ -233,7 +234,24 @@ button:has(>.btn-ic),.btn:has(>.btn-ic){display:inline-flex!important;align-item
       <input id="cCity" placeholder="City (optional)" data-i18n-ph="ph_city">
       <input id="cCompany" placeholder="Company (optional)" data-i18n-ph="cms_ph_company">
       <select id="cSegment" aria-label="c Segment"><option value="">— Segment —</option><option value="new">New</option><option value="warm">Warm</option><option value="hot">Hot</option><option value="vip">VIP</option><option value="regular">Regular</option></select>
-      <select id="cSource" aria-label="c Source"><option value="">— Source —</option><option value="whatsapp">WhatsApp</option><option value="instagram">Instagram</option><option value="facebook">Facebook</option><option value="website">Website</option><option value="walk-in">Walk-in</option><option value="referral">Referral</option><option value="campaign">Campaign</option><option value="other">Other</option></select>
+      <select id="cSource" aria-label="c Source"><option value="">— Source —</option><option value="whatsapp">WhatsApp</option><option value="instagram">Instagram</option><option value="facebook">Facebook</option><option value="tiktok">TikTok</option><option value="youtube">YouTube</option><option value="linkedin">LinkedIn</option><option value="website">Website</option><option value="walk-in">Walk-in</option><option value="referral">Referral</option><option value="campaign">Campaign</option><option value="other">Other</option></select>
+      <div style="border:2px solid #0a7d4f;border-radius:12px;padding:12px;margin:10px 0;background:#f2f7f4;">
+      <b style="color:#0a7d4f;">📱 Social media customer</b>
+      <p class="meta">Source channel is selected above (WhatsApp / Facebook / Instagram / TikTok / YouTube / LinkedIn / Website / Walk-in / Referral). Comment-to-DM and customer-initiated messages only — <b>bulk DM is prohibited</b>. Sending stays in SCMS with calculation + your approval; CMS keeps the customer record.</p>
+      <input id="cSocialHandle" placeholder="Social handle (optional, e.g. @shopname)">
+      <input id="cSocialProfile" placeholder="Profile link (optional, https://…)">
+      <label style="font-weight:700;">Consent status</label>
+      <select id="cConsentStatus" aria-label="Consent status"><option value="pending">Consent pending</option><option value="consented">Consented (opt-in given)</option><option value="declined">Declined</option><option value="not_asked">Not asked yet</option></select>
+      <input id="cConsentProof" placeholder="Consent proof note (needed to mark Consented — e.g. replied YES on WhatsApp, form ticked)">
+      <label style="font-weight:700;">Consent date</label>
+      <input id="cConsentDate" type="date" aria-label="Consent date">
+      <label style="font-weight:700;">Last interaction (date + time)</label>
+      <input id="cLastInteraction" type="datetime-local" aria-label="Last interaction">
+      <label style="font-weight:700;">Last message FROM customer (starts the 24-hour window)</label>
+      <input id="cLastCustomerMsg" type="datetime-local" aria-label="Last customer message">
+      <label style="font-weight:700;">Conversation stage</label>
+      <select id="cConvStage" aria-label="Conversation stage"><option value="new">New lead</option><option value="comment">Commented</option><option value="dm_started">DM started (customer first)</option><option value="consent_pending">Consent pending</option><option value="consented">Consented</option><option value="follow_up">Follow-up due</option><option value="pipeline">In pipeline</option><option value="won_handoff">Won — BMS order handoff</option><option value="closed">Closed</option></select>
+      </div>
       <input id="cTags" placeholder="Tags (optional, comma separated e.g. vip, eid)" data-i18n-ph="ph_tags">
       <input id="cOwner" placeholder="Owner / assigned to (optional)" data-i18n-ph="cms_ph_owner">
       <input id="cLtv" type="number" min="0" step="any" placeholder="Lifetime value so far (optional)" data-i18n-ph="cms_ph_ltv">
@@ -246,6 +264,25 @@ button:has(>.btn-ic),.btn:has(>.btn-ic){display:inline-flex!important;align-item
         <button type="button" class="toolbtn" onclick="exportExcel()" data-i18n="cms_export">⬇ Export Excel</button>
       </div>
       <p id="msg"></p>
+    </div>
+
+    <div class="panel" id="socialQueuePanel">
+      <h3>📱 Social Leads queue</h3>
+      <p class="meta"><b>How it flows:</b> Comment / DM (customer first) → CMS customer record → consent with proof → follow-up / pipeline → SCMS send with full calculation + your approval → result back in CMS → won order handed to BMS. CMS never sends; SCMS sends; BMS keeps orders and accounts. <b>Bulk DM is prohibited</b> — reply inside the 24-hour window after the customer messages you, or use an approved template through SCMS.</p>
+      <div class="stats" style="margin-bottom:10px;">
+        <div class="stat"><b id="qSocialNew">0</b><span>New social leads (7 days)</span></div>
+        <div class="stat warn"><b id="qConsentPending">0</b><span>Consent pending</span></div>
+        <div class="stat warn"><b id="qWindowClosing">0</b><span>24h window closing soon</span></div>
+        <div class="stat bad"><b id="qFollowDue">0</b><span>Follow-up due</span></div>
+      </div>
+      <div class="toolrow" role="group" aria-label="Social queue filter">
+        <button type="button" class="toolbtn" onclick="setSocialQueue('')">👥 All customers</button>
+        <button type="button" class="toolbtn" onclick="setSocialQueue('social')">📱 Social leads</button>
+        <button type="button" class="toolbtn" onclick="setSocialQueue('consent')">⏳ Consent pending</button>
+        <button type="button" class="toolbtn" onclick="setSocialQueue('closing')">🕘 Window closing soon</button>
+        <button type="button" class="toolbtn" onclick="setSocialQueue('due')">✅ Follow-up due</button>
+      </div>
+      <p id="socialQueueMsg" class="meta" role="status"></p>
     </div>
 
     <div class="panel" id="recordPanel" style="display:none;">
@@ -273,7 +310,7 @@ button:has(>.btn-ic),.btn:has(>.btn-ic){display:inline-flex!important;align-item
       <h3 data-i18n="cms_list">👥 Customer List</h3>
       <input id="searchBox" placeholder="🔍 Search customers..." data-i18n-ph="cms_ph_search" oninput="renderCustomers()">
       <select id="filterSegment" onchange="renderCustomers()" aria-label="filter Segment"><option value="" data-i18n="cms_all_segments">All segments</option><option value="new">New</option><option value="warm">Warm</option><option value="hot">Hot</option><option value="vip">VIP</option><option value="regular">Regular</option></select>
-      <select id="filterSource" onchange="renderCustomers()" aria-label="filter Source"><option value="" data-i18n="cms_all_sources">All sources</option><option value="whatsapp">WhatsApp</option><option value="instagram">Instagram</option><option value="facebook">Facebook</option><option value="website">Website</option><option value="walk-in">Walk-in</option><option value="referral">Referral</option><option value="campaign">Campaign</option><option value="other">Other</option></select>
+      <select id="filterSource" onchange="renderCustomers()" aria-label="filter Source"><option value="" data-i18n="cms_all_sources">All sources</option><option value="whatsapp">WhatsApp</option><option value="instagram">Instagram</option><option value="facebook">Facebook</option><option value="tiktok">TikTok</option><option value="youtube">YouTube</option><option value="linkedin">LinkedIn</option><option value="website">Website</option><option value="walk-in">Walk-in</option><option value="referral">Referral</option><option value="campaign">Campaign</option><option value="other">Other</option></select>
       <div id="customerList"></div>
     </div>
 
@@ -346,6 +383,22 @@ async function findOrCreateCompany(name){
   const { data: ins } = await sb.from("cms_companies").insert([{ business_id: myBusiness.id, name: nm }]).select("id").maybeSingle();
   return ins ? ins.id : null;
 }
+let socialQueue = ""; let dueCustomerIds = {};
+function socialOf(c){ return window.CMS15 ? CMS15.socialOf(c) : {channel:c.source||"",handle:"",profile:"",consent:c.opt_in?"consented":"pending",proof:"",consentDate:"",lastInteraction:"",lastCustomerMessageAt:"",stage:"new"}; }
+function winOf(c){ return window.CMS15 ? CMS15.windowState(socialOf(c)) : {state:"unknown",label:"24h window: not recorded"}; }
+function setSocialQueue(q){ socialQueue = q;
+  const labels = {"":"Showing all customers.","social":"Showing social leads only.","consent":"Showing consent-pending customers. They cannot be sent marketing until consent proof is recorded.","closing":"Showing customers whose 24-hour window closes within 4 hours — reply now or wait for their next message.","due":"Showing customers with a follow-up due."};
+  const m = document.getElementById("socialQueueMsg"); if (m) m.textContent = labels[q] || "";
+  renderCustomers(); }
+function isDue(c){ return !!dueCustomerIds[c.id] || socialOf(c).stage === "follow_up"; }
+function renderSocialQueue(){
+  const weekAgo = Date.now() - 7*86400000;
+  const set = (id,v)=>{ const el=document.getElementById(id); if(el) el.innerText=v; };
+  set("qSocialNew", allCustomers.filter(c => CMS15.isSocial(c) && c.created_at && new Date(c.created_at).getTime() >= weekAgo).length);
+  set("qConsentPending", allCustomers.filter(c => socialOf(c).consent === "pending" || socialOf(c).consent === "not_asked").length);
+  set("qWindowClosing", allCustomers.filter(c => winOf(c).state === "closing").length);
+  set("qFollowDue", allCustomers.filter(c => isDue(c)).length);
+}
 async function loadCustomers(){
   const { data, error } = await sb.from("cms_customers").select("*").eq("business_id", myBusiness.id).order("created_at", { ascending: false });
   if (error){ say("Error: " + error.message); return; }
@@ -354,6 +407,9 @@ async function loadCustomers(){
   document.getElementById("statOptin").innerText = allCustomers.filter(c => c.opt_in).length;
   document.getElementById("statHot").innerText = allCustomers.filter(c => (c.lead_score || 0) >= 70 || c.segment === "hot").length;
   document.getElementById("statLtv").innerText = money(allCustomers.reduce((s, c) => s + Number(c.lifetime_value || 0), 0));
+  try { const { data: due } = await sb.from("cms_tasks").select("customer_id").eq("business_id", myBusiness.id).eq("status", "open").lte("due_at", new Date(Date.now()+86400000).toISOString());
+    dueCustomerIds = {}; (due||[]).forEach(tk => { if (tk.customer_id) dueCustomerIds[tk.customer_id] = true; }); } catch(e){}
+  renderSocialQueue();
   renderCustomers();
 }
 function renderCustomers(){
@@ -363,11 +419,16 @@ function renderCustomers(){
   const list = allCustomers.filter(c => {
     if (seg && c.segment !== seg) return false;
     if (src && c.source !== src) return false;
+    const so = socialOf(c);
+    if (socialQueue === "social" && !CMS15.isSocial(c)) return false;
+    if (socialQueue === "consent" && !(so.consent === "pending" || so.consent === "not_asked")) return false;
+    if (socialQueue === "closing" && winOf(c).state !== "closing") return false;
+    if (socialQueue === "due" && !isDue(c)) return false;
     if (!q) return true;
-    return ((c.name || "") + " " + (c.phone || "") + " " + (c.email || "") + " " + (c.city || "") + " " + ((c.tags || []).join(" "))).toLowerCase().includes(q);
+    return ((c.name || "") + " " + (c.phone || "") + " " + (c.email || "") + " " + (c.city || "") + " " + ((c.tags || []).join(" ")) + " " + so.channel + " " + so.handle + " " + so.consent + " " + so.stage).toLowerCase().includes(q);
   });
   const box = document.getElementById("customerList");
-  if (list.length === 0){ box.innerHTML = '<div class="empty">No customers yet. Add your first customer above — or import your Branleash contacts in one click.</div>'; return; }
+  if (list.length === 0){ box.innerHTML = '<div class="empty">' + (socialQueue ? 'No customers in this queue right now.' : 'No customers yet. Add your first customer above — or import your Branleash contacts in one click.') + '</div>'; return; }
   box.innerHTML = list.map(c => {
     const score = c.lead_score || 0;
     const scoreBadge = score >= 70 ? '<span class="badge optin">🔥 ' + score + '</span>' : (score >= 40 ? '<span class="badge dup">' + score + '</span>' : '<span class="badge">' + score + '</span>');
@@ -377,7 +438,15 @@ function renderCustomers(){
       (c.segment ? '<br>Segment: ' + esc(c.segment) : '') + (c.source ? ' • Source: ' + esc(c.source) : '') +
       (c.owner_name ? ' • Owner: ' + esc(c.owner_name) : '') +
       '<br>Lifetime value: ' + money(c.lifetime_value, c.currency) +
-      ((c.tags && c.tags.length) ? '<br>Tags: ' + esc(c.tags.join(", ")) : '') + '</div>' +
+      ((c.tags && c.tags.length) ? '<br>Tags: ' + esc(c.tags.join(", ")) : '') +
+      (function(){ const so = socialOf(c), w = winOf(c);
+        const ch = CMS15.CHANNELS[so.channel] || so.channel;
+        const consentBadge = so.consent === "consented" ? '<span class="badge optin">Consent ✓</span>' : (so.consent === "declined" ? '<span class="badge nooptin">Consent declined</span>' : '<span class="badge dup">Consent pending</span>');
+        const winBadge = w.state === "open" ? '<span class="badge optin">' + esc(w.label) + '</span>' : (w.state === "closing" ? '<span class="badge dup">' + esc(w.label) + '</span>' : (w.state === "closed" ? '<span class="badge nooptin">' + esc(w.label) + '</span>' : '<span class="badge">' + esc(w.label) + '</span>'));
+        const prof = /^https?:\/\//i.test(so.profile) ? ' • <a href="' + esc(so.profile) + '" target="_blank" rel="noopener noreferrer">Profile</a>' : '';
+        return (ch || so.handle ? '<br>📱 ' + esc(ch || "Social") + (so.handle ? ' • ' + esc(so.handle) : '') + prof : '') +
+          '<br>' + consentBadge + ' ' + winBadge + ' <span class="badge">Stage: ' + esc(so.stage.replace(/_/g," ")) + '</span>' +
+          (so.lastInteraction ? '<br>Last interaction: ' + esc(new Date(so.lastInteraction).toLocaleString()) : ''); })() + '</div>' +
       '<div class="toolrow"><button type="button" class="toolbtn" onclick="openRecord(\'' + c.id + '\')">📇 ' + t("cms_open_record") + '</button>' +
       '<button type="button" class="toolbtn" onclick="editCustomer(\'' + c.id + '\')">✏️ ' + t("cms_edit") + '</button>' +
       '<button type="button" class="toolbtn danger" onclick="deleteCustomer(\'' + c.id + '\')">🗑️ ' + t("cms_delete") + '</button></div>' +
@@ -389,6 +458,27 @@ async function saveCustomer(){
   const phone = normPhone(document.getElementById("cPhone").value.trim());
   if (!name){ say("Customer name is needed."); return; }
   if (!phone){ say("A WhatsApp number is needed (with country code)."); return; }
+  const consentStatus = document.getElementById("cConsentStatus").value;
+  const consentProof = document.getElementById("cConsentProof").value.trim();
+  const optinTicked = document.getElementById("cOptin").checked;
+  if ((consentStatus === "consented" || optinTicked) && !consentProof){
+    say("Consent proof note is needed before marking Consented — write how the customer gave permission (e.g. replied YES, ticked the form). Consent pending stays pending without proof.");
+    return;
+  }
+  const finalConsent = optinTicked ? "consented" : consentStatus;
+  const existing = editingId ? allCustomers.find(x => x.id === editingId) : null;
+  const prevFields = (existing && existing.custom_fields && typeof existing.custom_fields === "object") ? existing.custom_fields : {};
+  const social = {
+    channel: document.getElementById("cSource").value || "",
+    handle: document.getElementById("cSocialHandle").value.trim(),
+    profile: document.getElementById("cSocialProfile").value.trim(),
+    consent: finalConsent,
+    proof: consentProof,
+    consentDate: finalConsent === "consented" ? (document.getElementById("cConsentDate").value || new Date().toISOString().slice(0,10)) : document.getElementById("cConsentDate").value,
+    lastInteraction: document.getElementById("cLastInteraction").value,
+    lastCustomerMessageAt: document.getElementById("cLastCustomerMsg").value,
+    stage: document.getElementById("cConvStage").value
+  };
   const companyId = await findOrCreateCompany(document.getElementById("cCompany").value);
   const row = {
     business_id: myBusiness.id,
@@ -404,7 +494,8 @@ async function saveCustomer(){
     owner_name: document.getElementById("cOwner").value.trim() || null,
     lifetime_value: Number(document.getElementById("cLtv").value || 0),
     notes: document.getElementById("cNotes").value.trim() || null,
-    opt_in: document.getElementById("cOptin").checked
+    opt_in: finalConsent === "consented",
+    custom_fields: Object.assign({}, prevFields, { social: social })
   };
   let error;
   if (editingId){
@@ -418,8 +509,9 @@ async function saveCustomer(){
   }
   if (error){ say("Error: " + error.message); return; }
   editingId = null;
-  ["cName","cPhone","cEmail","cCity","cCompany","cTags","cOwner","cLtv","cNotes"].forEach(id => document.getElementById(id).value = "");
+  ["cName","cPhone","cEmail","cCity","cCompany","cTags","cOwner","cLtv","cNotes","cSocialHandle","cSocialProfile","cConsentProof","cConsentDate","cLastInteraction","cLastCustomerMsg"].forEach(id => document.getElementById(id).value = "");
   document.getElementById("cSegment").value = ""; document.getElementById("cSource").value = ""; document.getElementById("cOptin").checked = false;
+  document.getElementById("cConsentStatus").value = "pending"; document.getElementById("cConvStage").value = "new";
   loadCustomers();
 }
 function editCustomer(id){
@@ -437,6 +529,15 @@ function editCustomer(id){
   document.getElementById("cLtv").value = c.lifetime_value || "";
   document.getElementById("cNotes").value = c.notes || "";
   document.getElementById("cOptin").checked = !!c.opt_in;
+  const so = socialOf(c);
+  document.getElementById("cSocialHandle").value = so.handle || "";
+  document.getElementById("cSocialProfile").value = so.profile || "";
+  document.getElementById("cConsentStatus").value = so.consent || "pending";
+  document.getElementById("cConsentProof").value = so.proof || "";
+  document.getElementById("cConsentDate").value = so.consentDate || "";
+  document.getElementById("cLastInteraction").value = so.lastInteraction || "";
+  document.getElementById("cLastCustomerMsg").value = so.lastCustomerMessageAt || "";
+  document.getElementById("cConvStage").value = so.stage || "new";
   window.scrollTo({ top: 0, behavior: "smooth" });
   say("Editing: " + (c.name || "") + " — change the fields above and press Save Customer.");
 }
@@ -506,7 +607,15 @@ async function openRecord(id){
     '<br>Lead score: <b>' + (c.lead_score || 0) + '/100</b>' + (c.score_reason ? ' — ' + esc(c.score_reason) : '') +
     '<br>Lifetime value: <b>' + money(c.lifetime_value, c.currency) + '</b> • Opt-in: ' + (c.opt_in ? "Yes ✓" : "No") +
     ((c.tags && c.tags.length) ? '<br>Tags: ' + esc(c.tags.join(", ")) : '') +
-    (c.notes ? '<br>Notes: ' + esc(c.notes) : '') + '</div>';
+    (c.notes ? '<br>Notes: ' + esc(c.notes) : '') +
+    (function(){ const so = socialOf(c), w = winOf(c);
+      return '<br><br><b>📱 Social media</b><br>Channel: ' + esc(CMS15.CHANNELS[so.channel] || so.channel || "-") +
+      (so.handle ? '<br>Handle: ' + esc(so.handle) : '') +
+      (/^https?:\/\//i.test(so.profile) ? '<br>Profile: <a href="' + esc(so.profile) + '" target="_blank" rel="noopener noreferrer">' + esc(so.profile) + '</a>' : (so.profile ? '<br>Profile: ' + esc(so.profile) : '')) +
+      '<br>Consent: ' + esc(so.consent) + (so.consentDate ? ' (' + esc(so.consentDate) + ')' : '') + (so.proof ? '<br>Consent proof: ' + esc(so.proof) : '<br>Consent proof: not recorded — marketing send stays locked') +
+      '<br>' + esc(w.label) + '<br>Conversation stage: ' + esc(so.stage.replace(/_/g," ")) +
+      (so.lastInteraction ? '<br>Last interaction: ' + esc(new Date(so.lastInteraction).toLocaleString()) : '') +
+      (so.lastCustomerMessageAt ? '<br>Last customer message: ' + esc(new Date(so.lastCustomerMessageAt).toLocaleString()) : ''); })() + '</div>';
   const { data: acts } = await sb.from("cms_activities").select("*").eq("business_id", myBusiness.id).eq("customer_id", id).order("created_at", { ascending: false }).limit(30);
   document.getElementById("recTimeline").innerHTML = (acts && acts.length) ? acts.map(a =>
     '<div class="contact"><b>' + esc(a.kind || "note") + '</b>' + (a.channel ? ' • ' + esc(a.channel) : '') +
@@ -632,7 +741,16 @@ function exportExcel(){
   }catch(e){}
 })();
 </script>
-<script src="/support.js?v=cms13"></script>
+<script>/* CMS v15: saved view links from Reports (queue/source/segment/search) */
+(function(){ try{ var p=new URLSearchParams(location.search);
+  if(p.get("queue")) socialQueue=p.get("queue");
+  window.addEventListener("load",function(){ setTimeout(function(){
+    if(p.get("source")) document.getElementById("filterSource").value=p.get("source");
+    if(p.get("segment")) document.getElementById("filterSegment").value=p.get("segment");
+    if(p.get("q")) document.getElementById("searchBox").value=p.get("q");
+    if(p.get("queue")||p.get("source")||p.get("segment")||p.get("q")){ setSocialQueue(socialQueue||""); }
+  },600); }); }catch(e){} })();</script>
+<script src="/support.js?v=cms15"></script>
 <script>
 // PWA: register service worker + Install App button
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("/sw.js").catch(function(){}); }

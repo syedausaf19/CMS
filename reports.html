@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><link rel="manifest" href="/manifest.json?v=cmsv13"><link rel="icon" href="/favicon.ico?v=cmsv13" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v13"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v13"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v13">
+<head><link rel="manifest" href="/manifest.json?v=cmsv15"><link rel="icon" href="/favicon.ico?v=cmsv15" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v15"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v15"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v15">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Reports — Branleash CMS — Branleash CMS by HiFive Matrix. Customers, pipeline, follow-ups, tickets and reports in your own language.">
@@ -9,11 +9,11 @@
   <meta name="theme-color" content="#0a7d4f">
   
 <title>Reports — Branleash CMS</title>
-<script src="/lang.js?v=cms13"></script>
-<script src="/conn.js?v=cms13"></script>
-<script src="/media.js?v=cms13"></script>
-<script src="/world-channels.js?v=cms13"></script>
-<script src="/cms.js?v=cms13"></script>
+<script src="/lang.js?v=cms15"></script>
+<script src="/conn.js?v=cms15"></script>
+<script src="/media.js?v=cms15"></script>
+<script src="/world-channels.js?v=cms15"></script>
+<script src="/cms.js?v=cms15"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   * { box-sizing: border-box; }
@@ -204,6 +204,7 @@ button:has(>.btn-ic),.btn:has(>.btn-ic){display:inline-flex!important;align-item
     <a href="/checkout.html">🧾 Checkout</a>
     <a href="/team.html">👥 Team</a>
     <a href="/agency.html">🏢 Agency</a>
+    <a href="/licence.html">🪪 Licence &amp; White-Label</a>
     <a href="/integrations.html">🔌 Integrations</a>
     <a href="/guide.html">📖 User Guide</a>
     <a href="/faq.html">❓ FAQs</a>
@@ -254,7 +255,33 @@ button:has(>.btn-ic),.btn:has(>.btn-ic){display:inline-flex!important;align-item
     </div>
 
     <div class="panel"><h3>📧 Monthly Report by Email</h3><p class="meta">One summary email every month. Email sending opens after the email connection — your choice is saved now, nothing is sent before that.</p><label style="display:flex;gap:10px;align-items:center;font-weight:700;"><input type="checkbox" id="monthlyReportOn" style="width:auto;"> Send me the monthly report</label><p style="margin-top:12px;"><button type="button" onclick="saveMonthlyReport()">💾 Save Monthly Report Setting</button></p><p id="mrMsg" class="meta" role="status"></p></div>
-    <p id="msg"></p>
+    <div class="panel"><h3>⭐ Saved views &amp; custom report presets</h3>
+<p class="meta">Saved in this browser. A saved customer view opens the Customers page already filtered; a report preset jumps to that report section.</p>
+<div id="presetList"></div>
+<label style="font-weight:700;">New saved customer view</label>
+<input id="viewName" placeholder="View name (e.g. Instagram consent pending)" style="width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:8px;font-size:16px;">
+<select id="viewQueue" aria-label="View queue" style="width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:8px;font-size:16px;"><option value="">All customers</option><option value="social">Social leads</option><option value="consent">Consent pending</option><option value="closing">24h window closing soon</option><option value="due">Follow-up due</option></select>
+<select id="viewSource" aria-label="View source channel" style="width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:8px;font-size:16px;"><option value="">Any channel</option><option value="whatsapp">WhatsApp</option><option value="facebook">Facebook</option><option value="instagram">Instagram</option><option value="tiktok">TikTok</option><option value="youtube">YouTube</option><option value="linkedin">LinkedIn</option><option value="website">Website</option><option value="walk-in">Walk-in</option><option value="referral">Referral</option></select>
+<button type="button" onclick="saveView()">⭐ Save view</button>
+<label style="font-weight:700;display:block;margin-top:14px;">New custom report preset</label>
+<input id="presetName" placeholder="Preset name (e.g. Weekly pipeline check)" style="width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:8px;font-size:16px;">
+<select id="presetFocus" aria-label="Preset focus" style="width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:8px;font-size:16px;"><option value="pipeline">Pipeline by stage</option><option value="source">Conversion by source</option><option value="followup">Follow-ups done vs missed</option><option value="team">Team leaderboard</option><option value="social">Social leads (Customers queue)</option></select>
+<button type="button" onclick="savePreset()">📊 Save report preset</button>
+<p id="viewMsg" class="meta" role="status"></p></div>
+
+<div class="panel"><h3>💾 Backup export / import (JSON)</h3>
+<p class="meta">Exports the browser workspace, licence, white-label, saved views and presets as one JSON file. Signed-in account records stay in your account — also export customers from the Customers page. Import replaces the browser workspace after your confirmation; the previous workspace is kept as a browser backup copy.</p>
+<div class="toolrow" style="display:flex;flex-wrap:wrap;gap:8px;">
+<button type="button" onclick="exportBackup15()">⬇ Export backup JSON</button>
+<label style="display:inline-block;padding:12px;background:#fff;color:#0a7d4f;border:2px solid #0a7d4f;border-radius:10px;font-weight:700;cursor:pointer;">⬆ Import backup JSON<input id="backupFile" type="file" accept=".json,application/json" style="display:none;" onchange="importBackup15(this)"></label>
+</div><p id="backupMsg" class="meta" role="status"></p></div>
+
+<div class="panel"><h3>☁️ Cloud / team sync status</h3>
+<div id="syncStatus"></div>
+<p class="meta">Honest status: signed-in customer records sync through your account; the browser workspace, licence, white-label and saved views live in this browser until cloud/team sync connects. Nothing here claims multi-device sync before it is real.</p>
+<div class="toolrow" style="display:flex;flex-wrap:wrap;gap:8px;"><a href="/licence.html" style="padding:12px 16px;border:2px solid #0a7d4f;border-radius:10px;color:#0a7d4f;text-decoration:none;font-weight:700;background:#fff;">🪪 Licence &amp; White-Label</a></div>
+</div>
+<p id="msg"></p>
     <div class="prevnext">
       <a href="/inbox.html" data-i18n="prev">← Previous</a>
       
@@ -482,7 +509,47 @@ async function loadReports(){
   }catch(e){}
 })();
 </script>
-<script src="/support.js?v=cms13"></script>
+<script>/* CMS v15 reports: saved views/presets, backup, sync status */
+function esc15(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function renderPresets(){var d=CMS15.load();var box=document.getElementById("presetList");if(!box)return;
+  var views=d.savedViews.map(function(v){var q=new URLSearchParams();if(v.queue)q.set("queue",v.queue);if(v.source)q.set("source",v.source);
+    return '<div class="contact"><b>⭐ '+esc15(v.name)+'</b> <span class="meta">'+esc15(v.queue||"all")+(v.source?" · "+esc15(v.source):"")+'</span> <a href="/customers.html?'+q.toString()+'">Open view</a> <button type="button" onclick="deleteView(\''+esc15(v.id)+'\')">Delete</button></div>';}).join("");
+  var presets=d.reportPresets.map(function(p){return '<div class="contact"><b>📊 '+esc15(p.name)+'</b> <span class="meta">'+esc15(p.focus)+'</span> <button type="button" onclick="applyPreset(\''+esc15(p.focus)+'\')">Open preset</button> <button type="button" onclick="deletePreset(\''+esc15(p.id)+'\')">Delete</button></div>';}).join("");
+  box.innerHTML=(views+presets)||'<div class="empty">No saved views yet — create your first below.</div>';}
+function saveView(){var name=document.getElementById("viewName").value.trim();var m=document.getElementById("viewMsg");
+  if(!name){m.textContent="Write a view name first.";return;}
+  var d=CMS15.load();d.savedViews.push({id:CMS15.uid("view"),name:name,queue:document.getElementById("viewQueue").value,source:document.getElementById("viewSource").value});
+  CMS15.save(d);document.getElementById("viewName").value="";renderPresets();m.textContent="Saved view: "+name+" (this browser).";}
+function deleteView(id){var d=CMS15.load();d.savedViews=d.savedViews.filter(function(v){return v.id!==id;});CMS15.save(d);renderPresets();}
+function savePreset(){var name=document.getElementById("presetName").value.trim();var m=document.getElementById("viewMsg");
+  if(!name){m.textContent="Write a preset name first.";return;}
+  var d=CMS15.load();d.reportPresets.push({id:CMS15.uid("preset"),name:name,focus:document.getElementById("presetFocus").value});
+  CMS15.save(d);document.getElementById("presetName").value="";renderPresets();m.textContent="Saved report preset: "+name+" (this browser).";}
+function deletePreset(id){var d=CMS15.load();d.reportPresets=d.reportPresets.filter(function(p){return p.id!==id;});CMS15.save(d);renderPresets();}
+function applyPreset(focus){if(focus==="social"){location.href="/customers.html?queue=social";return;}
+  var map={pipeline:"stageTable",source:"sourceTable",followup:"followList",team:"leaderTable"};
+  var el=document.getElementById(map[focus]||"stageTable");if(el)el.scrollIntoView({behavior:"smooth"});
+  document.getElementById("viewMsg").textContent="Preset opened: "+focus+".";}
+function exportBackup15(){CMS15.exportBackup();document.getElementById("backupMsg").textContent="Backup JSON exported. Keep it safe — it contains your browser workspace and licence details.";renderSync();}
+function importBackup15(input){var file=input.files&&input.files[0];var m=document.getElementById("backupMsg");if(!file)return;
+  if(!confirm("Import this backup? It replaces the browser workspace, licence, white-label and saved views. The current workspace is kept as a browser backup copy.")){input.value="";return;}
+  var r=new FileReader();r.onload=function(){var obj=null;try{obj=JSON.parse(String(r.result||""));}catch(e){}
+    if(!obj){m.textContent="That file is not valid JSON — nothing changed.";input.value="";return;}
+    var err=CMS15.importBackup(obj);input.value="";
+    if(err){m.textContent=err;return;}
+    m.textContent="Backup imported. Reloading so every page shows the restored data…";
+    setTimeout(function(){location.reload();},900);};
+  r.readAsText(file);}
+function renderSync(){var d=CMS15.load();var box=document.getElementById("syncStatus");if(!box)return;
+  var rows=[["Signed-in customer records","Account sync (Supabase)","Working when signed in"],
+   ["Browser workspace (cms4_db)","This browser only","Cloud/team sync: Coming Soon"],
+   ["Licence + white-label + saved views","This browser only","Server enforcement: Coming Soon"],
+   ["Last backup export",d.sync.lastBackup?new Date(d.sync.lastBackup).toLocaleString():"Not exported yet",""],
+   ["Last backup import",d.sync.lastImport?new Date(d.sync.lastImport).toLocaleString():"Never",""]];
+  box.innerHTML=rows.map(function(r){return '<div class="contact"><b>'+esc15(r[0])+'</b><div class="meta">'+esc15(r[1])+(r[2]?" · "+esc15(r[2]):"")+'</div></div>';}).join("");}
+renderPresets();renderSync();
+</script>
+<script src="/support.js?v=cms15"></script>
 <script>
 // PWA: register service worker + Install App button
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("/sw.js").catch(function(){}); }

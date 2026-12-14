@@ -1,3 +1,4 @@
+// Branleash CMS v15 (licence/white-label + social customers + browser gaps; v14 base kept)
 // Branleash CMS v12 (micro audit fix: trial/opt-in/approval/team/identity; v10/v11 kept) —
 // import wizard preview, reminders, weighted forecast — all real in-browser) — Customer Management (customers/results side of the
 // BMS -> Content Creation -> Branleash -> CMS cycle).
@@ -8,7 +9,7 @@
 // never fake a send, prices owner-adjustable (badges are defaults).
 window.escHtml = function (s) { return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); };
 window.CMS = {
-  version: "cms13",
+  version: "cms15",
   branleashUrl: "https://cms-sigma-indol.vercel.app", scmsUrl: "https://marketing-outreach-lac.vercel.app",
   honest: function (live) { return live ? "Connected" : "Coming Soon"; },
   sources: ["consented", "extractor", "uploaded"],
@@ -844,4 +845,88 @@ window.CMS = {
     }
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render); else render();
+})();
+
+/* ===== CMS v15: Licence & White-Label state, social-customer helpers,
+   saved views / report presets, browser backup. Data keys kept:
+   cms4_db (workspace) untouched; new state in cms15_state with
+   migrate-defaults so older browsers keep working. Prices are never
+   hard-coded here — the owner sets them; calculation + approval first.
+   Payment + server licence enforcement: connection phase (honest). */
+(function(){
+  "use strict";
+  var KEY="cms15_state";
+  function today(off){var d=new Date();d.setDate(d.getDate()+(off||0));return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+  function uid(p){return (p||"id")+Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+  function licenceId(){var c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",o="";for(var i=0;i<6;i++)o+=c.charAt(Math.floor(Math.random()*c.length));return "BRL-CMS-"+o;}
+  function defaults(){return {
+    licence:{id:licenceId(),type:"direct",status:"Trial",start:today(0),expiry:today(14),trialUsed:false,periodMonths:1,clientTier:"",ownerPrice:"",history:[]},
+    whiteLabel:{brand:"",initials:"",color:"#0a7d4f",hideBranding:false,clients:[],activeClient:""},
+    savedViews:[],reportPresets:[
+      {id:"preset-social",name:"Social leads this week",focus:"social"},
+      {id:"preset-pipeline",name:"Pipeline by stage",focus:"pipeline"},
+      {id:"preset-followup",name:"Follow-ups due",focus:"followup"}],
+    sync:{lastBackup:"",lastImport:""}
+  };}
+  function merge(d,def){if(!d||typeof d!=="object")return def;Object.keys(def).forEach(function(k){
+    if(def[k]&&typeof def[k]==="object"&&!Array.isArray(def[k]))d[k]=merge(d[k],def[k]);
+    else if(d[k]===undefined)d[k]=def[k];});return d;}
+  function load(){var d=null;try{d=JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){}
+    d=merge(d,defaults());
+    if(!/^BRL-CMS-[A-Z0-9]{6}$/.test(d.licence.id||""))d.licence.id=licenceId();
+    ["savedViews","reportPresets"].forEach(function(k){if(!Array.isArray(d[k]))d[k]=defaults()[k];});
+    if(!Array.isArray(d.whiteLabel.clients))d.whiteLabel.clients=[];
+    if(!Array.isArray(d.licence.history))d.licence.history=[];
+    return d;}
+  function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));return true;}catch(e){return false;}}
+  function licenceStatus(l){l=l||load().licence;
+    if(l.status==="Locked")return "Locked";
+    if(l.expiry&&l.expiry<today(0))return "Expired";
+    return ["Trial","Active","Expired","Locked"].indexOf(l.status)>-1?l.status:"Trial";}
+  var CHANNELS={whatsapp:"WhatsApp",facebook:"Facebook",instagram:"Instagram",tiktok:"TikTok",youtube:"YouTube",linkedin:"LinkedIn",website:"Website","walk-in":"Walk-in",referral:"Referral",campaign:"Campaign",other:"Other"};
+  var SOCIAL=["whatsapp","facebook","instagram","tiktok","youtube","linkedin"];
+  function socialOf(c){c=c||{};var cf=(c.custom_fields&&typeof c.custom_fields==="object")?c.custom_fields:{};
+    var so=(cf.social&&typeof cf.social==="object")?cf.social:(c.social&&typeof c.social==="object"?c.social:{});
+    return {channel:String(so.channel||c.source||""),handle:String(so.handle||""),profile:String(so.profile||""),
+      consent:String(so.consent||(c.opt_in?"consented":"pending")),proof:String(so.proof||""),
+      consentDate:String(so.consentDate||""),lastInteraction:String(so.lastInteraction||""),
+      lastCustomerMessageAt:String(so.lastCustomerMessageAt||""),stage:String(so.stage||"new")};}
+  function windowState(so){ /* 24h window from last CUSTOMER message */
+    if(!so||!so.lastCustomerMessageAt)return{state:"unknown",label:"24h window: not recorded",hoursLeft:null};
+    var t=new Date(so.lastCustomerMessageAt).getTime();if(isNaN(t))return{state:"unknown",label:"24h window: not recorded",hoursLeft:null};
+    var left=(t+24*3600*1000-Date.now())/3600000;
+    if(left<=0)return{state:"closed",label:"24h window: Closed",hoursLeft:0};
+    if(left<=4)return{state:"closing",label:"24h window: Open — closing soon ("+left.toFixed(1)+"h left)",hoursLeft:left};
+    return{state:"open",label:"24h window: Open ("+left.toFixed(1)+"h left)",hoursLeft:left};}
+  function isSocial(c){var so=socialOf(c);return SOCIAL.indexOf(so.channel)>-1||!!so.handle;}
+  function copyText(text,cb){function done(ok){if(cb)cb(ok);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done(true);},function(){fallback();});}
+    else fallback();
+    function fallback(){try{var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+      document.body.appendChild(ta);ta.select();var ok=document.execCommand("copy");ta.remove();done(!!ok);}catch(e){done(false);}}}
+  function backupData(){var out={app:"Branleash CMS",version:"cms15",exportedAt:new Date().toISOString(),note:"Browser workspace + licence/white-label/views. Signed-in account records stay in your account — export customers from the Customers page too."};
+    try{out.cms4_db=JSON.parse(localStorage.getItem("cms4_db")||"null");}catch(e){out.cms4_db=null;}
+    out.cms15_state=load();return out;}
+  function exportBackup(){var d=load();d.sync.lastBackup=new Date().toISOString();save(d);
+    var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(backupData(),null,2)],{type:"application/json"}));
+    a.download="cms-backup-"+today(0)+".json";document.body.appendChild(a);a.click();a.remove();}
+  function importBackup(obj){if(!obj||typeof obj!=="object")return"That file is not a CMS backup.";
+    if(!obj.cms4_db&&!obj.cms15_state)return"No CMS data found in that file — nothing changed.";
+    if(obj.cms4_db){if(!Array.isArray(obj.cms4_db.customers))return"Backup customer list is damaged — nothing changed.";
+      try{var cur=localStorage.getItem("cms4_db");if(cur)localStorage.setItem("cms4_db_backup_"+Date.now(),cur);
+      localStorage.setItem("cms4_db",JSON.stringify(obj.cms4_db));}catch(e){return"Browser storage is full — import stopped.";}}
+    if(obj.cms15_state){var d=merge(obj.cms15_state,defaults());d.sync.lastImport=new Date().toISOString();save(d);}
+    return "";}
+  function applyWhiteLabel(){var d=load(),w=d.whiteLabel;if(!w.hideBranding||!w.brand)return;
+    document.querySelectorAll(".sidebar .brand").forEach(function(el){
+      el.textContent=(w.initials?w.initials+" ":"")+w.brand;});
+    document.querySelectorAll(".sidebar .brandsub").forEach(function(el){
+      el.innerHTML="CMS — Customer Management<br>Business, On Your Command.";});
+    if(w.color&&/^#[0-9a-fA-F]{6}$/.test(w.color)){
+      document.querySelectorAll(".sidebar").forEach(function(el){el.style.background=w.color;});}}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",applyWhiteLabel);
+  else applyWhiteLabel();
+  window.CMS15={today:today,uid:uid,load:load,save:save,licenceStatus:licenceStatus,
+    CHANNELS:CHANNELS,SOCIAL:SOCIAL,socialOf:socialOf,windowState:windowState,isSocial:isSocial,
+    copyText:copyText,exportBackup:exportBackup,importBackup:importBackup,applyWhiteLabel:applyWhiteLabel};
 })();

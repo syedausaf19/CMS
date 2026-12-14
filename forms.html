@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="en"><head><link rel="manifest" href="/manifest.json?v=cmsv13"><link rel="icon" href="/favicon.ico?v=cmsv13" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v13"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v13"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v13">
+<html lang="en"><head><link rel="manifest" href="/manifest.json?v=cmsv15"><link rel="icon" href="/favicon.ico?v=cmsv15" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v15"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v15"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v15">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Lead Forms — Branleash CMS — Branleash CMS by HiFive Matrix. Customers, pipeline, follow-ups, tickets and reports in your own language.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0a7d4f">
 
 <title>Lead Forms — Branleash CMS</title>
-<script src="/lang.js?v=cms13"></script>
-<script src="/conn.js?v=cms13"></script>
-<script src="/media.js?v=cms13"></script>
-<script src="/world-channels.js?v=cms13"></script>
-<script src="/cms.js?v=cms13"></script>
+<script src="/lang.js?v=cms15"></script>
+<script src="/conn.js?v=cms15"></script>
+<script src="/media.js?v=cms15"></script>
+<script src="/world-channels.js?v=cms15"></script>
+<script src="/cms.js?v=cms15"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#F2F7F4;margin:0}.layout{display:flex;min-height:100vh}
 .sidebar{width:230px;background:#0a7d4f;color:#fff;padding:20px 14px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto}
@@ -78,6 +78,7 @@ button:has(>.btn-ic),.btn:has(>.btn-ic){display:inline-flex!important;align-item
     <a href="/checkout.html">🧾 Checkout</a>
     <a href="/team.html">👥 Team</a>
     <a href="/agency.html">🏢 Agency</a>
+    <a href="/licence.html">🪪 Licence &amp; White-Label</a>
     <a href="/integrations.html">🔌 Integrations</a>
     <a href="/guide.html">📖 User Guide</a>
     <a href="/faq.html">❓ FAQs</a>
@@ -90,7 +91,8 @@ button:has(>.btn-ic),.btn:has(>.btn-ic){display:inline-flex!important;align-item
 <label>Form name</label><input id="formName" placeholder="e.g. Book a visit">
 <label>Fields</label><input id="formFields" aria-label="Form fields" value="Name, Phone, Message">
 <button type="button" class="btn" onclick="addForm()">📝 Create form</button>
-<p>Public form link and website embed: <span class="badge soon">Coming Soon</span> Comment-to-DM lead capture opens after Meta verification.</p></div>
+<p>Shareable form link: <span class="badge live">Works in this browser</span> — copy the link under any form below; it opens this form page with that form selected. Server public link + website embed for the whole internet: <span class="badge soon">Coming Soon — connection phase</span> Comment-to-DM lead capture opens after Meta verification. A form reply is opt-in only for what the customer asked.</p>
+<div id="formShareBanner"></div></div>
 <div class="panel"><h3>📝 Your forms</h3><div id="formList">Loading…</div></div>
 <div class="panel"><h3>🔁 Suite cycle</h3>
 <p>BMS → Content Creation → Branleash → CMS. Results and reports go back to BMS and by email. Entry from any product, one customer record.</p>
@@ -129,7 +131,10 @@ async function loadForms(){
   const {data,error}=await sb.from("cms_forms").select("*").eq("business_id",myBusiness.id).order("created_at",{ascending:false});
   if(error){box.textContent="Run cms-v5.sql in Supabase once to enable lead forms.";return;}
   if(!data.length){box.innerHTML="<p>No forms yet. Create your first form above.</p>";return;}
-  box.innerHTML=data.map(f=>'<div class="card"><h3>'+esc(f.name)+"</h3><p>"+esc(f.fields||"")+"</p></div>").join("");
+  box.innerHTML=data.map(f=>'<div class="card"><h3>'+esc(f.name)+"</h3><p>"+esc(f.fields||"")+"</p>"
+    +'<label>Shareable link (browser/demo — server public link Coming Soon)</label>'
+    +'<input readonly id="share_'+esc(f.id)+'" value="'+esc(location.origin+"/forms.html?form="+encodeURIComponent(f.id)+"&name="+encodeURIComponent(f.name||""))+'">'
+    +'<button type="button" class="btn ghost" onclick="copyFormLink(\''+esc(f.id)+'\')">🔗 Copy shareable link</button></div>').join("");
 }
 async function addForm(){
   const name=document.getElementById("formName").value.trim();
@@ -138,12 +143,16 @@ async function addForm(){
   const {error}=await sb.from("cms_forms").insert([{business_id:myBusiness.id,name:name,
     fields:document.getElementById("formFields").value.trim(),active:true}]);
   if(error){sqlHint(error);return;}
-  document.getElementById("formName").value="";say("Form created.");loadForms();
+  document.getElementById("formName").value="";say("Form created.");function copyFormLink(id){var el=document.getElementById("share_"+id);if(!el)return;
+  CMS15.copyText(el.value,function(ok){say(ok?"Shareable link copied. It opens this form page in the browser — the server public link for everyone opens in the connection phase.":"Copy this link manually: "+el.value);el.select();});}
+(function(){try{var p=new URLSearchParams(location.search);if(p.get("form")){
+  document.getElementById("formShareBanner").innerHTML='<div class="card"><h3>📝 '+esc(p.get("name")||"Lead form")+'</h3><p>This shareable link opened the form page in this browser (demo). The server public form link and website embed open in the connection phase — replies are not collected from the public internet yet.</p></div>';}}catch(e){}})();
+loadForms();
 }
 loadForms();
 
 </script>
-<script src="/support.js?v=cms13"></script>
+<script src="/support.js?v=cms15"></script>
 <script>/* CMS v12 double-submit guard: one tap = one action on mutating buttons. */
 (function(){var FNS=/^(?:CMS4\.(?:addCustomer|delCustomer|addNote|toggleOptin|addDeal|moveDeal|delDeal|addSegment|delSegment|approveSegment|decide|addForm|addField|delForm|submitForm|addRule|toggleRule|delRule|runRule|addTask|doneTask|snoozeTask|delTask|addTicket|cycleTicket|delTicket|addTimeline|addTemplate|delTemplate|importCsv|confirmImport|cancelImport|mergeDuplicates|recalcScores)|confirmOrder|placeOrder|signIn|signUp|saveKyc|submitReview|registerPartner|loginPartner|sendReply|sendSiReply|saveCustomer|createDeal|createTask|addTicket|addForm|addSegment|addRule|addTemplate|addStage|inviteMember|addClient|addContact|saveContact|createSegment|saveTemplate|decidePost|decideAi|deleteMyAccount|addBusiness|generateApiKey|saveAiKey|testAiKey|saveItem|saveMonthlyReport|selectPlan|joinTeam|saveRecovery|verify2FA|importContacts|saveAsCustomerDeal|createTicketFromChat|assignChat|addInternalNote|removeDuplicates|seedSector|applySector|disconnectChannel|disconnectAiProvider|revokeApiKey|changeRole|removeMember|completeTask|missTask|deleteTask|deleteDeal|deleteCustomer|markWon|markLost|saveDealEdit|closeDealWon|moveDeal|toggleRule|deleteRule|deleteTemplate|deleteStage|resolveTicket|addEntry|addRecordNote|aiSummary|submit|saveBio|publishBio)$/;
 document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("button"):null;if(!b||b.disabled)return;
