@@ -1,11 +1,28 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta name="description" content="Branleash Hub — SCMS, SCCMS, GADMS, BMS, CMS and Branleash AI linked in one window."><meta name="theme-color" content="#0a7d4f"><link rel="manifest" href="/manifest.json?v=cmsv12"><link rel="icon" href="/favicon.ico?v=cmsv12" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v12"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v12"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v12"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta name="description" content="Branleash Hub — SCMS, SCCMS, GADMS, BMS, CMS and Branleash AI linked in one window."><meta name="theme-color" content="#0a7d4f"><link rel="manifest" href="/manifest.json?v=cmsv13"><link rel="icon" href="/favicon.ico?v=cmsv13" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v13"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v13"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v13"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Branleash Hub — All Softwares Linked</title>
 <style>body{font-family:system-ui;margin:0;background:#f3f7f4;color:#14201a}main{max-width:980px;margin:auto;padding:22px}
 .hero{background:linear-gradient(135deg,#0a7d4f,#0b4f3a);color:#fff;border-radius:20px;padding:26px} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin:16px 0}
 .card{background:#fff;border:1px solid #dfe8e2;border-radius:16px;padding:16px;text-decoration:none;color:#14201a;display:flex;flex-direction:column;gap:5px} .card b{font-size:20px} .card em{color:#0a7d4f;font-style:normal;font-weight:700}
 .panel{background:#fff;border:1px solid #dfe8e2;border-radius:16px;padding:18px;margin:14px 0} input,select,textarea{width:100%;box-sizing:border-box;padding:11px;border:1px solid #cbd8d0;border-radius:10px;margin:5px 0 12px}
-button{background:#0a7d4f;color:#fff;border:0;border-radius:11px;padding:12px 18px;font-weight:700;cursor:pointer} li{margin:7px 0} .row{border-top:1px solid #e6eee9;padding:10px 0} small{color:#5a6b62}</style></head>
+button{background:#0a7d4f;color:#fff;border:0;border-radius:11px;padding:12px 18px;font-weight:700;cursor:pointer} li{margin:7px 0} .row{border-top:1px solid #e6eee9;padding:10px 0} small{color:#5a6b62}</style><style id="cms13-icon-fix">
+.sidebar a{display:flex!important;align-items:center!important;gap:10px!important}
+.sidebar a .rail-ic,.sidebar svg.rail-ic{width:22px!important;height:22px!important;max-width:22px!important;max-height:22px!important;flex:0 0 22px!important}
+.rail-label{min-width:0;overflow-wrap:anywhere}
+button .btn-ic,.btn .btn-ic,a .btn-ic{width:18px!important;height:18px!important;max-width:18px!important;max-height:18px!important;flex:0 0 18px!important;vertical-align:-3px;margin-inline-end:7px}
+button:has(>.btn-ic),.btn:has(>.btn-ic){display:inline-flex!important;align-items:center!important;justify-content:center!important}
+.h-ic{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:36px!important;height:36px!important;border-radius:10px;background:rgba(10,125,79,.12);margin-inline-end:10px;vertical-align:middle;flex:0 0 36px}
+.h-ic svg{width:20px!important;height:20px!important;max-width:20px!important;max-height:20px!important;margin:0!important}
+.stat-ic{display:flex!important;justify-content:center!important;margin-bottom:6px;color:#0a7d4f}
+.stat-ic svg{width:24px!important;height:24px!important;max-width:24px!important;max-height:24px!important;margin:0!important}
+.empty-ic{display:flex!important;justify-content:center!important;margin-bottom:8px;color:#0a7d4f}
+.empty-ic svg{width:36px!important;height:36px!important;max-width:36px!important;max-height:36px!important;margin:0!important}
+.lang-wrap{display:inline-flex!important;align-items:center!important;gap:6px!important}
+.lang-wrap>svg{width:18px!important;height:18px!important;max-width:18px!important;max-height:18px!important;flex:0 0 18px!important}
+#railTip{position:fixed;z-index:9999;background:#123528;color:#fff;padding:6px 10px;border-radius:8px;font:600 13px system-ui,sans-serif;pointer-events:none;opacity:0;transition:opacity .15s;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+#railTip.on{opacity:1}
+@media(max-width:760px){.sidebar a{gap:7px!important}.sidebar a .rail-ic{width:20px!important;height:20px!important;flex-basis:20px!important}}
+</style></head>
 <body><main>
 <section class="hero"><h1>⬢ Branleash Hub</h1><p><b>One account. One business. Five softwares linked.</b> Business, On Your Command.</p>
 <p>Use the same email / Google sign-in in every software — your business, wallet and data stay the same. For your security the browser asks you to sign in once in each app the first time; no password or token is ever sent in a link.</p><p><b>Lock rule:</b> only the software in your subscription opens. The rest show 🔒 Locked here — tap Subscribe on a card to subscribe to that software.</p><p id="bhGateNote" role="status"></p></section>
@@ -28,7 +45,7 @@ button{background:#0a7d4f;color:#fff;border:0;border-radius:11px;padding:12px 18
 <section class="panel"><h2>Handoffs for my business</h2><button type="button" id="load">Load handoffs</button>
 <div id="list"><p><small>Sign in with your Branleash account, then load. If this is the first time, run branleash-link-subscription-v1.sql once in Supabase.</small></p></div></section>
 </main>
-<script src="/lang.js?v=cms12"></script>
+<script src="/lang.js?v=cms13"></script>
 <script src="branleash-hub.js"></script>
 <script>
 var $=function(id){return document.getElementById(id)};

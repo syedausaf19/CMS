@@ -1,3 +1,16 @@
+# CMS v13 — Huge Icons Fix (14 Dec 2026)
+
+Root cause: support.js icon runtime created inline SVG icons with no
+width/height and no CSS sizing for .rail-ic/.btn-ic/.h-ic/.stat-ic, so each
+icon expanded to fill its sidebar link/button (giant sidebar + search icons).
+Fix: explicit 20x20 SVG size, static icon CSS in every page head (sidebar
+22px, button 18px, heading chip 36px, stat 24px, empty 36px, language 18px),
+same CSS injected by support.js as fallback, rail tooltip styled, duplicate
+Dashboard nav icon removed. Cache bumped to cms-v13. No new SQL, data key
+unchanged. Upload finalize-cms-v13.zip flat to repo `cms`, say done, verify
+/sw.js shows cms-v13.
+
+---
 # CMS v12 — Deep Micro Audit + Fix Report (14 Dec 2026)
 
 Base: `finalize-cms-v11.zip` (76 flat files; live was cms-v9, v10/v11 not

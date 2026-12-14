@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><link rel="manifest" href="/manifest.json?v=cmsv12"><link rel="icon" href="/favicon.ico?v=cmsv12" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v12"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v12"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v12">
+<head><link rel="manifest" href="/manifest.json?v=cmsv13"><link rel="icon" href="/favicon.ico?v=cmsv13" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v13"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v13"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v13">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Command Center — Branleash CMS — Branleash CMS by HiFive Matrix. Customers, pipeline, follow-ups, tickets and reports in your own language.">
@@ -9,11 +9,11 @@
   <meta name="theme-color" content="#0a7d4f">
   
 <title>Command Center — Branleash CMS</title>
-<script src="/lang.js?v=cms12"></script>
-<script src="/conn.js?v=cms12"></script>
-<script src="/media.js?v=cms12"></script>
-<script src="/world-channels.js?v=cms12"></script>
-<script src="/cms.js?v=cms12"></script>
+<script src="/lang.js?v=cms13"></script>
+<script src="/conn.js?v=cms13"></script>
+<script src="/media.js?v=cms13"></script>
+<script src="/world-channels.js?v=cms13"></script>
+<script src="/cms.js?v=cms13"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   * { box-sizing: border-box; }
@@ -190,8 +190,25 @@ button:has(>img[src*="s2/favicons"]) img{width:20px!important;height:20px!import
 h1 img[src*="s2/favicons"],h3 img[src*="s2/favicons"],b img[src*="s2/favicons"]{vertical-align:-4px!important}
 label img[src*="s2/favicons"]{vertical-align:-3px!important}
 </style>
-<style id="cms12-polish">html,body{overflow-x:hidden}img,video{max-width:100%}button:disabled{opacity:.55;cursor:not-allowed}:focus-visible{outline:3px solid #0a7d4f;outline-offset:2px}</style>
-</head>
+<style id="cms13-polish">html,body{overflow-x:hidden}img,video{max-width:100%}button:disabled{opacity:.55;cursor:not-allowed}:focus-visible{outline:3px solid #0a7d4f;outline-offset:2px}</style>
+<style id="cms13-icon-fix">
+.sidebar a{display:flex!important;align-items:center!important;gap:10px!important}
+.sidebar a .rail-ic,.sidebar svg.rail-ic{width:22px!important;height:22px!important;max-width:22px!important;max-height:22px!important;flex:0 0 22px!important}
+.rail-label{min-width:0;overflow-wrap:anywhere}
+button .btn-ic,.btn .btn-ic,a .btn-ic{width:18px!important;height:18px!important;max-width:18px!important;max-height:18px!important;flex:0 0 18px!important;vertical-align:-3px;margin-inline-end:7px}
+button:has(>.btn-ic),.btn:has(>.btn-ic){display:inline-flex!important;align-items:center!important;justify-content:center!important}
+.h-ic{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:36px!important;height:36px!important;border-radius:10px;background:rgba(10,125,79,.12);margin-inline-end:10px;vertical-align:middle;flex:0 0 36px}
+.h-ic svg{width:20px!important;height:20px!important;max-width:20px!important;max-height:20px!important;margin:0!important}
+.stat-ic{display:flex!important;justify-content:center!important;margin-bottom:6px;color:#0a7d4f}
+.stat-ic svg{width:24px!important;height:24px!important;max-width:24px!important;max-height:24px!important;margin:0!important}
+.empty-ic{display:flex!important;justify-content:center!important;margin-bottom:8px;color:#0a7d4f}
+.empty-ic svg{width:36px!important;height:36px!important;max-width:36px!important;max-height:36px!important;margin:0!important}
+.lang-wrap{display:inline-flex!important;align-items:center!important;gap:6px!important}
+.lang-wrap>svg{width:18px!important;height:18px!important;max-width:18px!important;max-height:18px!important;flex:0 0 18px!important}
+#railTip{position:fixed;z-index:9999;background:#123528;color:#fff;padding:6px 10px;border-radius:8px;font:600 13px system-ui,sans-serif;pointer-events:none;opacity:0;transition:opacity .15s;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+#railTip.on{opacity:1}
+@media(max-width:760px){.sidebar a{gap:7px!important}.sidebar a .rail-ic{width:20px!important;height:20px!important;flex-basis:20px!important}}
+</style></head>
 <body>
 <div class="layout">
     <div class="sidebar">
@@ -1035,7 +1052,7 @@ loadContactsFit();
   } catch(e) {}
 })();
 </script>
-<script src="/support.js?v=cms12"></script>
+<script src="/support.js?v=cms13"></script>
 <script>/* CMS v12 double-submit guard: one tap = one action on mutating buttons. */
 (function(){var FNS=/^(?:CMS4\.(?:addCustomer|delCustomer|addNote|toggleOptin|addDeal|moveDeal|delDeal|addSegment|delSegment|approveSegment|decide|addForm|addField|delForm|submitForm|addRule|toggleRule|delRule|runRule|addTask|doneTask|snoozeTask|delTask|addTicket|cycleTicket|delTicket|addTimeline|addTemplate|delTemplate|importCsv|confirmImport|cancelImport|mergeDuplicates|recalcScores)|confirmOrder|placeOrder|signIn|signUp|saveKyc|submitReview|registerPartner|loginPartner|sendReply|sendSiReply|saveCustomer|createDeal|createTask|addTicket|addForm|addSegment|addRule|addTemplate|addStage|inviteMember|addClient|addContact|saveContact|createSegment|saveTemplate|decidePost|decideAi|deleteMyAccount|addBusiness|generateApiKey|saveAiKey|testAiKey|saveItem|saveMonthlyReport|selectPlan|joinTeam|saveRecovery|verify2FA|importContacts|saveAsCustomerDeal|createTicketFromChat|assignChat|addInternalNote|removeDuplicates|seedSector|applySector|disconnectChannel|disconnectAiProvider|revokeApiKey|changeRole|removeMember|completeTask|missTask|deleteTask|deleteDeal|deleteCustomer|markWon|markLost|saveDealEdit|closeDealWon|moveDeal|toggleRule|deleteRule|deleteTemplate|deleteStage|resolveTicket|addEntry|addRecordNote|aiSummary|submit|saveBio|publishBio)$/;
 document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("button"):null;if(!b||b.disabled)return;

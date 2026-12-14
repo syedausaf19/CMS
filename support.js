@@ -2614,9 +2614,29 @@ window.SUPPORT_KB = [
     thumbs:'<path d="M7 10v12H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h3zm0 0 4.5-7c1.5 0 2.5 1 2.5 2.5L13 10h6a2 2 0 0 1 2 2.4l-1.2 7A2 2 0 0 1 17.8 21H7"/>'
   };
   function svg(name, cls){
-    return '<svg class="'+(cls||'btn-ic')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(P[name]||P.grid)+'</svg>';
+    return '<svg class="'+(cls||'btn-ic')+'" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+(P[name]||P.grid)+'</svg>';
   }
-  var NAV = {'/dashboard.html':'home','/command.html':'chat','/integrations.html':'grid','/contacts.html':'users','/composer.html':'sparkles','/campaigns.html':'megaphone','/planner.html':'calendar','/approvals.html':'checksquare','/inbox.html':'inbox','/social_inbox.html':'share','/channels.html':'rss','/reports.html':'chart','/reviews.html':'star','/services.html':'bag','/subscription.html':'card','/checkout.html':'receipt','/team.html':'users','/agency.html':'building','/guide.html':'book','/faq.html':'help','/dashboard.html':'shield','/cart.html':'bag','/preview.html':'calendar','/customers.html':'users','/sources.html':'upload','/deals.html':'chart','/tasks.html':'checksquare','/timeline.html':'clock','/tickets.html':'message','/segments.html':'filter','/automation.html':'zap','/folder.html':'folder','/assistant.html':'sparkles','/templates.html':'file','/forms.html':'file','/social_inbox.html':'share'};
+  /* v13 icon-size fix: these SVGs previously had no width/height and no CSS,
+     so they expanded to fill the sidebar/button (huge icons). Size them here
+     too, in case a page is missing the static style block. */
+  try {
+    if (!document.getElementById('cms13-icon-fix')) {
+      var _ic = document.createElement('style'); _ic.id = 'cms13-icon-fix';
+      _ic.textContent = ".sidebar a{display:flex!important;align-items:center!important;gap:10px!important}"
+        + ".sidebar a .rail-ic{width:22px!important;height:22px!important;max-width:22px!important;max-height:22px!important;flex:0 0 22px!important}"
+        + ".rail-label{min-width:0;overflow-wrap:anywhere}"
+        + "button .btn-ic,.btn .btn-ic,a .btn-ic{width:18px!important;height:18px!important;max-width:18px!important;max-height:18px!important;flex:0 0 18px!important;vertical-align:-3px;margin-inline-end:7px}"
+        + "button:has(>.btn-ic),.btn:has(>.btn-ic){display:inline-flex!important;align-items:center!important;justify-content:center!important}"
+        + ".h-ic{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:36px!important;height:36px!important;border-radius:10px;background:rgba(10,125,79,.12);margin-inline-end:10px;vertical-align:middle;flex:0 0 36px}"
+        + ".h-ic svg{width:20px!important;height:20px!important;margin:0!important}"
+        + ".stat-ic{display:flex!important;justify-content:center!important;margin-bottom:6px;color:#0a7d4f}.stat-ic svg{width:24px!important;height:24px!important;margin:0!important}"
+        + ".empty-ic{display:flex!important;justify-content:center!important;margin-bottom:8px;color:#0a7d4f}.empty-ic svg{width:36px!important;height:36px!important;margin:0!important}"
+        + ".lang-wrap{display:inline-flex!important;align-items:center!important;gap:6px!important}.lang-wrap>svg{width:18px!important;height:18px!important;flex:0 0 18px!important}"
+        + "#railTip{position:fixed;z-index:9999;background:#123528;color:#fff;padding:6px 10px;border-radius:8px;font:600 13px system-ui,sans-serif;pointer-events:none;opacity:0;transition:opacity .15s;box-shadow:0 6px 18px rgba(0,0,0,.25)}#railTip.on{opacity:1}";
+      (document.head || document.documentElement).appendChild(_ic);
+    }
+  } catch(e){}
+  var NAV = {'/dashboard.html':'home','/command.html':'chat','/integrations.html':'grid','/contacts.html':'users','/composer.html':'sparkles','/campaigns.html':'megaphone','/planner.html':'calendar','/approvals.html':'checksquare','/inbox.html':'inbox','/social_inbox.html':'share','/channels.html':'rss','/reports.html':'chart','/reviews.html':'star','/services.html':'bag','/subscription.html':'card','/checkout.html':'receipt','/team.html':'users','/agency.html':'building','/guide.html':'book','/faq.html':'help','/cart.html':'bag','/preview.html':'calendar','/customers.html':'users','/sources.html':'upload','/deals.html':'chart','/tasks.html':'checksquare','/timeline.html':'clock','/tickets.html':'message','/segments.html':'filter','/automation.html':'zap','/folder.html':'folder','/assistant.html':'sparkles','/templates.html':'file','/forms.html':'file','/social_inbox.html':'share'};
   function stripEmoji(t){ return String(t||'').replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D]/gu,'').replace(/\s+/g,' ').trim(); }
 
   /* ---- rail: dynamic links + tooltip + translated title/aria sync ---- */

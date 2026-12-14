@@ -1,5 +1,5 @@
-// CMS service worker v12: network-first, cache successful same-origin GETs for offline fallback.
-const CACHE = "cms-v12";
+// CMS service worker v13: network-first, cache successful same-origin GETs for offline fallback.
+const CACHE = "cms-v13";
 self.addEventListener("install", (e) => { self.skipWaiting(); });
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys().then((keys) => {
