@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en"><head><link rel="manifest" href="/manifest.json?v=cmsv9"><link rel="icon" href="/favicon.ico?v=cmsv9" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v9"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v9"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v9">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tickets — Branleash CMS — Branleash CMS by HiFive Matrix. Customers, pipeline, follow-ups, tickets and reports in your own language.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0a7d4f">
+
+<title>Tickets — Branleash CMS</title>
+<script src="/lang.js?v=cms9"></script>
+<script src="/conn.js?v=cms9"></script>
+<script src="/media.js?v=cms9"></script>
+<script src="/world-channels.js?v=cms9"></script>
+<script src="/cms.js?v=cms9"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#F2F7F4;margin:0}.layout{display:flex;min-height:100vh}
+.sidebar{width:230px;background:#0a7d4f;color:#fff;padding:20px 14px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{font-size:20px;font-weight:800;text-align:center}.brandsub{font-size:12px;text-align:center;opacity:.85;margin-bottom:16px}
+.sidebar a{display:block;color:#fff;text-decoration:none;padding:9px 12px;border-radius:10px;margin:2px 0;font-size:14px;font-weight:600}
+.sidebar a:hover{background:rgba(255,255,255,.15)}.sidebar a.active{background:#fff;color:#0a7d4f}
+.logout{width:100%;padding:11px;background:transparent;color:#fff;border:2px solid #fff;border-radius:10px;cursor:pointer;margin-top:10px}
+.main{flex:1;padding:22px;max-width:1100px;margin:0 auto;width:100%}h1{color:#0a7d4f;margin:0 0 6px}.sub{color:#555;margin:0 0 16px}
+.panel{background:#fff;border-radius:14px;padding:18px;box-shadow:0 4px 18px rgba(10,125,79,.12);margin-bottom:16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tabs button{padding:10px 16px;border:2px solid #0a7d4f;background:#fff;color:#0a7d4f;border-radius:99px;font-weight:700;cursor:pointer}
+.tabs button.active{background:#0a7d4f;color:#fff}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{border:1px solid #e0e0e0;border-radius:12px;padding:16px;background:#fafafa}.card h3{margin:6px 0;color:#0a7d4f}
+.badge{display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:700}
+.live{background:#e8f6ef;color:#0a7d4f;border:1px solid #0a7d4f}.soon{background:#fff8e1;color:#8d6e00;border:1px solid #f57f17}
+button.btn,a.btn{display:inline-block;padding:11px 18px;background:#0a7d4f;color:#fff;border:0;border-radius:10px;font-weight:700;cursor:pointer;text-decoration:none}
+button.ghost{background:#fff;color:#0a7d4f;border:2px solid #0a7d4f}button:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ccc;border-radius:9px;margin:6px 0 12px;font-size:15px}
+label{font-weight:700;color:#333}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.msg{font-weight:700;color:#0a7d4f;min-height:22px}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #e0e0e0;padding:10px;text-align:left}
+@media(max-width:820px){.layout{flex-direction:column}.sidebar{width:100%;height:auto;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;align-items:center;padding:10px}.sidebar a{flex:0 0 auto;white-space:nowrap}.brandsub{display:none}.logout{flex:0 0 auto;width:auto}}</style><style id="cms9-polish">html,body{overflow-x:hidden}img,video{max-width:100%}button:disabled{opacity:.55;cursor:not-allowed}:focus-visible{outline:3px solid #0a7d4f;outline-offset:2px}</style>
+</head>
+<body><div class="layout"><div class="sidebar">
+    <div class="brand">🌿 Branleash</div>
+    <div class="brandsub">CMS — Customer Management<br>Business, On Your Command.</div>
+    <a href="/dashboard.html">🏠 Dashboard</a>
+    <a href="/command.html">🎯 Command Center</a>
+    <a href="/customers.html">👥 Customers</a>
+    <a href="/contacts.html">👥 Contacts</a>
+    <a href="/sources.html">📥 Contact Sources</a>
+    <a href="/deals.html">📊 Pipeline</a>
+    <a href="/tasks.html">✅ Tasks</a>
+    <a href="/timeline.html">🕘 Timeline</a>
+    <a href="/tickets.html" class="active">🎫 Tickets</a>
+    <a href="/segments.html">🧩 Segments</a>
+    <a href="/automation.html">⚙️ Automation</a>
+    <a href="/folder.html">📁 Customer Folder</a>
+    <a href="/assistant.html">🤖 AI Assistant</a>
+    <a href="/inbox.html">💬 Inbox</a>
+    <a href="/social_inbox.html">💬 Social Inbox</a>
+    <a href="/templates.html">📝 Templates</a>
+    <a href="/approvals.html">✅ Approvals</a>
+    <a href="/forms.html">📝 Lead Forms</a>
+    <a href="/channels.html">📈 Channels</a>
+    <a href="/reports.html">📊 Reports</a>
+    <a href="/reviews.html">⭐ Reviews</a>
+    <a href="/services.html">🛒 Services</a>
+    <a href="/subscription.html">💳 Subscription</a>
+    <a href="/checkout.html">🧾 Checkout</a>
+    <a href="/team.html">👥 Team</a>
+    <a href="/agency.html">🏢 Agency</a>
+    <a href="/integrations.html">🔌 Integrations</a>
+    <a href="/guide.html">📖 User Guide</a>
+    <a href="/faq.html">❓ FAQs</a>
+    <button class="logout" onclick="logout()" data-i18n="logout">Logout</button>
+  </div>
+  <div class="main">
+
+<h1>🎫 Tickets</h1><p class="sub">Support tickets from any conversation — priority, SLA timer, assignment and satisfaction.</p>
+<div class="panel"><h3>➕ New ticket</h3>
+<label>Subject</label><input id="tSubject" placeholder="What does the customer need?">
+<label>Priority</label><select id="tPriority"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option><option value="urgent">Urgent</option></select>
+<label>SLA hours</label><input id="tSla" type="number" aria-label="Reply within hours" value="24" min="1">
+<button class="btn" onclick="addTicket()">🎫 Create ticket</button></div>
+<div class="panel"><h3>🎫 Open tickets</h3><div id="ticketList">Loading…</div></div>
+
+<p class="msg" id="msg"></p>
+</div></div>
+<script>
+const URL_="https://knobvpnvbvdgogkmldby.supabase.co";
+const KEY_="sb_publishable_X6wRW5Z4zvMg-bndKplOcA_s9CcRtIa";
+const sb=window.supabase.createClient(URL_,KEY_);
+let myBusiness=null,myUser=null;
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+function say(t){var m=document.getElementById("msg");if(m)m.textContent=t;}
+async function logout(){try{await sb.auth.signOut();}catch(e){}location.href="/index.html";}
+function tab(btn,id){document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");
+document.querySelectorAll(".tabpage").forEach(p=>p.style.display="none");document.getElementById(id).style.display="block";}
+async function loadBiz(){
+  const {data:{user}}=await sb.auth.getUser();
+  if(!user){say("Please sign in first from the main page.");return false;}
+  myUser=user;
+  const {data:mem}=await sb.from("team_members").select("business_id, role").eq("auth_user_id",user.id).maybeSingle();
+  let biz=null;
+  if(mem){const {data:tb}=await sb.from("businesses").select("*").eq("id",mem.business_id).maybeSingle();biz=tb?[tb]:null;}
+  else{const {data:ob}=await sb.from("businesses").select("*").eq("auth_user_id",user.id);biz=ob;}
+  if(!biz||!biz.length){say("Business profile not found. Please complete your profile on the main page first.");return false;}
+  myBusiness=biz.find(x=>x.id===localStorage.getItem("lm_business_id"))||biz[0];
+  return true;
+}
+function sqlHint(e){say("Not saved yet. Run cms-v5.sql in Supabase once, then try again. ("+(e&&e.message?e.message:e)+")");}
+
+
+async function loadTickets(){
+  const box=document.getElementById("ticketList");
+  if(!myBusiness&&!(await loadBiz())){box.textContent="Sign in to see tickets.";return;}
+  const {data,error}=await sb.from("cms_tickets").select("*").eq("business_id",myBusiness.id).order("created_at",{ascending:false});
+  if(error){box.textContent="Run cms-v5.sql in Supabase once to enable tickets.";return;}
+  if(!data.length){box.innerHTML="<p>No tickets yet. Create one above, or from a conversation in your Inbox.</p>";return;}
+  box.innerHTML="<table><tr><th>Subject</th><th>Priority</th><th>Status</th><th>SLA due</th><th></th></tr>"+
+    data.map(t=>"<tr><td>"+esc(t.subject)+"</td><td>"+esc(t.priority)+"</td><td>"+esc(t.status)+"</td><td>"+
+      (t.sla_due_at?new Date(t.sla_due_at).toLocaleString():"-")+"</td><td>"+
+      (t.status!=="resolved"?'<button class="btn ghost" onclick="resolveTicket(\''+t.id+'\')">✅ Resolve</button>':"⭐ "+(t.satisfaction||"-"))+"</td></tr>").join("")+"</table>";
+}
+async function addTicket(){
+  const subject=document.getElementById("tSubject").value.trim();
+  if(!subject){say("Write the ticket subject first.");return;}
+  if(!myBusiness&&!(await loadBiz()))return;
+  const hours=Number(document.getElementById("tSla").value||24);
+  const {error}=await sb.from("cms_tickets").insert([{business_id:myBusiness.id,subject:subject,
+    priority:document.getElementById("tPriority").value,status:"open",
+    sla_due_at:new Date(Date.now()+hours*3600*1000).toISOString()}]);
+  if(error){sqlHint(error);return;}
+  document.getElementById("tSubject").value="";say("Ticket created.");loadTickets();
+}
+async function resolveTicket(id){
+  const {error}=await sb.from("cms_tickets").update({status:"resolved",resolved_at:new Date().toISOString()}).eq("id",id);
+  if(error){sqlHint(error);return;}
+  say("Ticket resolved.");loadTickets();
+}
+loadTickets();
+
+</script>
+<script src="/support.js?v=cms9"></script>
+<script>/* CMS v9 double-submit guard: one tap = one action on mutating buttons. */
+(function(){var FNS=/^(?:CMS4\.(?:addCustomer|delCustomer|addNote|toggleOptin|addDeal|moveDeal|delDeal|addSegment|delSegment|approveSegment|decide|addForm|addField|delForm|submitForm|addRule|toggleRule|delRule|runRule|addTask|doneTask|snoozeTask|delTask|addTicket|cycleTicket|delTicket|addTimeline|addTemplate|delTemplate|importCsv|confirmImport|cancelImport|mergeDuplicates|recalcScores)|confirmOrder|placeOrder|signIn|signUp|saveKyc|submitReview|registerPartner|loginPartner|sendReply|sendSiReply|saveCustomer|createDeal|createTask|addTicket|addForm|addSegment|addRule|addTemplate|addStage|inviteMember|addClient|addContact|saveContact|createSegment|saveTemplate|decidePost|decideAi|deleteMyAccount|addBusiness|generateApiKey|saveAiKey|testAiKey|saveItem|saveMonthlyReport|selectPlan|joinTeam|saveRecovery|verify2FA|importContacts|saveAsCustomerDeal|createTicketFromChat|assignChat|addInternalNote|removeDuplicates|seedSector|applySector|disconnectChannel|disconnectAiProvider|revokeApiKey|changeRole|removeMember|completeTask|missTask|deleteTask|deleteDeal|deleteCustomer|markWon|markLost|saveDealEdit|closeDealWon|moveDeal|toggleRule|deleteRule|deleteTemplate|deleteStage|resolveTicket|addEntry|addRecordNote|aiSummary|submit|saveBio|publishBio)$/;
+document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("button"):null;if(!b||b.disabled)return;
+var oc=b.getAttribute("onclick")||"";var m=oc.match(/^\s*([A-Za-z_$][\w$.]*)\s*\(/);if(!m||!FNS.test(m[1]))return;
+if(b.dataset.cmsBusy){e.preventDefault();e.stopImmediatePropagation();return;}
+b.dataset.cmsBusy="1";b.disabled=true;b.setAttribute("aria-busy","true");
+setTimeout(function(){delete b.dataset.cmsBusy;b.disabled=false;b.removeAttribute("aria-busy");},2500);},true);
+document.addEventListener("submit",function(e){var f=e.target;if(f.dataset.cmsBusy){e.preventDefault();return;}f.dataset.cmsBusy="1";setTimeout(function(){delete f.dataset.cmsBusy;},2500);},true);})();
+</script>
+<script src="branleash-hub.js" defer></script></body></html>

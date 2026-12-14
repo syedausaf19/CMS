@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><link rel="manifest" href="/manifest.json?v=cmsv9"><link rel="icon" href="/favicon.ico?v=cmsv9" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v9"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v9"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v9">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Service Status — Branleash CMS — Branleash CMS by HiFive Matrix. Customers, pipeline, follow-ups, tickets and reports in your own language.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
+<meta name="theme-color" content="#0a7d4f">
+<title>Service Status — Branleash CMS</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: Arial, sans-serif; background:#F2F7F4; margin:0; padding:24px 16px; color:#1c2b24; }
+  .box { max-width:640px; margin:0 auto; background:#fff; border-radius:16px; padding:32px 28px; box-shadow:0 4px 24px rgba(0,0,0,.06); }
+  h1 { color:#0a7d4f; margin-top:0; }
+  .row { display:flex; justify-content:space-between; padding:14px 4px; border-bottom:1px solid #e6efe9; font-size:15px; }
+  .ok { color:#0a7d4f; font-weight:bold; } .down { color:#c0392b; font-weight:bold; } .maint { color:#e67e22; font-weight:bold; }
+  a { color:#0a7d4f; font-weight:bold; }
+</style>
+<link rel="preconnect" href="https://knobvpnvbvdgogkmldby.supabase.co" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://knobvpnvbvdgogkmldby.supabase.co">
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+<style id="logo-polish">
+img[src*="s2/favicons"]{object-fit:contain!important;flex:0 0 auto!important;vertical-align:middle}
+button:has(>img[src*="s2/favicons"]){display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;line-height:1.2!important}
+button:has(>img[src*="s2/favicons"]) img{width:20px!important;height:20px!important;border-radius:5px!important}
+.acct-chip{display:inline-flex!important;align-items:center!important;gap:7px!important;line-height:1.2!important}
+.acct-chip img{width:18px!important;height:18px!important;border-radius:4px!important}
+.logo-card{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:6px!important;height:100%}
+.logo-card>img[src*="s2/favicons"]{width:48px!important;height:48px!important;border-radius:12px!important;margin-bottom:4px!important}
+.logo-card p{flex:1}
+.card .icon{display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;min-height:56px!important;margin-bottom:10px!important}
+.card .icon img[src*="s2/favicons"]{border-radius:10px!important}
+h1 img[src*="s2/favicons"],h3 img[src*="s2/favicons"],b img[src*="s2/favicons"]{vertical-align:-4px!important}
+label img[src*="s2/favicons"]{vertical-align:-3px!important}
+</style>
+<script src="/conn.js?v=cms9"></script>
+<script src="/media.js?v=cms9"></script>
+<script src="/world-channels.js?v=cms9"></script>
+<script src="/cms.js?v=cms9"></script>
+<style id="cms9-polish">html,body{overflow-x:hidden}img,video{max-width:100%}button:disabled{opacity:.55;cursor:not-allowed}:focus-visible{outline:3px solid #0a7d4f;outline-offset:2px}</style>
+</head>
+<body>
+<div class="box">
+  <h1>🟢 Service Status</h1>
+  <p style="color:#666;">Current status of CMS services. Services not connected yet say Coming Soon — never Operational.</p>
+  <div id="statusList"><p style="color:#888;">Loading…</p></div>
+  <p style="margin-top:26px;"><a href="/index.html">← Home</a> · <a href="/login.html">Sign In</a></p>
+</div>
+<script>
+const URL_ = "https://knobvpnvbvdgogkmldby.supabase.co";
+const KEY_ = "sb_publishable_X6wRW5Z4zvMg-bndKplOcA_s9CcRtIa";
+const sb = window.supabase.createClient(URL_, KEY_);
+(async function(){
+  const services = [["Website & Dashboard","website"],["WhatsApp Campaigns","whatsapp"],["Email Campaigns","email"],["SMS Campaigns","sms"],["Social Planner","planner"],["AI Composer & Support","ai"],["Payments","payments"]];
+  let map = {};
+  try {
+    const { data } = await sb.from("settings").select("value").eq("key", "status_json");
+    if (data && data[0]) map = JSON.parse(data[0].value);
+  } catch(e) {}
+  const label = s => s === "down" ? '<span class="down">🔴 Down</span>' : s === "maintenance" ? '<span class="maint">🟠 Maintenance</span>' : s === "soon" ? '<span class="maint">🕘 Coming Soon</span>' : '<span class="ok">🟢 Operational</span>';
+  const defaults = { website: "ok", ai: "ok", whatsapp: "soon", email: "soon", sms: "soon", planner: "soon", payments: "soon" };
+  document.getElementById("statusList").innerHTML = services.map(([name, key]) =>
+    '<div class="row"><span>' + name + '</span>' + label(map[key] || defaults[key] || "soon") + '</div>').join("");
+})();
+</script>
+<script>if ("serviceWorker" in navigator) { navigator.serviceWorker.register("/sw.js").catch(function(){}); }</script>
+<script src="lang.js?v=cms9"></script>
+<script src="support.js?v=cms9"></script>
+<script>/* CMS v9 double-submit guard: one tap = one action on mutating buttons. */
+(function(){var FNS=/^(?:CMS4\.(?:addCustomer|delCustomer|addNote|toggleOptin|addDeal|moveDeal|delDeal|addSegment|delSegment|approveSegment|decide|addForm|addField|delForm|submitForm|addRule|toggleRule|delRule|runRule|addTask|doneTask|snoozeTask|delTask|addTicket|cycleTicket|delTicket|addTimeline|addTemplate|delTemplate|importCsv|confirmImport|cancelImport|mergeDuplicates|recalcScores)|confirmOrder|placeOrder|signIn|signUp|saveKyc|submitReview|registerPartner|loginPartner|sendReply|sendSiReply|saveCustomer|createDeal|createTask|addTicket|addForm|addSegment|addRule|addTemplate|addStage|inviteMember|addClient|addContact|saveContact|createSegment|saveTemplate|decidePost|decideAi|deleteMyAccount|addBusiness|generateApiKey|saveAiKey|testAiKey|saveItem|saveMonthlyReport|selectPlan|joinTeam|saveRecovery|verify2FA|importContacts|saveAsCustomerDeal|createTicketFromChat|assignChat|addInternalNote|removeDuplicates|seedSector|applySector|disconnectChannel|disconnectAiProvider|revokeApiKey|changeRole|removeMember|completeTask|missTask|deleteTask|deleteDeal|deleteCustomer|markWon|markLost|saveDealEdit|closeDealWon|moveDeal|toggleRule|deleteRule|deleteTemplate|deleteStage|resolveTicket|addEntry|addRecordNote|aiSummary|submit|saveBio|publishBio)$/;
+document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("button"):null;if(!b||b.disabled)return;
+var oc=b.getAttribute("onclick")||"";var m=oc.match(/^\s*([A-Za-z_$][\w$.]*)\s*\(/);if(!m||!FNS.test(m[1]))return;
+if(b.dataset.cmsBusy){e.preventDefault();e.stopImmediatePropagation();return;}
+b.dataset.cmsBusy="1";b.disabled=true;b.setAttribute("aria-busy","true");
+setTimeout(function(){delete b.dataset.cmsBusy;b.disabled=false;b.removeAttribute("aria-busy");},2500);},true);
+document.addEventListener("submit",function(e){var f=e.target;if(f.dataset.cmsBusy){e.preventDefault();return;}f.dataset.cmsBusy="1";setTimeout(function(){delete f.dataset.cmsBusy;},2500);},true);})();
+</script>
+<script src="branleash-hub.js" defer></script></body>
+</html>

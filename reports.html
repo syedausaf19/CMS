@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><link rel="manifest" href="/manifest.json?v=cmsv9"><link rel="icon" href="/favicon.ico?v=cmsv9" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v9"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v9"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v9">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Reports — Branleash CMS — Branleash CMS by HiFive Matrix. Customers, pipeline, follow-ups, tickets and reports in your own language.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+  
+  <meta name="theme-color" content="#0a7d4f">
+  
+<title>Reports — Branleash CMS</title>
+<script src="/lang.js?v=cms9"></script>
+<script src="/conn.js?v=cms9"></script>
+<script src="/media.js?v=cms9"></script>
+<script src="/world-channels.js?v=cms9"></script>
+<script src="/cms.js?v=cms9"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: Arial, sans-serif; background:#F2F7F4; margin:0; min-height:100vh; }
+  .layout { display:flex; min-height:100vh; }
+  .sidebar { width:230px; background:#0a7d4f; color:white; padding:20px 14px; display:flex; flex-direction:column; }
+  .brand { font-size:20px; font-weight:800; text-align:center; margin-bottom:4px; }
+  .brandsub { font-size:12px; text-align:center; opacity:.85; margin-bottom:22px; }
+  .sidebar a { display:block; color:white; text-decoration:none; padding:12px 14px; border-radius:10px; margin:4px 0; font-size:15px; font-weight:600; }
+  .sidebar a:hover { background:rgba(255,255,255,.15); }
+  .sidebar a.active { background:white; color:#0a7d4f; }
+  .sidebar .spacer { flex:1; }
+  .logout { width:100%; padding:12px; background:transparent; color:white; border:2px solid white; border-radius:10px; font-size:15px; cursor:pointer; }
+  .logout:hover { background:rgba(255,255,255,.15); }
+  .main { flex:1; padding:24px; max-width:950px; margin:0 auto; width:100%; }
+  h1 { color:#0a7d4f; margin:0 0 16px 0; font-size:28px; }
+  .panel { background:white; border-radius:14px; padding:20px; box-shadow:0 4px 18px rgba(10,125,79,.12); margin-bottom:20px; }
+  .panel h3 { color:#0a7d4f; margin-top:0; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:14px; margin-bottom:20px; }
+  .stat { flex:1 1 150px; background:white; border-radius:14px; padding:18px; box-shadow:0 4px 18px rgba(10,125,79,.12); border-top:4px solid #0a7d4f; text-align:center; }
+  .stat b { display:block; font-size:26px; color:#0a7d4f; }
+  .stat span { font-size:14px; color:#555; }
+  .refreshbtn { width:100%; padding:13px; background:white; color:#0a7d4f; border:2px solid #0a7d4f; border-radius:10px; font-size:16px; font-weight:bold; cursor:pointer; margin-bottom:20px; }
+  .refreshbtn:hover { background:#e8f6ef; }
+  .row { border:1px solid #e0e0e0; border-radius:10px; padding:14px; margin:8px 0; background:#fafafa; }
+  .row b { color:#0a7d4f; font-size:16px; }
+  .bar { height:12px; background:#e0e0e0; border-radius:6px; overflow:hidden; margin-top:8px; }
+  .barfill { height:100%; background:#0a7d4f; border-radius:6px; }
+  .grid { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .cell { flex:1 1 120px; background:white; border:1px solid #e0e0e0; border-radius:8px; padding:8px; text-align:center; }
+  .cell b { display:block; color:#0a7d4f; font-size:18px; }
+  .cell span { font-size:12px; color:#666; }
+  .badge { display:inline-block; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold; background:#e8f6ef; color:#0a7d4f; border:1px solid #0a7d4f; }
+  .prevnext { display:flex; justify-content:space-between; margin-top:10px; }
+  .prevnext a { padding:10px 16px; border:2px solid #0a7d4f; border-radius:10px; color:#0a7d4f; text-decoration:none; font-weight:bold; background:white; }
+  #msg { font-weight:bold; color:#0a7d4f; }
+  .empty { text-align:center; color:#777; padding:18px; }
+  .meta { color:#555; font-size:14px; line-height:1.6; }
+  .note { background:#fff8e1; border:1px solid #f57f17; color:#6d4c00; border-radius:10px; padding:12px; font-size:14px; line-height:1.6; }
+  @media (max-width: 760px) {
+    .layout { flex-direction:column; }
+    .sidebar { width:100%; flex-direction:row; flex-wrap:wrap; align-items:center; padding:12px; }
+    .brand, .brandsub { width:100%; }
+    .sidebar a { flex:1 1 30%; text-align:center; padding:10px 6px; font-size:14px; }
+    .sidebar .spacer { display:none; }
+    .logout { flex:1 1 30%; padding:10px 6px; font-size:14px; }
+    .main { padding:16px; }
+  }
+
+  .tab-off{background:#fff!important;color:#666!important;border:1px solid #ddd!important;opacity:1!important}
+
+  button[style*="0.55"]{background:#fff!important;color:#666!important;border:1px solid #ddd!important;opacity:1!important}
+</style>
+<script>
+// Theme flash fix — apply saved colours BEFORE the page paints (no wait)
+try{
+  var _t = JSON.parse(localStorage.getItem('lm_theme') || '{}');
+  function _lum(h){try{h=String(h).replace('#','');if(h.length===3)h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];var r=parseInt(h.substr(0,2),16)/255,g=parseInt(h.substr(2,2),16)/255,b=parseInt(h.substr(4,2),16)/255;function f(v){return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);}return 0.2126*f(r)+0.7152*f(g)+0.0722*f(b);}catch(e){return 0;}}
+  function _on(h){return _lum(h)>0.25?'#1a1a1a':'#ffffff';}
+  function _ink(h){return _lum(h)>0.25?'#1a1a1a':h;}
+  if (_t.color){
+    var _css = 'body{background:linear-gradient(135deg,'+(_t.bg1||'#e8f5ee')+','+(_t.bg2||'#ffffff')+' 60%,'+(_t.bg1||'#e8f5ee')+')!important} '
+      + '.sidebar{background:'+(_t.sidebar||_t.color)+'!important} '
+      + 'h1,h2,h3{color:'+(_t.heading||_t.color)+'!important} button{background:'+(_t.button||_t.color)+'!important;color:#ffffff!important} '
+      + '.stat{border-top:4px solid '+(_t.button||_t.color)+'!important} .stat b{color:'+(_t.button||_t.color)+'!important} '
+      + '.topbar{background:'+(_t.sidebar||_t.color)+'!important} .hero,.cta{background:linear-gradient(135deg,'+_t.color+','+_t.color+')!important} '
+      + '.hero h1,.hero h2,.cta h1,.cta h2{color:#ffffff!important} .btn.green,.stepnum{background:'+(_t.button||_t.color)+'!important} .btn.white{color:'+(_t.button||_t.color)+'!important} '
+      + '.refreshbtn,.toolbtn{background:#ffffff!important;color:'+(_t.button||_t.color)+'!important;border-color:'+(_t.button||_t.color)+'!important} '
+      + '.prevnext a{color:'+(_t.button||_t.color)+'!important;border-color:'+(_t.button||_t.color)+'!important} .link{color:'+(_t.button||_t.color)+'!important} .barfill{background:'+(_t.button||_t.color)+'!important} '
+      + 'input:focus,select:focus,textarea:focus{outline-color:'+(_t.button||_t.color)+'!important;border-color:'+(_t.button||_t.color)+'!important} '
+      + 'summary,.campaign b,.row b,.cell b{color:'+(_t.heading||_t.color)+'!important} '
+      + '.tabs button,.toggle button{background:#ffffff!important;color:'+(_t.button||_t.color)+'!important;border-color:'+(_t.button||_t.color)+'!important} '
+      + '.tabs button.active,.toggle button.on{background:'+(_t.button||_t.color)+'!important;color:#ffffff!important;border-color:'+(_t.button||_t.color)+'!important} '
+      + 'button[id^="tab_"]:not(.tab-off),button[id^="reptab_"]:not(.tab-off){color:#ffffff!important} '
+      + '.chip{background:'+(_t.bg1||'#e8f5ee')+'!important;color:'+(_t.button||_t.color)+'!important;border-color:'+(_t.button||_t.color)+'!important} '
+      + '.resumebtn,.rejectbtn,.pausebtn,.cancelbtn,.danger{background:#ffffff!important} '
+      + '.linkbtn,.svc a.btn{background:'+(_t.button||_t.color)+'!important;color:#ffffff!important} '
+      + '.styleBtn{background:#ffffff!important;color:'+(_t.button||_t.color)+'!important;border-color:'+(_t.button||_t.color)+'!important} '
+      + '.styleBtn.on{background:'+(_t.button||_t.color)+'!important;color:#ffffff!important} '
+      + 'button[onclick="resetTheme()"]{background:#ffffff!important;color:'+(_t.button||_t.color)+'!important;border-color:'+(_t.button||_t.color)+'!important} '
+      + '.resumebtn{color:#1565c0!important}.rejectbtn,.pausebtn,.cancelbtn,.danger{color:#c62828!important} '
+      + '.btn.ghost,.varbtn{background:#ffffff!important;color:'+(_t.button||_t.color)+'!important;border:2px solid '+(_t.button||_t.color)+'!important} '
+      + '.sb-chips button{background:#ffffff!important;color:'+(_t.button||_t.color)+'!important;border-color:'+(_t.button||_t.color)+'!important} '
+      + '.sb-head button{background:transparent!important} '
+      + 'button{color:'+_on(_t.button||_t.color)+'!important} '
+      + '.tabs button,.toggle button,.styleBtn,.btn.ghost,.varbtn,.sb-chips button,.refreshbtn,.toolbtn,button[onclick="resetTheme()"],.prevnext a,.link,.stat b,.btn.white{color:'+_ink(_t.button||_t.color)+'!important} '
+      + '.tabs button.active,.toggle button.on,.styleBtn.on,.linkbtn,.svc a.btn,.actions a,.btn.green,.stepnum,.sb-head button,button[id^="tab_"]:not(.tab-off),button[id^="reptab_"]:not(.tab-off){color:'+_on(_t.button||_t.color)+'!important} '
+      + 'h1,h2,h3,summary,.campaign b,.row b,.cell b{color:'+_ink(_t.heading||_t.color)+'!important} '
+      + '.hero,.cta,.hero h1,.hero h2,.cta h1,.cta h2{color:'+_on(_t.color)+'!important} '
+      + '.chip{color:'+(_lum(_t.bg1||'#e8f5ee')>0.25?_ink(_t.button||_t.color):'#ffffff')+'!important} '
+      + '.sidebar a,.brand,.logout,.topbar a,.topbar h1,.topbar h2,.topbar h3{color:'+_on(_t.sidebar||_t.color)+'!important} '
+      + '.sidebar a.active{background:#ffffff!important;color:'+_ink(_t.sidebar||_t.color)+'!important} '
+      + '.logout{border-color:'+_on(_t.sidebar||_t.color)+'!important}';
+    var _st = document.createElement('style');
+    _st.textContent = _css;
+    document.head.appendChild(_st);
+    var _m = document.querySelector('meta[name="theme-color"]'); if (_m) _m.content = _t.color;
+  }
+}catch(e){}
+</script>
+<style>
+/* Mobile-friendly overrides */
+img,video{max-width:100%;height:auto}
+@media (max-width:760px){
+  .layout{flex-direction:column!important}
+  .sidebar{width:100%!important;flex-direction:row!important;flex-wrap:nowrap!important;overflow-x:auto!important;align-items:center!important;padding:10px!important;gap:6px;position:sticky;top:0;z-index:900;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .sidebar::-webkit-scrollbar{display:none}
+  .brand{width:auto!important;flex:0 0 auto;font-size:16px!important;margin:0 4px 0 0!important;white-space:nowrap}
+  .brandsub{display:none!important}
+  .sidebar a{flex:0 0 auto!important;white-space:nowrap;padding:9px 12px!important;font-size:14px!important;margin:0!important}
+  .sidebar .spacer{display:none!important}
+  .logout{flex:0 0 auto!important;width:auto!important;padding:9px 12px!important;font-size:14px!important;white-space:nowrap}
+  .main{padding:14px!important}
+  .panel{padding:16px!important}
+  h1{font-size:24px!important}
+  input,select,textarea{font-size:16px!important}
+  button{min-height:44px}
+  .addrow input,.addrow select{flex:1 1 100%!important}
+  .card{margin:16px 12px!important;padding:22px!important}
+  .stats{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))!important}
+}
+</style>
+<link rel="preconnect" href="https://knobvpnvbvdgogkmldby.supabase.co" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://knobvpnvbvdgogkmldby.supabase.co">
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+<style id="logo-polish">
+img[src*="s2/favicons"]{object-fit:contain!important;flex:0 0 auto!important;vertical-align:middle}
+button:has(>img[src*="s2/favicons"]){display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;line-height:1.2!important}
+button:has(>img[src*="s2/favicons"]) img{width:20px!important;height:20px!important;border-radius:5px!important}
+.acct-chip{display:inline-flex!important;align-items:center!important;gap:7px!important;line-height:1.2!important}
+.acct-chip img{width:18px!important;height:18px!important;border-radius:4px!important}
+.logo-card{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:6px!important;height:100%}
+.logo-card>img[src*="s2/favicons"]{width:48px!important;height:48px!important;border-radius:12px!important;margin-bottom:4px!important}
+.logo-card p{flex:1}
+.card .icon{display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;min-height:56px!important;margin-bottom:10px!important}
+.card .icon img[src*="s2/favicons"]{border-radius:10px!important}
+h1 img[src*="s2/favicons"],h3 img[src*="s2/favicons"],b img[src*="s2/favicons"]{vertical-align:-4px!important}
+label img[src*="s2/favicons"]{vertical-align:-3px!important}
+</style>
+<style id="cms9-polish">html,body{overflow-x:hidden}img,video{max-width:100%}button:disabled{opacity:.55;cursor:not-allowed}:focus-visible{outline:3px solid #0a7d4f;outline-offset:2px}</style>
+</head>
+<body>
+<div class="layout">
+    <div class="sidebar">
+    <div class="brand">🌿 Branleash</div>
+    <div class="brandsub">CMS — Customer Management<br>Business, On Your Command.</div>
+    <a href="/dashboard.html">🏠 Dashboard</a>
+    <a href="/command.html">🎯 Command Center</a>
+    <a href="/customers.html">👥 Customers</a>
+    <a href="/contacts.html">👥 Contacts</a>
+    <a href="/sources.html">📥 Contact Sources</a>
+    <a href="/deals.html">📊 Pipeline</a>
+    <a href="/tasks.html">✅ Tasks</a>
+    <a href="/timeline.html">🕘 Timeline</a>
+    <a href="/tickets.html">🎫 Tickets</a>
+    <a href="/segments.html">🧩 Segments</a>
+    <a href="/automation.html">⚙️ Automation</a>
+    <a href="/folder.html">📁 Customer Folder</a>
+    <a href="/assistant.html">🤖 AI Assistant</a>
+    <a href="/inbox.html">💬 Inbox</a>
+    <a href="/social_inbox.html">💬 Social Inbox</a>
+    <a href="/templates.html">📝 Templates</a>
+    <a href="/approvals.html">✅ Approvals</a>
+    <a href="/forms.html">📝 Lead Forms</a>
+    <a href="/channels.html">📈 Channels</a>
+    <a href="/reports.html" class="active">📊 Reports</a>
+    <a href="/reviews.html">⭐ Reviews</a>
+    <a href="/services.html">🛒 Services</a>
+    <a href="/subscription.html">💳 Subscription</a>
+    <a href="/checkout.html">🧾 Checkout</a>
+    <a href="/team.html">👥 Team</a>
+    <a href="/agency.html">🏢 Agency</a>
+    <a href="/integrations.html">🔌 Integrations</a>
+    <a href="/guide.html">📖 User Guide</a>
+    <a href="/faq.html">❓ FAQs</a>
+    <button class="logout" onclick="logout()" data-i18n="logout">Logout</button>
+  </div>
+
+
+  <div class="main">
+    <h1 data-i18n="page_reports">Reports</h1>
+
+    <div class="stats">
+      <div class="stat"><b id="statPipe">0</b><span data-i18n="cms_stat_pipe">Open Pipeline Value</span></div>
+      <div class="stat"><b id="statWin">0%</b><span data-i18n="cms_stat_rate">Win Rate</span></div>
+      <div class="stat"><b id="statDone">0</b><span data-i18n="cms_stat_donewk">Follow-ups Done (7d)</span></div>
+      <div class="stat bad"><b id="statMissed">0</b><span data-i18n="cms_stat_missed">Follow-ups Missed</span></div>
+    </div>
+
+    <div class="panel">
+      <h3 data-i18n="cms_morning">🌅 Owner Morning Review</h3>
+      <p class="meta" data-i18n="cms_morning_hint">Everything the owner needs before the day starts — in one place.</p>
+      <div id="morningBox"></div>
+    </div>
+
+    <div class="panel">
+      <h3 data-i18n="cms_pipe_stage">📊 Pipeline Value by Stage</h3>
+      <div id="stageTable"></div>
+    </div>
+
+    <div class="panel">
+      <h3 data-i18n="cms_conv_source">📈 Conversion by Source</h3>
+      <div id="sourceTable"></div>
+    </div>
+
+    <div class="panel">
+      <h3 data-i18n="cms_followups">✅ Follow-ups — Done vs Missed</h3>
+      <div id="followList"></div>
+    </div>
+
+    <div class="panel">
+      <h3 data-i18n="cms_leaderboard">🏆 Team Leaderboard</h3>
+      <div id="leaderTable"></div>
+    </div>
+
+    <div class="panel">
+      <h3 data-i18n="cms_response">⏱️ Response Time (WhatsApp / Inbox)</h3>
+      <p class="meta" data-i18n="cms_response_hint">Average time from a customer's message to your first reply. Under 5 minutes closes far more deals than after an hour.</p>
+      <div id="responseBox"></div>
+    </div>
+
+    <div class="panel"><h3>📧 Monthly Report by Email</h3><p class="meta">One summary email every month. Email sending opens after the email connection — your choice is saved now, nothing is sent before that.</p><label style="display:flex;gap:10px;align-items:center;font-weight:700;"><input type="checkbox" id="monthlyReportOn" style="width:auto;"> Send me the monthly report</label><p style="margin-top:12px;"><button onclick="saveMonthlyReport()">💾 Save Monthly Report Setting</button></p><p id="mrMsg" class="meta" role="status"></p></div>
+    <p id="msg"></p>
+    <div class="prevnext">
+      <a href="/inbox.html" data-i18n="prev">← Previous</a>
+      <a href="/channels.html" data-i18n="next">Next →</a>
+    </div>
+  </div>
+</div>
+</div>
+<script>
+const URL_ = "https://knobvpnvbvdgogkmldby.supabase.co";
+const KEY_ = "sb_publishable_X6wRW5Z4zvMg-bndKplOcA_s9CcRtIa";
+const sb = window.supabase.createClient(URL_, KEY_);
+let myBusiness = null;
+let myUser = null;
+let teamList = [];
+function t(k){ const l = localStorage.getItem("lang") || "en"; return (window.LM_LANG && LM_LANG[l] && LM_LANG[l][k]) || (window.LM_LANG && LM_LANG.en && LM_LANG.en[k]) || k; }
+function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+function say(x){ var m = document.getElementById("msg"); if (m) m.innerText = x; }
+function money(v, cur){ var c = cur || "PKR"; try { return Number(v || 0).toLocaleString(undefined, { maximumFractionDigits: 0 }) + " " + c; } catch(e){ return (v || 0) + " " + c; } }
+function fmtDT(d){ if (!d) return "-"; try { return new Date(d).toLocaleString(); } catch(e){ return String(d); } }
+async function logout(){ await sb.auth.signOut(); window.location.href = "/index.html"; }
+async function loadMyBusiness(){
+  const { data: { user } } = await sb.auth.getUser();
+  if (!user){ say("Please sign in first from the main page."); return false; }
+  myUser = user;
+  const { data: mem } = await sb.from("team_members").select("business_id, role").eq("auth_user_id", user.id).maybeSingle();
+  let biz = null;
+  if (mem) {
+    const { data: tb } = await sb.from("businesses").select("*").eq("id", mem.business_id).maybeSingle();
+    biz = tb ? [tb] : null;
+    window.TEAM_ROLE = mem.role;
+  } else {
+    const { data: ob } = await sb.from("businesses").select("*").eq("auth_user_id", user.id);
+    biz = ob;
+  }
+  if (!biz || biz.length === 0){ say("Business profile not found. Please complete your profile on the main page first."); return false; }
+  myBusiness = biz.find(x => x.id === localStorage.getItem("lm_business_id")) || biz[0]; window.MY_BUSINESSES = biz;
+  if (window.TEAM_ROLE) {
+    const _tb = document.createElement("div");
+    _tb.style.cssText = "background:#fff3cd;border:1px solid #f5a623;border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:14px;";
+    _tb.innerHTML = "👥 You are viewing <b>" + escHtml(myBusiness.name || "this business") + "</b> as a team member (<b>" + escHtml(window.TEAM_ROLE || "") + "</b>).";
+    const _main = document.querySelector(".main");
+    if (_main) _main.insertBefore(_tb, _main.firstChild);
+  }
+  return true;
+}
+async function loadTeam(){
+  try { const { data } = await sb.from("team_members").select("auth_user_id, role").eq("business_id", myBusiness.id); teamList = data || []; } catch(e){ teamList = []; }
+}
+function whoName(id){
+  if (!id) return "Unassigned";
+  if (myUser && id === myUser.id) return "Owner (me)";
+  const m = teamList.find(x => x.auth_user_id === id);
+  return m ? (m.role || "Team member") : "Team member";
+}
+async function loadReports(){
+  const now = new Date();
+  const weekAgo = new Date(now.getTime() - 7 * 86400000);
+  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const todayEnd = new Date(todayStart.getTime() + 86400000);
+  const [stagesR, dealsR, tasksR, custR] = await Promise.all([
+    sb.from("cms_pipeline_stages").select("*").eq("business_id", myBusiness.id).order("sort_order", { ascending: true }),
+    sb.from("cms_deals").select("*").eq("business_id", myBusiness.id),
+    sb.from("cms_tasks").select("*").eq("business_id", myBusiness.id),
+    sb.from("cms_customers").select("id, name, phone, lead_score, segment, source").eq("business_id", myBusiness.id)
+  ]);
+  const stages = stagesR.data || [];
+  const deals = dealsR.data || [];
+  const tasks = tasksR.data || [];
+  const customers = custR.data || [];
+  const stageName = id => (stages.find(s => s.id === id) || {}).name || "—";
+  const custName = id => { const c = customers.find(x => x.id === id); return c ? (c.name || c.phone || "-") : "-"; };
+
+  const open = deals.filter(d => d.status === "open");
+  const won = deals.filter(d => d.status === "won");
+  const lost = deals.filter(d => d.status === "lost");
+  document.getElementById("statPipe").innerText = money(open.reduce((s, d) => s + Number(d.value || 0), 0));
+  const closed = won.length + lost.length;
+  document.getElementById("statWin").innerText = closed ? Math.round(won.length / closed * 100) + "%" : "0%";
+  const doneWeek = tasks.filter(x => x.status === "done" && x.completed_at && new Date(x.completed_at) >= weekAgo);
+  const missed = tasks.filter(x => x.status === "missed" || (x.status === "open" && x.due_at && new Date(x.due_at) < now));
+  document.getElementById("statDone").innerText = doneWeek.length;
+  document.getElementById("statMissed").innerText = missed.length;
+
+  // Morning review
+  const dueToday = tasks.filter(x => x.status === "open" && x.due_at && new Date(x.due_at) >= todayStart && new Date(x.due_at) < todayEnd);
+  const overdue = tasks.filter(x => x.status === "open" && x.due_at && new Date(x.due_at) < now);
+  const hot = customers.filter(c => (c.lead_score || 0) >= 70).slice(0, 5);
+  const closingSoon = open.filter(d => d.expected_close && new Date(d.expected_close) >= todayStart && new Date(d.expected_close) <= new Date(todayStart.getTime() + 7 * 86400000));
+  document.getElementById("morningBox").innerHTML =
+    '<div class="meta">📞 <b>' + dueToday.length + '</b> follow-up(s) due today • ⏰ <b>' + overdue.length + '</b> overdue • 🔥 <b>' + hot.length + '</b> hot lead(s) • 📊 <b>' + closingSoon.length + '</b> deal(s) closing this week</div>' +
+    (dueToday.length ? '<div style="margin-top:8px;">' + dueToday.slice(0, 5).map(x => '<div class="contact">⬜ <b>' + esc(x.title || "") + '</b> <span class="meta">' + esc(custName(x.customer_id)) + ' • Due: ' + fmtDT(x.due_at) + '</span></div>').join("") + '</div>' : '<div class="empty">Nothing due today. 🎉</div>') +
+    (hot.length ? '<div style="margin-top:8px;"><b>🔥 Hot leads:</b> ' + hot.map(c => esc(c.name || c.phone || "-") + " (" + (c.lead_score || 0) + ")").join(", ") + '</div>' : '');
+
+  // Pipeline by stage
+  const maxVal = Math.max(1, ...stages.map(s => open.filter(d => d.stage_id === s.id).reduce((a, d) => a + Number(d.value || 0), 0)));
+  document.getElementById("stageTable").innerHTML = stages.length ? stages.map(s => {
+    const list = deals.filter(d => d.stage_id === s.id);
+    const val = list.filter(d => d.status === "open").reduce((a, d) => a + Number(d.value || 0), 0);
+    const pct = Math.round(val / maxVal * 100);
+    return '<div style="margin:8px 0;"><div class="meta"><b>' + esc(s.name) + '</b> — ' + list.length + ' deal(s), ' + money(val) + '</div>' +
+      '<div style="background:#e8f5ee;border-radius:8px;height:14px;"><div style="width:' + pct + '%;background:#0a7d4f;height:14px;border-radius:8px;"></div></div></div>';
+  }).join("") : '<div class="empty">No pipeline stages yet.</div>';
+
+  // Conversion by source
+  const sources = {};
+  deals.forEach(d => {
+    const s = d.source || "unknown";
+    sources[s] = sources[s] || { total: 0, won: 0 };
+    sources[s].total++;
+    if (d.status === "won") sources[s].won++;
+  });
+  const srcKeys = Object.keys(sources);
+  document.getElementById("sourceTable").innerHTML = srcKeys.length ? '<table style="width:100%;border-collapse:collapse;font-size:15px;"><tr><th style="text-align:left;padding:6px;">Source</th><th style="padding:6px;">Deals</th><th style="padding:6px;">Won</th><th style="padding:6px;">Win rate</th></tr>' +
+    srcKeys.map(k => '<tr><td style="padding:6px;">' + esc(k) + '</td><td style="text-align:center;padding:6px;">' + sources[k].total + '</td><td style="text-align:center;padding:6px;">' + sources[k].won + '</td><td style="text-align:center;padding:6px;">' + (sources[k].total ? Math.round(sources[k].won / sources[k].total * 100) + "%" : "0%") + '</td></tr>').join("") + '</table>' : '<div class="empty">No deals yet — conversion appears after the first deals.</div>';
+
+  // Follow-ups done vs missed
+  const byDay = {};
+  doneWeek.forEach(x => { const k = new Date(x.completed_at).toLocaleDateString(); byDay[k] = (byDay[k] || 0) + 1; });
+  document.getElementById("followList").innerHTML =
+    '<div class="meta">Done in the last 7 days: <b>' + doneWeek.length + '</b> • Missed / overdue now: <b>' + missed.length + '</b></div>' +
+    (Object.keys(byDay).length ? '<div style="margin-top:8px;">' + Object.keys(byDay).map(k => '<div class="meta">' + esc(k) + ': ' + byDay[k] + ' done</div>').join("") + '</div>' : '') +
+    (missed.length ? '<div style="margin-top:8px;">' + missed.slice(0, 5).map(x => '<div class="contact">⏰ <b>' + esc(x.title || "") + '</b> <span class="meta">' + esc(custName(x.customer_id)) + ' • Due: ' + fmtDT(x.due_at) + '</span></div>').join("") + '</div>' : '');
+
+  // Team leaderboard
+  const board = {};
+  deals.filter(d => d.status === "won").forEach(d => { const w = whoName(d.assigned_to); board[w] = board[w] || { won: 0, value: 0, tasks: 0 }; board[w].won++; board[w].value += Number(d.value || 0); });
+  tasks.filter(x => x.status === "done").forEach(x => { const w = whoName(x.assigned_to); board[w] = board[w] || { won: 0, value: 0, tasks: 0 }; board[w].tasks++; });
+  const rows = Object.keys(board).sort((a, b) => (board[b].won * 100 + board[b].tasks) - (board[a].won * 100 + board[a].tasks));
+  document.getElementById("leaderTable").innerHTML = rows.length ? '<table style="width:100%;border-collapse:collapse;font-size:15px;"><tr><th style="text-align:left;padding:6px;">Team member</th><th style="padding:6px;">Deals won</th><th style="padding:6px;">Won value</th><th style="padding:6px;">Follow-ups done</th></tr>' +
+    rows.map(w => '<tr><td style="padding:6px;">' + esc(w) + '</td><td style="text-align:center;padding:6px;">' + board[w].won + '</td><td style="text-align:center;padding:6px;">' + money(board[w].value) + '</td><td style="text-align:center;padding:6px;">' + board[w].tasks + '</td></tr>').join("") + '</table>' : '<div class="empty">No team activity yet — assign deals and follow-ups to see the board.</div>';
+
+  // Response time from real inbox messages
+  try {
+    const { data: contacts } = await sb.from("contacts").select("id").eq("business_id", myBusiness.id);
+    const ids = (contacts || []).map(c => c.id);
+    if (ids.length){
+      const { data: msgs } = await sb.from("messages").select("contact_id, direction, created_at").in("contact_id", ids).order("created_at", { ascending: true }).limit(2000);
+      const byContact = {};
+      (msgs || []).forEach(m => { (byContact[m.contact_id] = byContact[m.contact_id] || []).push(m); });
+      let totalMin = 0, count = 0;
+      Object.keys(byContact).forEach(cid => {
+        const list = byContact[cid];
+        for (let i = 0; i < list.length; i++){
+          if ((list[i].direction || "out") === "in"){
+            const reply = list.slice(i + 1).find(m => (m.direction || "out") === "out");
+            if (reply){ totalMin += (new Date(reply.created_at) - new Date(list[i].created_at)) / 60000; count++; }
+          }
+        }
+      });
+      document.getElementById("responseBox").innerHTML = count ?
+        '<div class="meta">Average first reply: <b>' + (totalMin / count < 60 ? Math.round(totalMin / count) + " minutes" : (totalMin / count / 60).toFixed(1) + " hours") + '</b> across ' + count + ' customer messages.</div>' :
+        '<div class="empty">No customer replies measured yet.</div>';
+    } else {
+      document.getElementById("responseBox").innerHTML = '<div class="empty">No inbox messages yet.</div>';
+    }
+  } catch(e){
+    document.getElementById("responseBox").innerHTML = '<div class="empty">Response time will appear once inbox messages exist.</div>';
+  }
+}
+(async function init(){
+  const ok = await loadMyBusiness();
+  if (!ok) return;
+  await loadTeam();
+  await loadReports();
+})();
+</script>
+<script>
+// Universal theme — reads ALL owner colour settings, applies to this page
+(async function(){
+  try{
+    const { data } = await sb.from('settings').select('key,value');
+    const s = {}; (data||[]).forEach(r => s[r.key] = r.value);
+    const c = s.brand_color || '#0a7d4f';
+    const sidebar = s.color_sidebar || c;
+    const btn = s.color_button || c;
+    const head = s.color_heading || c;
+    const bg1 = s.color_bg1 || '#e8f5ee';
+    const bg2 = s.color_bg2 || '#ffffff';
+    const card = s.color_card || '#ffffff';
+    const style = s.theme_style || 'matte';
+  function _lum(h){try{h=String(h).replace('#','');if(h.length===3)h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];var r=parseInt(h.substr(0,2),16)/255,g=parseInt(h.substr(2,2),16)/255,b=parseInt(h.substr(4,2),16)/255;function f(v){return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);}return 0.2126*f(r)+0.7152*f(g)+0.0722*f(b);}catch(e){return 0;}}
+  function _on(h){return _lum(h)>0.25?'#1a1a1a':'#ffffff';}
+  function _ink(h){return _lum(h)>0.25?'#1a1a1a':h;}
+    try{ localStorage.setItem('lm_theme', JSON.stringify({color:c, sidebar:sidebar, button:btn, heading:head, bg1:bg1, bg2:bg2, card:card, style:style})); }catch(e){}
+    let css = 'body{background:linear-gradient(135deg,'+bg1+','+bg2+' 60%,'+bg1+')!important} '
+      + '.sidebar{background:'+sidebar+'!important} .sidebar a.active{color:'+sidebar+'!important} '
+      + 'h1,h2,h3{color:'+head+'!important} button{background:'+btn+'!important;color:#ffffff!important} '
+      + '.stat{border-top:4px solid '+btn+'!important;background:'+card+'!important} .stat b{color:'+btn+'!important} '
+      + '.card,.panel,.campaign{background:'+card+'!important} .actions a{background:'+btn+'!important} .main{padding-bottom:90px!important} '
+      + '.topbar{background:'+sidebar+'!important} .hero,.cta{background:linear-gradient(135deg,'+c+','+c+')!important} '
+      + '.hero h1,.hero h2,.cta h1,.cta h2{color:#ffffff!important} .btn.green,.stepnum{background:'+btn+'!important} .btn.white{color:'+btn+'!important} '
+      + '.refreshbtn,.toolbtn{background:#ffffff!important;color:'+btn+'!important;border-color:'+btn+'!important} '
+      + '.prevnext a{color:'+btn+'!important;border-color:'+btn+'!important} .link{color:'+btn+'!important} .barfill{background:'+btn+'!important} '
+      + 'input:focus,select:focus,textarea:focus{outline-color:'+btn+'!important;border-color:'+btn+'!important} '
+      + 'summary,.campaign b,.row b,.cell b{color:'+head+'!important} '
+      + '.tabs button,.toggle button{background:#ffffff!important;color:'+btn+'!important;border-color:'+btn+'!important} '
+      + '.tabs button.active,.toggle button.on{background:'+btn+'!important;color:#ffffff!important;border-color:'+btn+'!important} '
+      + 'button[id^="tab_"]:not(.tab-off),button[id^="reptab_"]:not(.tab-off){color:#ffffff!important} '
+      + '.chip{background:'+bg1+'!important;color:'+btn+'!important;border-color:'+btn+'!important} '
+      + '.resumebtn,.rejectbtn,.pausebtn,.cancelbtn,.danger{background:#ffffff!important} '
+      + '.linkbtn,.svc a.btn{background:'+btn+'!important;color:#ffffff!important} '
+      + '.styleBtn{background:#ffffff!important;color:'+btn+'!important;border-color:'+btn+'!important} '
+      + '.styleBtn.on{background:'+btn+'!important;color:#ffffff!important} '
+      + 'button[onclick="resetTheme()"]{background:#ffffff!important;color:'+btn+'!important;border-color:'+btn+'!important} '
+      + '.resumebtn{color:#1565c0!important}.rejectbtn,.pausebtn,.cancelbtn,.danger{color:#c62828!important} '
+      + '.btn.ghost,.varbtn{background:#ffffff!important;color:'+btn+'!important;border:2px solid '+btn+'!important} '
+      + '.sb-chips button{background:#ffffff!important;color:'+btn+'!important;border-color:'+btn+'!important} '
+      + '.sb-head button{background:transparent!important} '
+      + 'button{color:'+_on(btn)+'!important} '
+      + '.tabs button,.toggle button,.styleBtn,.btn.ghost,.varbtn,.sb-chips button,.refreshbtn,.toolbtn,button[onclick="resetTheme()"],.prevnext a,.link,.stat b,.btn.white{color:'+_ink(btn)+'!important} '
+      + '.tabs button.active,.toggle button.on,.styleBtn.on,.linkbtn,.svc a.btn,.actions a,.btn.green,.stepnum,.sb-head button,button[id^="tab_"]:not(.tab-off),button[id^="reptab_"]:not(.tab-off){color:'+_on(btn)+'!important} '
+      + 'h1,h2,h3,summary,.campaign b,.row b,.cell b{color:'+_ink(head)+'!important} '
+      + '.hero,.cta,.hero h1,.hero h2,.cta h1,.cta h2{color:'+_on(c)+'!important} '
+      + '.chip{color:'+(_lum(bg1)>0.25?_ink(btn):'#ffffff')+'!important} '
+      + '.sidebar a,.brand,.logout,.topbar a,.topbar h1,.topbar h2,.topbar h3{color:'+_on(sidebar)+'!important} '
+      + '.sidebar a.active{background:#ffffff!important;color:'+_ink(sidebar)+'!important} '
+      + '.logout{border-color:'+_on(sidebar)+'!important}';
+    if (style === 'shine' || style === 'mix') {
+      css += ' button{background:linear-gradient(180deg,'+btn+','+btn+'dd)!important;box-shadow:0 4px 14px rgba(0,0,0,.20)!important} .stat,.card,.panel{box-shadow:0 6px 18px rgba(0,0,0,.08)!important}';
+    }
+    const st = document.createElement('style');
+    st.textContent = css;
+    document.head.appendChild(st);
+    var _m = document.querySelector('meta[name="theme-color"]'); if (_m) _m.content = c;
+  }catch(e){}
+})();
+</script>
+<script src="/support.js?v=cms9"></script>
+<script>
+// PWA: register service worker + Install App button
+if ("serviceWorker" in navigator) { navigator.serviceWorker.register("/sw.js").catch(function(){}); }
+let _deferredPrompt = null;
+window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); _deferredPrompt = e; document.querySelectorAll("[data-install-btn]").forEach(function(b){ b.style.display = ""; }); });
+async function installApp(){
+  if (!_deferredPrompt) return;
+  _deferredPrompt.prompt();
+  await _deferredPrompt.userChoice;
+  _deferredPrompt = null;
+  document.querySelectorAll("[data-install-btn]").forEach(function(b){ b.style.display = "none"; });
+}
+window.addEventListener("appinstalled", function(){ document.querySelectorAll("[data-install-btn]").forEach(function(b){ b.style.display = "none"; }); });
+</script>
+<script>
+(function(){try{var a=document.querySelector('.sidebar a.active');if(a&&window.innerWidth<=760){a.scrollIntoView({block:'nearest',inline:'center'});}}catch(e){}})();
+</script>
+<script>
+</script>
+<script>
+async function saveMonthlyReport(){
+  const el = document.getElementById("monthlyReportOn"); const mr = document.getElementById("mrMsg");
+  if (!el || !myBusiness){ if (mr) mr.textContent = "Please Sign In first."; return; }
+  const on = el.checked;
+  const prefs = Object.assign({}, myBusiness.notification_prefs || {}, { monthly_report: on });
+  const { error } = await sb.from("businesses").update({ notification_prefs: prefs }).eq("id", myBusiness.id);
+  if (mr) mr.textContent = error ? "❌ " + error.message : "✅ Saved — your report will be emailed every month after the email connection.";
+  if (!error) myBusiness.notification_prefs = prefs;
+}
+setTimeout(() => { try { if (myBusiness && myBusiness.notification_prefs) document.getElementById("monthlyReportOn").checked = !!myBusiness.notification_prefs.monthly_report; } catch(e) {} }, 1500);
+</script>
+<script>
+// Global owner controls: announcement, maintenance, suspension, Ctrl+K search, dark mode
+(function(){
+  try {
+    if (localStorage.getItem("lm_dark") === "1"){
+      const st = document.createElement("style");
+      st.textContent = "body{background:#12181a!important;color:#e8ecec!important}.panel,.card,.stat,.svc,.plan,.biz,.order,.cartrow,.review{background:#1c2426!important;color:#e8ecec!important;border-color:#33403f!important}input,select,textarea{background:#232d2f!important;color:#e8ecec!important;border-color:#3a4744!important}p,span,li,td,th,label{color:inherit}.empty{color:#9fb3ae!important}";
+      document.head.appendChild(st);
+    }
+  } catch(e) {}
+  document.addEventListener("keydown", function(e){
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){
+      e.preventDefault();
+      if (document.getElementById("lmSearch")) return;
+      const tabs = [["Dashboard","dashboard"],["Command Center","command"],["Customers","customers"],["Contacts","contacts"],["Contact Sources","sources"],["Pipeline","deals"],["Tasks","tasks"],["Timeline","timeline"],["Tickets","tickets"],["Segments","segments"],["Automation","automation"],["Customer Folder","folder"],["AI Assistant","assistant"],["Inbox","inbox"],["Social Inbox","social_inbox"],["Templates","templates"],["Approvals","approvals"],["Lead Forms","forms"],["Channels","channels"],["Reports","reports"],["Reviews","reviews"],["Services","services"],["Subscription","subscription"],["Checkout","checkout"],["Team","team"],["Agency","agency"],["Integrations","integrations"],["User Guide","guide"],["FAQs","faq"],["Cart","cart"]];
+      const ov = document.createElement("div"); ov.id = "lmSearch";
+      ov.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10000;display:flex;align-items:flex-start;justify-content:center;padding:60px 16px";
+      ov.innerHTML = '<div style="background:#fff;border-radius:14px;max-width:480px;width:100%;padding:16px;color:#222"><input id="lmSearchIn" placeholder="🔍 Tab ya feature dhundein..." style="width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:16px"><div id="lmSearchList" style="margin-top:10px;max-height:320px;overflow:auto"></div></div>';
+      document.body.appendChild(ov);
+      const render = q => {
+        document.getElementById("lmSearchList").innerHTML = tabs.filter(t => t[0].toLowerCase().includes(q.toLowerCase()))
+          .map(t => '<a href="/' + t[1] + '.html" style="display:block;padding:11px 12px;border-radius:8px;color:#222;text-decoration:none;font-weight:600">' + t[0] + '</a>').join("") || '<p style="color:#888;padding:10px">Kuch nahi mila.</p>';
+      };
+      render("");
+      const inp = document.getElementById("lmSearchIn"); inp.focus();
+      inp.addEventListener("input", () => render(inp.value));
+      ov.addEventListener("click", ev => { if (ev.target === ov) ov.remove(); });
+      document.addEventListener("keydown", function esc(ev){ if (ev.key === "Escape"){ ov.remove(); document.removeEventListener("keydown", esc); } });
+    }
+  });
+  (async function(){
+    try {
+      if (typeof sb === "undefined") return;
+      const page = (location.pathname.split("/").pop() || "index.html").replace(".html","");
+      const { data } = await sb.from("settings").select("key,value");
+      const map = {}; (data || []).forEach(r => map[r.key] = r.value);
+      if (map["announcement_active"] === "on" && (map["announcement_text"] || map["announcement_image"])){
+        const bar = document.createElement("div");
+        bar.style.cssText = "background:#0b2a4a;color:#fff;text-align:center;padding:10px 16px;font-weight:700;font-size:14px;position:relative;z-index:9000";
+        if (map["announcement_image"]){
+          bar.style.padding = "0";
+          const img = document.createElement("img");
+          img.src = map["announcement_image"];
+          img.alt = map["announcement_text"] || "Announcement";
+          img.style.cssText = "display:block;width:100%;max-height:220px;object-fit:cover";
+          if (map["announcement_link"]){
+            const a = document.createElement("a");
+            a.href = map["announcement_link"]; a.appendChild(img); bar.appendChild(a);
+          } else bar.appendChild(img);
+          if (map["announcement_text"]){
+            const cap = document.createElement("div");
+            cap.style.cssText = "padding:8px 16px";
+            cap.textContent = "📢 " + map["announcement_text"];
+            bar.appendChild(cap);
+          }
+        } else {
+          bar.textContent = "📢 " + map["announcement_text"];
+        }
+        document.body.insertBefore(bar, document.body.firstChild);
+      }
+      const { data: { user } } = await sb.auth.getUser();
+      if (!user || user.email === "syedausaf1991@gmail.com") return;
+      let maint = []; try { maint = JSON.parse(map["maintenance_tabs"] || "[]"); } catch(e) {}
+      let suspended = false;
+      try {
+        const { data: biz } = await sb.from("businesses").select("suspended").eq("auth_user_id", user.id);
+        suspended = (biz || []).some(b => b.suspended);
+      } catch(e) {}
+      const block = (icon, title, text) => {
+        const ov = document.createElement("div");
+        ov.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10001;display:flex;align-items:center;justify-content:center;padding:20px";
+        ov.innerHTML = '<div style="background:#fff;border-radius:16px;max-width:440px;width:100%;padding:30px;text-align:center;color:#222"><div style="font-size:44px">' + icon + '</div><h2 style="margin:10px 0">' + title + '</h2><p style="color:#555;line-height:1.6">' + text + '</p><a href="/dashboard.html" style="display:inline-block;margin-top:14px;padding:13px 26px;border-radius:10px;background:#0a7d4f;color:#fff;font-weight:bold;text-decoration:none">Dashboard</a></div>';
+        document.body.appendChild(ov);
+      };
+      if (suspended && page !== "dashboard") block("⏸️", "Account Paused", "Your account is temporarily paused by the owner. Please contact support to reactivate.");
+      else if (maint.includes(page)) block("🛠️", "Coming Soon", "This section is under maintenance and will be back shortly. Thank you for your patience.");
+    } catch(e) {}
+  })();
+})();
+</script>
+<script>/* CMS v9 double-submit guard: one tap = one action on mutating buttons. */
+(function(){var FNS=/^(?:CMS4\.(?:addCustomer|delCustomer|addNote|toggleOptin|addDeal|moveDeal|delDeal|addSegment|delSegment|approveSegment|decide|addForm|addField|delForm|submitForm|addRule|toggleRule|delRule|runRule|addTask|doneTask|snoozeTask|delTask|addTicket|cycleTicket|delTicket|addTimeline|addTemplate|delTemplate|importCsv|confirmImport|cancelImport|mergeDuplicates|recalcScores)|confirmOrder|placeOrder|signIn|signUp|saveKyc|submitReview|registerPartner|loginPartner|sendReply|sendSiReply|saveCustomer|createDeal|createTask|addTicket|addForm|addSegment|addRule|addTemplate|addStage|inviteMember|addClient|addContact|saveContact|createSegment|saveTemplate|decidePost|decideAi|deleteMyAccount|addBusiness|generateApiKey|saveAiKey|testAiKey|saveItem|saveMonthlyReport|selectPlan|joinTeam|saveRecovery|verify2FA|importContacts|saveAsCustomerDeal|createTicketFromChat|assignChat|addInternalNote|removeDuplicates|seedSector|applySector|disconnectChannel|disconnectAiProvider|revokeApiKey|changeRole|removeMember|completeTask|missTask|deleteTask|deleteDeal|deleteCustomer|markWon|markLost|saveDealEdit|closeDealWon|moveDeal|toggleRule|deleteRule|deleteTemplate|deleteStage|resolveTicket|addEntry|addRecordNote|aiSummary|submit|saveBio|publishBio)$/;
+document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("button"):null;if(!b||b.disabled)return;
+var oc=b.getAttribute("onclick")||"";var m=oc.match(/^\s*([A-Za-z_$][\w$.]*)\s*\(/);if(!m||!FNS.test(m[1]))return;
+if(b.dataset.cmsBusy){e.preventDefault();e.stopImmediatePropagation();return;}
+b.dataset.cmsBusy="1";b.disabled=true;b.setAttribute("aria-busy","true");
+setTimeout(function(){delete b.dataset.cmsBusy;b.disabled=false;b.removeAttribute("aria-busy");},2500);},true);
+document.addEventListener("submit",function(e){var f=e.target;if(f.dataset.cmsBusy){e.preventDefault();return;}f.dataset.cmsBusy="1";setTimeout(function(){delete f.dataset.cmsBusy;},2500);},true);})();
+</script>
+<script src="branleash-hub.js" defer></script></body>
+</html>
