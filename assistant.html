@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><link rel="manifest" href="/manifest.json?v=cmsv17"><link rel="icon" href="/favicon.ico?v=cmsv17" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v17"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v17"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v17">
+<head><link rel="manifest" href="/manifest.json?v=cmsv19"><link rel="icon" href="/favicon.ico?v=cmsv19" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v19"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v19"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v19">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="AI Assistant — Branleash CMS — Branleash CMS by HiFive Matrix. Customers, pipeline, follow-ups, tickets and reports in your own language.">
@@ -9,11 +9,11 @@
   <meta name="theme-color" content="#0a7d4f">
   
 <title>AI Assistant — Branleash CMS</title>
-<script src="/lang.js?v=cms18"></script>
-<script src="/conn.js?v=cms18"></script>
-<script src="/media.js?v=cms18"></script>
-<script src="/world-channels.js?v=cms18"></script>
-<script src="/cms.js?v=cms18"></script>
+<script src="/lang.js?v=cms19"></script>
+<script src="/conn.js?v=cms19"></script>
+<script src="/media.js?v=cms19"></script>
+<script src="/world-channels.js?v=cms19"></script>
+<script src="/cms.js?v=cms19"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   * { box-sizing: border-box; }
@@ -453,7 +453,7 @@ let spellFixes = [];
 /* v81: business loading (same pattern as deals.html/customers.html). In v80 this page
    called loadMyBusiness()/esc()/t() but never defined them, so Save Template / My Templates
    threw a ReferenceError on load. These definitions fix that. */
-function t(k){ const l = localStorage.getItem("lang") || "en"; return (LM_LANG[l] && LM_LANG[l][k]) || LM_LANG.en[k] || k; }
+function t(k){ const l = localStorage.getItem("lang") || "en"; return (LM_LANG[l] && LM_LANG[l][k]) || LM_LANG.en[k] || ({folder_notconn:"Not connected",folder_conn:"Connected"}[k] || k.replace(/_/g," ").replace(/^./,function(c){return c.toUpperCase();})); }
 function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
 async function loadMyBusiness(){
   const { data: { user } } = await sb.auth.getUser();
@@ -472,7 +472,7 @@ async function loadMyBusiness(){
   myBusiness = biz.find(x => x.id === localStorage.getItem("lm_business_id")) || biz[0]; window.MY_BUSINESSES = biz;
   if (window.TEAM_ROLE) {
     const _tb = document.createElement("div");
-    _tb.style.cssText = "background:#fff3cd;border:1px solid #f5a623;border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:14px;";
+    _tb.style.cssText = "background:#fff3cd;border:1px solid #f5a623;border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:14px;color:#4a3800;";
     _tb.innerHTML = "👥 You are viewing <b>" + escHtml(myBusiness.name || "this business") + "</b> as a team member (<b>" + escHtml(window.TEAM_ROLE || "") + "</b>).";
     const _main = document.querySelector(".main");
     if (_main && !_main.querySelector("[data-team-banner]")) { _tb.setAttribute("data-team-banner", "1"); _main.insertBefore(_tb, _main.firstChild); }
@@ -843,7 +843,7 @@ async function loadCmsScoring(force){
 })();
 </script>
 
-<script src="/support.js?v=cms18"></script>
+<script src="/support.js?v=cms19"></script>
 <script>
 // PWA: register service worker + Install App button
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("/sw.js").catch(function(){}); }
@@ -946,5 +946,5 @@ b.dataset.cmsBusy="1";b.disabled=true;b.setAttribute("aria-busy","true");
 setTimeout(function(){delete b.dataset.cmsBusy;b.disabled=false;b.removeAttribute("aria-busy");},2500);},true);
 document.addEventListener("submit",function(e){var f=e.target;if(f.dataset.cmsBusy){e.preventDefault();return;}f.dataset.cmsBusy="1";setTimeout(function(){delete f.dataset.cmsBusy;},2500);},true);})();
 </script>
-<script src="branleash-hub.js?v=cms18" defer></script><script src="/cms17.js?v=cms18" defer></script></body>
+<script src="branleash-hub.js?v=cms19" defer></script><script src="/cms17.js?v=cms19" defer></script></body>
 </html>

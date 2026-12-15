@@ -9059,7 +9059,7 @@ window.LM_KEY = "sb_publishable_X6wRW5Z4zvMg-bndKplOcA_s9CcRtIa";
     else document.addEventListener("DOMContentLoaded", run);
   }
   var sc = document.createElement("script");
-  sc.src = "dict-" + lang + ".js?v=cms15";
+  sc.src = "dict-" + lang + ".js?v=cms19";
   sc.onload = start;
   document.head.appendChild(sc);
 
@@ -9086,3 +9086,6 @@ window.LM_KEY = "sb_publishable_X6wRW5Z4zvMg-bndKplOcA_s9CcRtIa";
     (document.head || document.documentElement).appendChild(st);
   } catch(e){}
 })();
+/* Export for support.js / integrations t(): const LM_LANG alone
+   never reaches window, so lookups fell back to the raw key. */
+try { window.LM_LANG = LM_LANG; } catch (e) {}

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><link rel="manifest" href="/manifest.json?v=cmsv17"><link rel="icon" href="/favicon.ico?v=cmsv17" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v17"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v17"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v17">
+<head><link rel="manifest" href="/manifest.json?v=cmsv19"><link rel="icon" href="/favicon.ico?v=cmsv19" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v19"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v19"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v19">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Integrations — Branleash CMS — Branleash CMS by HiFive Matrix. Customers, pipeline, follow-ups, tickets and reports in your own language.">
@@ -9,11 +9,11 @@
   <meta name="theme-color" content="#0a7d4f">
   
 <title>Integrations — Branleash CMS</title>
-<script src="/lang.js?v=cms18"></script>
-<script src="/conn.js?v=cms18"></script>
-<script src="/media.js?v=cms18"></script>
-<script src="/world-channels.js?v=cms18"></script>
-<script src="/cms.js?v=cms18"></script>
+<script src="/lang.js?v=cms19"></script>
+<script src="/conn.js?v=cms19"></script>
+<script src="/media.js?v=cms19"></script>
+<script src="/world-channels.js?v=cms19"></script>
+<script src="/cms.js?v=cms19"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   * { box-sizing: border-box; }
@@ -719,7 +719,7 @@ function closeInfo(){ document.getElementById("infoModal").style.display = "none
 })();
 </script>
 
-<script src="/support.js?v=cms18"></script>
+<script src="/support.js?v=cms19"></script>
 <script>
 // PWA: register service worker + Install App button
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("/sw.js").catch(function(){}); }
@@ -1178,7 +1178,7 @@ var AI_GUIDES = {
   copilot: { name: "Microsoft Copilot", key: "ai_guide_no_flow", cost: "ai_guide_soon", url: "", steps: ["ai_guide_step_copilot","ai_guide_step_copilot2"], best: "ai_guide_best_copilot" }
 };
 // v97: guide text comes from the static dictionary (LM_LANG) via wizT — selected language, no AI call.
-function aiGT(k){ try { var lang = (typeof localStorage !== "undefined" && localStorage.getItem("lang")) || "en"; if (typeof LM_LANG !== "undefined") { var L = LM_LANG[lang] || LM_LANG.en || {}; if (L[k]) return L[k]; if (LM_LANG.en && LM_LANG.en[k]) return LM_LANG.en[k]; } } catch(e){} return k; }
+function aiGT(k){ try { var lang = (typeof localStorage !== "undefined" && localStorage.getItem("lang")) || "en"; if (typeof LM_LANG !== "undefined") { var L = LM_LANG[lang] || LM_LANG.en || {}; if (L[k]) return L[k]; if (LM_LANG.en && LM_LANG.en[k]) return LM_LANG.en[k]; } } catch(e){} return ({folder_notconn:"Not connected",folder_conn:"Connected"}[k] || k.replace(/_/g," ").replace(/^./,function(c){return c.toUpperCase();})); }
 function showAiGuide(prov){
   var g = AI_GUIDES[prov]; if (!g) return;
   document.getElementById("aiGuideTitle").innerText = "📖 " + g.name + " — " + aiGT("ai_guide_word");
@@ -1279,5 +1279,5 @@ b.dataset.cmsBusy="1";b.disabled=true;b.setAttribute("aria-busy","true");
 setTimeout(function(){delete b.dataset.cmsBusy;b.disabled=false;b.removeAttribute("aria-busy");},2500);},true);
 document.addEventListener("submit",function(e){var f=e.target;if(f.dataset.cmsBusy){e.preventDefault();return;}f.dataset.cmsBusy="1";setTimeout(function(){delete f.dataset.cmsBusy;},2500);},true);})();
 </script>
-<script src="branleash-hub.js?v=cms18" defer></script><script src="/cms17.js?v=cms18" defer></script></body>
+<script src="branleash-hub.js?v=cms19" defer></script><script src="/cms17.js?v=cms19" defer></script></body>
 </html>
