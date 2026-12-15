@@ -9,11 +9,11 @@
   <meta name="theme-color" content="#0a7d4f">
   
 <title>Reports — Branleash CMS</title>
-<script src="/lang.js?v=cms17"></script>
-<script src="/conn.js?v=cms17"></script>
-<script src="/media.js?v=cms17"></script>
-<script src="/world-channels.js?v=cms17"></script>
-<script src="/cms.js?v=cms17"></script>
+<script src="/lang.js?v=cms18"></script>
+<script src="/conn.js?v=cms18"></script>
+<script src="/media.js?v=cms18"></script>
+<script src="/world-channels.js?v=cms18"></script>
+<script src="/cms.js?v=cms18"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   * { box-sizing: border-box; }
@@ -601,7 +601,7 @@ function renderSync(){var d=CMS15.load();var box=document.getElementById("syncSt
   box.innerHTML=rows.map(function(r){return '<div class="contact"><b>'+esc15(r[0])+'</b><div class="meta">'+esc15(r[1])+(r[2]?" · "+esc15(r[2]):"")+'</div></div>';}).join("");}
 renderPresets();renderSync();
 </script>
-<script src="/support.js?v=cms17"></script>
+<script src="/support.js?v=cms18"></script>
 <script>
 // PWA: register service worker + Install App button
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("/sw.js").catch(function(){}); }
@@ -716,5 +716,5 @@ b.dataset.cmsBusy="1";b.disabled=true;b.setAttribute("aria-busy","true");
 setTimeout(function(){delete b.dataset.cmsBusy;b.disabled=false;b.removeAttribute("aria-busy");},2500);},true);
 document.addEventListener("submit",function(e){var f=e.target;if(f.dataset.cmsBusy){e.preventDefault();return;}f.dataset.cmsBusy="1";setTimeout(function(){delete f.dataset.cmsBusy;},2500);},true);})();
 </script>
-<script src="branleash-hub.js?v=cms17" defer></script><script src="/cms17.js?v=cms17" defer></script></body>
+<script src="branleash-hub.js?v=cms18" defer></script><script src="/cms17.js?v=cms18" defer></script></body>
 </html>

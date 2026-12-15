@@ -9,11 +9,11 @@
   <meta name="theme-color" content="#0a7d4f">
   
 <title>Integrations — Branleash CMS</title>
-<script src="/lang.js?v=cms17"></script>
-<script src="/conn.js?v=cms17"></script>
-<script src="/media.js?v=cms17"></script>
-<script src="/world-channels.js?v=cms17"></script>
-<script src="/cms.js?v=cms17"></script>
+<script src="/lang.js?v=cms18"></script>
+<script src="/conn.js?v=cms18"></script>
+<script src="/media.js?v=cms18"></script>
+<script src="/world-channels.js?v=cms18"></script>
+<script src="/cms.js?v=cms18"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   * { box-sizing: border-box; }
@@ -332,6 +332,7 @@ td{border-color:var(--cms-border)!important}
       <p class="meta">Connect your messaging channels and your own AI here. Everything runs inside your business account only — your data never mixes with other businesses.</p>
     </div>
 
+    <div class="panel" id="one-window-integrations" style="border:2px solid var(--brand,#0a7d4f);"><h3 data-i18n="ow_title">🌐 One Account — Integrate Once, Works Everywhere</h3><p class="meta" data-i18n="ow_body">You have one Branleash account for one business. Connect your channels and AI once — here, in Branleash AI, or in any Branleash software — and the same connection works in every software open on your account. Bought only this software? Connect everything from this page; nothing needs another software.</p><ul class="meta" style="line-height:1.8;padding-inline-start:20px;"><li data-i18n="ow_1">🔒 Locked paid features stay locked: a connection never unlocks a software or feature you have not subscribed to.</li><li data-i18n="ow_2">🛡️ Tokens and keys are encrypted on the server and never shown again. Disconnect anytime.</li><li data-i18n="ow_3">✅ Sending and spending always need your approval first.</li><li data-i18n="ow_4">🧭 No developer site, ID or secret is asked from you. The only exception is a bot token, pasted inside the guided steps (Telegram / Discord).</li><li data-i18n="ow_5">🏷️ Status is honest: Connected means live, Connect means ready to connect, Coming Soon / On Demand means not live yet.</li></ul><p class="meta" data-i18n="ow_ghl">🔗 GoHighLevel (GHL) is optional — Branleash works fully without it. Patient records, medical notes and prescriptions are never sent to GHL.</p></div>
     <div class="panel" id="blFolderPanel" style="border:2px solid var(--cms-primary);">
       <h3 data-i18n="folder_title">📁 My CMS Folder</h3>
       <p class="meta" data-i18n="folder_stay">Your files stay on your device.</p>
@@ -465,6 +466,18 @@ td{border-color:var(--cms-border)!important}
     </div>
     </div>
 
+    <div class="panel" id="cloud-backup">
+      <h3>☁️ Cloud Backup — Your Choice</h3>
+      <p class="meta">Your files stay in your folder on your device. If the device is lost, damaged or encrypted and you have no backup copy, local files cannot be recovered. Cloud backup is your choice, paid by you — the price is shown before activation and nothing is charged without your approval. We never ask for your cloud password here.</p>
+      <p class="meta">📁 Local folder only — on your device &nbsp;·&nbsp; ☁️ Google Drive — Coming Soon / On Demand &nbsp;·&nbsp; ☁️ OneDrive — Coming Soon / On Demand &nbsp;·&nbsp; ☁️ Dropbox — Coming Soon / On Demand</p>
+      <p class="meta"><a href="/guide.html">📖 User Guide — My Folder &amp; Cloud Backup</a></p>
+    </div>
+    <div class="panel" id="ghl-integration" style="border:2px solid var(--brand,#0a7d4f);">
+      <h3>🔗 GoHighLevel (GHL) Integration — Optional</h3>
+      <p class="meta">Branleash works fully without GoHighLevel. Connect GHL only if you already use it, to sync opt-in contacts, tags, pipeline, appointments and campaign results. Patient records, medical notes and prescriptions are never sent to GoHighLevel. Sending and spending still need your approval first. Opt-in only, always.</p>
+      <p class="meta">Status: <b>Coming Soon / On Demand</b> — no password, ID, secret or API key is asked here. Disconnect anytime when connected. Your data stays yours.</p>
+      <p class="meta"><a href="/guide.html">📖 User Guide — Optional GHL Integration</a></p>
+    </div>
     <div class="panel">
       <h3 data-i18n="connect_ai_title">🤖 Connect Your AI</h3>
       <p class="meta">Connect ChatGPT, Gemini, Claude, Muse, DeepSeek, Grok, Perplexity, Mistral or Z.ai to manage this account by chat: draft campaigns, check reports, schedule posts. Your AI drafts — <b>you approve</b> before anything sends or spends wallet balance. Disconnect anytime.</p>
@@ -706,7 +719,7 @@ function closeInfo(){ document.getElementById("infoModal").style.display = "none
 })();
 </script>
 
-<script src="/support.js?v=cms17"></script>
+<script src="/support.js?v=cms18"></script>
 <script>
 // PWA: register service worker + Install App button
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("/sw.js").catch(function(){}); }
@@ -1266,5 +1279,5 @@ b.dataset.cmsBusy="1";b.disabled=true;b.setAttribute("aria-busy","true");
 setTimeout(function(){delete b.dataset.cmsBusy;b.disabled=false;b.removeAttribute("aria-busy");},2500);},true);
 document.addEventListener("submit",function(e){var f=e.target;if(f.dataset.cmsBusy){e.preventDefault();return;}f.dataset.cmsBusy="1";setTimeout(function(){delete f.dataset.cmsBusy;},2500);},true);})();
 </script>
-<script src="branleash-hub.js?v=cms17" defer></script><script src="/cms17.js?v=cms17" defer></script></body>
+<script src="branleash-hub.js?v=cms18" defer></script><script src="/cms17.js?v=cms18" defer></script></body>
 </html>

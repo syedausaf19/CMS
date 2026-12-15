@@ -203,8 +203,8 @@ td{border-color:var(--cms-border)!important}
 <section class="panel"><h2>Handoffs for my business</h2><button type="button" id="load">Load handoffs</button>
 <div id="list"><p><small>Sign in with your Branleash account, then load your handoffs.</small></p></div></section>
 </main>
-<script src="/lang.js?v=cms17"></script>
-<script src="branleash-hub.js?v=cms17"></script>
+<script src="/lang.js?v=cms18"></script>
+<script src="branleash-hub.js?v=cms18"></script>
 <script>
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
@@ -215,4 +215,4 @@ document.querySelectorAll("#list button").forEach(function(b){b.onclick=async fu
 }catch(e){$("list").textContent="⚠ "+e.message;}finally{lb.disabled=false;}}
 $("load").onclick=load;
 </script><script>if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js").catch(function(){});}</script>
-<script src="/cms17.js?v=cms17" defer></script></body></html>
+<script src="/cms17.js?v=cms18" defer></script></body></html>
