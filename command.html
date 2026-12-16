@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><link rel="manifest" href="/manifest.json?v=cmsv19"><link rel="icon" href="/favicon.ico?v=cmsv19" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v19"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v19"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v19">
+<head><link rel="manifest" href="/manifest.json?v=cmsv22"><link rel="icon" href="/favicon.ico?v=cmsv22" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v22"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v22"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v22">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Command Center — Branleash CMS — Branleash CMS by HiFive Matrix. Customers, pipeline, follow-ups, tickets and reports in your own language.">
@@ -9,11 +9,11 @@
   <meta name="theme-color" content="#0a7d4f">
   
 <title>Command Center — Branleash CMS</title>
-<script src="/lang.js?v=cms20"></script>
-<script src="/conn.js?v=cms20"></script>
-<script src="/media.js?v=cms20"></script>
-<script src="/world-channels.js?v=cms20"></script>
-<script src="/cms.js?v=cms20"></script>
+<script src="/lang.js?v=cms22"></script>
+<script src="/conn.js?v=cms22"></script>
+<script src="/media.js?v=cms22"></script>
+<script src="/world-channels.js?v=cms22"></script>
+<script src="/cms.js?v=cms22"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   * { box-sizing: border-box; }
@@ -252,6 +252,18 @@ td{border-color:var(--cms-border)!important}
 [style*="background:#0b2a4a"]{background:var(--cms-sidebar)!important;color:var(--cms-on-sidebar)!important}
 [style*="background:#086a43"],[style*="background:#22a35b"]{background:var(--cms-btn)!important;color:var(--cms-on-btn)!important}
 .soon,.pending{background:var(--cms-soft)!important;color:var(--cms-warn)!important}
+/* v21 white-on-white guard: guide/header/topbar/sidebar/hero + dropdown options */
+html{scroll-behavior:smooth}
+section[id],div[id]{scroll-margin-top:118px}
+select option{background:#ffffff!important;color:#14201a!important}
+.topbar .btn.outline{background:transparent!important;color:var(--cms-on-sidebar)!important;border:2px solid var(--cms-on-sidebar)!important}
+.topbar select,.sidebar select{background:var(--cms-input)!important;color:var(--cms-text)!important}
+.hero .btn.white,.cta .btn.white{background:var(--cms-card)!important;color:var(--cms-heading)!important}
+.sidebar a.active{background:var(--cms-card)!important;color:var(--cms-heading)!important}
+.panel h1,.panel h2,.panel h3,.card h1,.card h2,.card h3{color:var(--cms-heading)!important}
+body.bl-logged-out .sidebar{display:none!important}
+body.bl-logged-out .layout{grid-template-columns:1fr!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <script id="cms17-theme">
 /* CMS v16 shared theme: same key (lm_theme) + dark key (lm_dark) on 100% pages,
@@ -381,7 +393,7 @@ td{border-color:var(--cms-border)!important}
         <option value="ja">日本語</option>
       </select>
     </div>
-    <p class="meta">Business, On Your Command. <a href="/guide.html#guide-muse" style="font-weight:bold;">🤖 How to use Muse — step-by-step guide</a></p>
+    <p class="meta">Business, On Your Command. <a href="/guide.html#guide-muse" style="font-weight:bold;">🤖 How to use Branleash AI — step-by-step guide</a></p>
     <p class="meta"><b>Command with your own AI:</b></p>
     <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start;margin:12px 0;"><a href="/integrations.html" title="ChatGPT" style="text-align:center;text-decoration:none;color:var(--cms-muted);font-size:12px;font-weight:bold;"><img src="https://www.google.com/s2/favicons?domain=chatgpt.com&sz=128" alt="ChatGPT" width="40" height="40" style="border-radius:10px;display:block;margin:0 auto 4px;">ChatGPT</a><a href="/integrations.html" title="Gemini" style="text-align:center;text-decoration:none;color:var(--cms-muted);font-size:12px;font-weight:bold;"><img src="https://www.google.com/s2/favicons?domain=gemini.google.com&sz=128" alt="Gemini" width="40" height="40" style="border-radius:10px;display:block;margin:0 auto 4px;">Gemini</a><a href="/integrations.html" title="Claude" style="text-align:center;text-decoration:none;color:var(--cms-muted);font-size:12px;font-weight:bold;"><img src="https://www.google.com/s2/favicons?domain=claude.ai&sz=128" alt="Claude" width="40" height="40" style="border-radius:10px;display:block;margin:0 auto 4px;">Claude</a><a href="/integrations.html" title="DeepSeek" style="text-align:center;text-decoration:none;color:var(--cms-muted);font-size:12px;font-weight:bold;"><img src="https://www.google.com/s2/favicons?domain=deepseek.com&sz=128" alt="DeepSeek" width="40" height="40" style="border-radius:10px;display:block;margin:0 auto 4px;">DeepSeek</a><a href="/integrations.html" title="Grok" style="text-align:center;text-decoration:none;color:var(--cms-muted);font-size:12px;font-weight:bold;"><img src="https://www.google.com/s2/favicons?domain=grok.com&sz=128" alt="Grok" width="40" height="40" style="border-radius:10px;display:block;margin:0 auto 4px;">Grok</a><a href="/integrations.html" title="Perplexity" style="text-align:center;text-decoration:none;color:var(--cms-muted);font-size:12px;font-weight:bold;"><img src="https://www.google.com/s2/favicons?domain=perplexity.ai&sz=128" alt="Perplexity" width="40" height="40" style="border-radius:10px;display:block;margin:0 auto 4px;">Perplexity</a></div>
     <p class="meta">Give one command. Ask a question and get only that answer — or say &lsquo;plan&rsquo; and your AI analysis, budget recommendation and campaign plan are prepared for your approval. Nothing is sent and no money is spent without your approval.</p>
@@ -962,10 +974,10 @@ async function runCommand(){
       document.getElementById("planModal").classList.add("open");
       cmdSay("✅ Plan ready — please review and approve.");
     } else {
-      cmdSay("AI is not connected yet. Owner: deploy the ai-draft function and set the Groq key in Supabase secrets.");
+      cmdSay("Branleash AI is not connected yet — please try again in a moment, or connect your own AI in Integrations.");
     }
   } catch(e) {
-    cmdSay("AI is not connected yet. Owner: deploy the ai-draft function and set the Groq key in Supabase secrets.");
+    cmdSay("Branleash AI is not connected yet — please try again in a moment, or connect your own AI in Integrations.");
   }
   btn.disabled = false;
 }
@@ -1165,7 +1177,7 @@ loadContactsFit();
   } catch(e) {}
 })();
 </script>
-<script src="/support.js?v=cms20"></script>
+<script src="/support.js?v=cms22"></script>
 <script>/* CMS v12 double-submit guard: one tap = one action on mutating buttons. */
 (function(){var FNS=/^(?:CMS4\.(?:addCustomer|delCustomer|addNote|toggleOptin|addDeal|moveDeal|delDeal|addSegment|delSegment|approveSegment|decide|addForm|addField|delForm|submitForm|addRule|toggleRule|delRule|runRule|addTask|doneTask|snoozeTask|delTask|addTicket|cycleTicket|delTicket|addTimeline|addTemplate|delTemplate|importCsv|confirmImport|cancelImport|mergeDuplicates|recalcScores)|confirmOrder|placeOrder|signIn|signUp|saveKyc|submitReview|registerPartner|loginPartner|sendReply|sendSiReply|saveCustomer|createDeal|createTask|addTicket|addForm|addSegment|addRule|addTemplate|addStage|inviteMember|addClient|addContact|saveContact|createSegment|saveTemplate|decidePost|decideAi|deleteMyAccount|addBusiness|generateApiKey|saveAiKey|testAiKey|saveItem|saveMonthlyReport|selectPlan|joinTeam|saveRecovery|verify2FA|importContacts|saveAsCustomerDeal|createTicketFromChat|assignChat|addInternalNote|removeDuplicates|seedSector|applySector|disconnectChannel|disconnectAiProvider|revokeApiKey|changeRole|removeMember|completeTask|missTask|deleteTask|deleteDeal|deleteCustomer|markWon|markLost|saveDealEdit|closeDealWon|moveDeal|toggleRule|deleteRule|deleteTemplate|deleteStage|resolveTicket|addEntry|addRecordNote|aiSummary|submit|saveBio|publishBio)$/;
 document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("button"):null;if(!b||b.disabled)return;
@@ -1175,6 +1187,6 @@ b.dataset.cmsBusy="1";b.disabled=true;b.setAttribute("aria-busy","true");
 setTimeout(function(){delete b.dataset.cmsBusy;b.disabled=false;b.removeAttribute("aria-busy");},2500);},true);
 document.addEventListener("submit",function(e){var f=e.target;if(f.dataset.cmsBusy){e.preventDefault();return;}f.dataset.cmsBusy="1";setTimeout(function(){delete f.dataset.cmsBusy;},2500);},true);})();
 </script>
-<script src="branleash-hub.js?v=cms20" defer></script><script>if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js").catch(function(){});}</script>
-<script src="/cms17.js?v=cms20" defer></script></body>
+<script src="branleash-hub.js?v=cms22" defer></script><script>if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js").catch(function(){});}</script>
+<script src="/cms17.js?v=cms22" defer></script></body>
 </html>

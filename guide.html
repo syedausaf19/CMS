@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><link rel="manifest" href="/manifest.json?v=cmsv19"><link rel="icon" href="/favicon.ico?v=cmsv19" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v19"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v19"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v19">
+<head><link rel="manifest" href="/manifest.json?v=cmsv22"><link rel="icon" href="/favicon.ico?v=cmsv22" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v22"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v22"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v22">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="User Guide — Branleash CMS — Branleash CMS by HiFive Matrix. Customers, pipeline, follow-ups, tickets and reports in your own language.">
@@ -9,11 +9,11 @@
   <meta name="theme-color" content="#0a7d4f">
   
 <title>User Guide — Branleash CMS</title>
-<script src="/lang.js?v=cms20"></script>
-<script src="/conn.js?v=cms20"></script>
-<script src="/media.js?v=cms20"></script>
-<script src="/world-channels.js?v=cms20"></script>
-<script src="/cms.js?v=cms20"></script>
+<script src="/lang.js?v=cms22"></script>
+<script src="/conn.js?v=cms22"></script>
+<script src="/media.js?v=cms22"></script>
+<script src="/world-channels.js?v=cms22"></script>
+<script src="/cms.js?v=cms22"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   * { box-sizing: border-box; }
@@ -205,6 +205,18 @@ td{border-color:var(--cms-border)!important}
 [style*="background:#0b2a4a"]{background:var(--cms-sidebar)!important;color:var(--cms-on-sidebar)!important}
 [style*="background:#086a43"],[style*="background:#22a35b"]{background:var(--cms-btn)!important;color:var(--cms-on-btn)!important}
 .soon,.pending{background:var(--cms-soft)!important;color:var(--cms-warn)!important}
+/* v21 white-on-white guard: guide/header/topbar/sidebar/hero + dropdown options */
+html{scroll-behavior:smooth}
+section[id],div[id]{scroll-margin-top:118px}
+select option{background:#ffffff!important;color:#14201a!important}
+.topbar .btn.outline{background:transparent!important;color:var(--cms-on-sidebar)!important;border:2px solid var(--cms-on-sidebar)!important}
+.topbar select,.sidebar select{background:var(--cms-input)!important;color:var(--cms-text)!important}
+.hero .btn.white,.cta .btn.white{background:var(--cms-card)!important;color:var(--cms-heading)!important}
+.sidebar a.active{background:var(--cms-card)!important;color:var(--cms-heading)!important}
+.panel h1,.panel h2,.panel h3,.card h1,.card h2,.card h3{color:var(--cms-heading)!important}
+body.bl-logged-out .sidebar{display:none!important}
+body.bl-logged-out .layout{grid-template-columns:1fr!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <script id="cms17-theme">
 /* CMS v16 shared theme: same key (lm_theme) + dark key (lm_dark) on 100% pages,
@@ -320,30 +332,30 @@ td{border-color:var(--cms-border)!important}
       <h3 data-i18n="gettingStarted">🚀 Getting Started (5 steps)</h3>
       <div class="step"><div class="stepnum">1</div><p><b>Create your account</b> — Sign up with email, verify your email, then complete your business profile (KYC). One subscription = one business.</p></div>
       <div class="step"><div class="stepnum">2</div><p><b>Choose your package</b> — Monthly or Yearly on the Subscription page. Your 14-day free trial starts at Checkout. No charge during trial.</p></div>
-      <div class="step"><div class="stepnum">3</div><p><b>Recharge your wallet</b> — Messages are paid from your wallet balance (prepaid, like mobile balance). No balance = no campaign. You only pay for messages actually sent.</p></div>
+      <div class="step"><div class="stepnum">3</div><p><b>Add your customers</b> — one by one or import from Excel/CSV. Keep opt-in proof on every record; imported customers start with no opt-in.</p></div>
       <div class="step"><div class="stepnum">4</div><p><b>Add contacts</b> — Add customers one by one or import from Excel/CSV. Tick <b>opt-in</b> only for customers who gave you permission. Messages go ONLY to opt-in contacts.</p></div>
-      <div class="step"><div class="stepnum">5</div><p><b>Create & send a campaign</b> — Write your message in AI Composer, create the campaign, check the <b>calculation screen</b> (contacts × rate = total), confirm, and send. Replies come to your Inbox.</p></div>
+      <div class="step"><div class="stepnum">5</div><p><b>Follow up &amp; close</b> — work the pipeline, clear overdue follow-ups and tickets, and check Reports. Sending a campaign is done from SCMS with calculation + approval, to opted-in customers only.</p></div>
     </div>
 
     <div class="panel">
       <h3 data-i18n="whatEachTab">📱 What each tab does</h3>
-      <details><summary>🏠 Dashboard</summary><p>Your home screen: total contacts, campaigns, messages queued/delivered, quick actions and recent campaigns — everything in one view.</p></details>
-      <details><summary>👥 Customers</summary><p>Add, import (Excel/CSV) and export your customers. Each contact has WhatsApp number, SMS number, email and opt-in status. Only opt-in contacts receive campaigns — this keeps your number safe.</p></details>
+      <details><summary>🏠 Dashboard</summary><p>Your home screen: customers, open deals, overdue follow-ups, open tickets and recent activity — everything in one view.</p></details>
+      <details><summary>👥 Customers</summary><p>Add, import (Excel/CSV) and export your customers. Each contact has WhatsApp number, SMS number, email and opt-in status. Only opted-in customers are ever counted for a campaign in SCMS — consent proof stays on the record.</p></details>
       <details><summary>📣 Campaigns live in SCMS</summary><p>CMS keeps the customer record and consent. Sending WhatsApp, Email or SMS campaigns is done from SCMS after full calculation (opt-in customers × rate, wallet balance, balance after) and your approval. Live sending is Coming Soon until channels are connected — never faked. Bulk DM is never supported.</p></details>
-      <details><summary>✍️ AI Composer</summary><p>Write perfect messages: spelling check in 15 languages, voice-to-text drafting, character counter (SMS parts + Urdu warning), automatic right-to-left alignment for Urdu/Arabic/Persian, image compressor and ready-made draft templates.</p></details>
-      <details><summary>💬 Inbox</summary><p>All your sent messages and customer replies in one place. (Live replies start after your WhatsApp number is connected and verified.)</p></details>
-      <details><summary>📊 Reports</summary><p>See contacts, campaigns, queued/sent/delivered counts, channel breakdown and campaign performance — know exactly what your money achieved.</p></details>
+      <details><summary>🤖 AI Assistant + Templates</summary><p>Branleash AI drafts follow-up messages and summaries on your command; Templates keep ready messages with name preview. Nothing is sent without your approval.</p></details>
+      <details><summary>💬 Inbox</summary><p>Customer conversations on one timeline, with assignment and internal notes. Live replies start after your channel is connected — Coming Soon until then.</p></details>
+      <details><summary>📊 Reports</summary><p>Pipeline forecast by stage, win rate, opt-in count, open tasks and tickets, with CSV export.</p></details>
       <details><summary>⭐ Reviews</summary><p>Rate us 1–5 stars and write a review. After approval, your review appears publicly and helps other businesses trust us.</p></details>
       <details><summary>🛒 Checkout</summary><p>Confirm your subscription order (Monthly/Yearly). Card payments are handled securely by our payment partner — we never store your card number.</p></details>
     </div>
 
     <div class="panel" id="guide-muse">
-      <h3>🤖 Operate CMS with Muse — No API Key Needed</h3>
-      <p><b>Muse</b> is your AI assistant inside CMS. It is <b>included</b> in your package and powered by <b>Branleash AI</b> (Groq / Llama) — <b>no API key, no extra account, no setup</b>. You just command it, and it operates the software for you. Nothing is ever sent or spent without your approval.</p>
-      <h4>How to use Muse — 4 simple steps</h4>
+      <h3>🤖 Operate CMS with Branleash AI — No API Key Needed</h3>
+      <p><b>Branleash AI</b> is your AI assistant inside CMS. It is <b>included</b> with your software — <b>no API key, no extra account, no setup</b>. You just command it, and it operates the software for you. Nothing is ever sent or spent without your approval.</p>
+      <h4>How to use Branleash AI — 4 simple steps</h4>
       <div class="step"><div class="stepnum">1</div><p><b>Open Command Center</b> — from the left menu, click <b>Command Center</b> (second item, under Dashboard).</p></div>
-      <div class="step"><div class="stepnum">2</div><p><b>Type or speak your command</b> — write it in plain words, or press the 🎤 mic button and speak. Say exactly what you want — Muse answers only what you ask.</p></div>
-      <div class="step"><div class="stepnum">3</div><p><b>Review the answer or plan</b> — Muse shows a short, clear answer. If you asked for a plan, it shows the plan with a budget table. Read it, and change it by voice or text if you want.</p></div>
+      <div class="step"><div class="stepnum">2</div><p><b>Type or speak your command</b> — write it in plain words, or press the 🎤 mic button and speak. Say exactly what you want — Branleash AI answers only what you ask.</p></div>
+      <div class="step"><div class="stepnum">3</div><p><b>Review the answer or plan</b> — Branleash AI shows a short, clear answer. If you asked for a plan, it shows the plan with a budget table. Read it, and change it by voice or text if you want.</p></div>
       <div class="step"><div class="stepnum">4</div><p><b>Approve — only then anything happens</b> — press <b>Approve</b> to run the plan. Until you approve, nothing is sent and no money is spent. Press <b>Reject</b> to cancel.</p></div>
       <h4>5 example commands — try these</h4>
       <ul style="line-height:2;">
@@ -355,8 +367,8 @@ td{border-color:var(--cms-border)!important}
       </ul>
       <h4>✅ AIs that need NO key (included, ready to use)</h4>
       <ul style="line-height:1.9;">
-        <li><b>Branleash AI</b> — built-in, works in Command Center, AI Composer and the Support chatbot.</li>
-        <li><b>Muse</b> — included, powered by Branleash AI. Command it from the Command Center — it drafts, plans and runs your work after your approval.</li>
+        <li><b>Branleash AI</b> — built-in, works in Command Center, AI Assistant and the Support chatbot.</li>
+        <li><b>Branleash AI</b> — included with your software. Command it from the Command Center — it drafts, plans and runs your work after your approval.</li>
       </ul>
       <p style="color:var(--cms-muted);">A small AI fee per command/draft applies (shown before you run a command, and set by the owner). No separate AI account or key is needed for these two.</p>
       <h4>🔑 AIs that need YOUR key (one-click in Integrations)</h4>
@@ -380,168 +392,56 @@ td{border-color:var(--cms-border)!important}
     </div>
 
     <div class="panel">
-      <h3 data-i18n="safeRules">🛡️ Safe Sending Rules (Anti-Block)</h3>
+      <h3>🛡️ Consent &amp; Safe Handoff to SCMS</h3>
       <div class="safe">
-        <b>Grow slowly, stay safe:</b><br>
-        • Start with 50–100 messages/day, then grow step by step (250 → 2,000 → more).<br>
-        • Send ONLY to opt-in customers (who gave permission).<br>
-        • Send between 9am–9pm, max 2–4 campaigns per month to the same person.<br>
-        • Use approved templates with clear business name and opt-out option.<br>
-        • If many people block/report, pause immediately — quality rating protects your number.
-      </div>
-      <div class="warn" style="margin-top:10px;">
-        ⚠️ <b>Never</b> blast thousands of messages on day one, never buy personal-number lists, never send without permission — your WhatsApp number can be permanently banned by Meta.
+        <b>CMS keeps the record; SCMS sends.</b><br>
+        • Keep opt-in proof on every customer record — imported customers start with no opt-in.<br>
+        • Only opted-in customers are counted when a segment goes to SCMS.<br>
+        • In SCMS, sending is opt-in only, warmed up slowly, with a daily cap and quality watch — never a blast.<br>
+        • Full calculation and your approval come before any send or spend.
       </div>
     </div>
 
     <div class="panel">
       <h3 data-i18n="faqs">❓ FAQs</h3>
-      <details><summary>How much does it cost?</summary><p>Subscription starts at $49/month (yearly discounted) + per-message charges from your wallet. You see the full calculation BEFORE every campaign — no hidden charges. Prices can be updated by the owner; your dashboard always shows current rates.</p></details>
-      <details><summary>How does the 14-day free trial work?</summary><p>You get limited features for 14 days with a small test-message allowance. Card is required but not charged during trial. Broadcasts are locked until you subscribe.</p></details>
-      <details><summary>Do I use my own WhatsApp number?</summary><p>Yes — each business connects its OWN business number (verified under your business). We strongly advise a separate business number, not your personal number. An API-connected number works through this software's Inbox, not the phone app.</p></details>
-      <details><summary>How long does WhatsApp verification take?</summary><p>Meta business verification usually takes 2–7 days. You submit your business documents to Meta; our software guides you step by step and checks your status automatically.</p></details>
-      <details><summary>What is opt-in and why is it required?</summary><p>Opt-in means the customer agreed to receive your messages (e.g. at your shop, on your website, or by messaging you first). Meta's policy requires it — sending without permission risks a permanent ban.</p></details>
-      <details><summary>Can I pause or cancel anytime?</summary><p>Yes. You have full authority: pause your plan anytime and pay only for the usage you actually used. Wallet balance stays in your account.</p></details>
-      <details><summary>Which languages are supported?</summary><p>15 major languages: English, Urdu, Arabic, Persian, Hindi, Bengali, Spanish, French, Portuguese, Turkish, Indonesian, Mandarin, Russian, German, Japanese — with automatic right-to-left layout where needed.</p></details>
-      <details><summary>Is my customer data safe?</summary><p>Your data is yours. We never sell or use your customers' personal information. Each business sees only its own data. Card details are never stored by us.</p></details>
-      <details><summary>Can I download my contacts?</summary><p>Yes — export your full contact list to Excel anytime from the Contacts page. No lock-in.</p></details>
+      <details><summary>How much does it cost?</summary><p>Base $72/month, Advance $149/month, Pro $199/month (USD, yearly discounted). The final price is shown before payment. Sending campaigns is SCMS, with its own calculation and your approval.</p></details>
+      <details><summary>How does the 14-day free trial work?</summary><p>Limited features for 14 days. Card required, not charged during trial. Paid features stay locked until you subscribe. Trial is given once.</p></details>
+      <details><summary>Does CMS send WhatsApp campaigns?</summary><p>No — CMS keeps the customer record, consent, pipeline and follow-ups. Sending is done from SCMS after full calculation and your approval, to opted-in customers only. Live WhatsApp sending is Coming Soon until Meta business verification and number connection are complete.</p></details>
+      <details><summary>What is opt-in and why is it required?</summary><p>Opt-in means the customer agreed to receive your messages (at your shop, on your website, or by messaging you first). Keep the proof on the record; without it, the customer is never counted for a campaign.</p></details>
+      <details><summary>Can I pause or cancel anytime?</summary><p>Yes. Pause or cancel anytime, and export your customer data before you leave — no lock-in.</p></details>
+      <details><summary>Which languages are supported?</summary><p>15 languages: English, Urdu, Arabic, Persian, Hindi, Bengali, Spanish, French, Portuguese, Turkish, Indonesian, Mandarin, Russian, German, Japanese — with right-to-left layout where needed.</p></details>
+      <details><summary>Is my customer data safe?</summary><p>Your data is yours. We never sell customer personal information or use it to train AI. Each business sees only its own data. Card details are never stored by us.</p></details>
+      <details><summary>Can I download my customers?</summary><p>Yes — export your customer list to CSV anytime from Customers. No lock-in.</p></details>
     </div>
 
     <div class="panel">
-      <h3>🌍 Country-wise Rates — Complete Detail</h3>
-      <p>Every campaign is charged at the <b>destination country</b> rate — the country your customers are in. Pakistan's rate will never apply to America.</p>
-      <h4>How the rate is decided (in order)</h4>
-      <ol style="line-height:1.9;">
-        <li>Choose the <b>destination country</b> when creating the campaign (e.g. 🇵🇰 Pakistan or 🇺🇸 United States).</li>
-        <li>The software picks that country's WhatsApp / SMS / Email rate.</li>
-        <li>If that country has no rate set, the <b>default (Other)</b> rate applies.</li>
-        <li>The calculation screen clearly shows the country and per-message rate — confirm the total, wallet balance and balance after before sending.</li>
-        <li>The wallet deduction happens on the server at that country rate. Customers cannot change the rate.</li>
-      </ol>
-      <h4>Example (rates are set by the owner; this is only to explain)</h4>
-      <div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:14px;">
-        <tr><th style="text-align:left;padding:9px;border-bottom:2px solid var(--cms-soft);">Country</th><th style="padding:9px;border-bottom:2px solid var(--cms-soft);">WhatsApp / msg</th><th style="padding:9px;border-bottom:2px solid var(--cms-soft);">SMS / msg</th><th style="padding:9px;border-bottom:2px solid var(--cms-soft);">Email / msg</th><th style="padding:9px;border-bottom:2px solid var(--cms-soft);">1,000 SMS total</th></tr>
-        <tr><td style="padding:9px;border-bottom:1px solid var(--cms-soft);">🇵🇰 Pakistan</td><td style="text-align:center;border-bottom:1px solid var(--cms-soft);">$0.04</td><td style="text-align:center;border-bottom:1px solid var(--cms-soft);">$0.01</td><td style="text-align:center;border-bottom:1px solid var(--cms-soft);">$0.002</td><td style="text-align:center;border-bottom:1px solid var(--cms-soft);"><b>$10</b></td></tr>
-        <tr><td style="padding:9px;border-bottom:1px solid var(--cms-soft);">🇺🇸 United States</td><td style="text-align:center;border-bottom:1px solid var(--cms-soft);">$0.08</td><td style="text-align:center;border-bottom:1px solid var(--cms-soft);">$0.03</td><td style="text-align:center;border-bottom:1px solid var(--cms-soft);">$0.002</td><td style="text-align:center;border-bottom:1px solid var(--cms-soft);"><b>$30</b></td></tr>
-        <tr><td style="padding:9px;border-bottom:1px solid var(--cms-soft);">🇦🇪 UAE</td><td style="text-align:center;border-bottom:1px solid var(--cms-soft);">$0.06</td><td style="text-align:center;border-bottom:1px solid var(--cms-soft);">$0.025</td><td style="text-align:center;border-bottom:1px solid var(--cms-soft);">$0.002</td><td style="text-align:center;border-bottom:1px solid var(--cms-soft);"><b>$25</b></td></tr>
-        <tr><td style="padding:9px;">🌍 Other / Default</td><td style="text-align:center;">$0.06</td><td style="text-align:center;">$0.01</td><td style="text-align:center;">$0.002</td><td style="text-align:center;"><b>$10</b></td></tr>
-      </table></div>
-      <h4>Country rules to remember</h4>
+      <h3>⭐ CMS Features — Complete Guide</h3>
       <ul style="line-height:1.9;">
-        <li><b>WhatsApp:</b> send only to opt-in customers. Meta's policy is the same in every country — after the 24-hour customer-service window, only approved templates can be sent. Warm up a new number: few messages on day one, increase gradually, watch the quality rating.</li>
-        <li><b>SMS:</b> sender ID / mask registration differs by country (PTA in Pakistan, registration in UAE/Saudi, DLT in India). Without registration, SMS may be blocked in some countries — confirm your country's rule before a campaign.</li>
-        <li><b>Email:</b> every country has anti-spam law (CAN-SPAM in the US, GDPR in Europe). Always include an unsubscribe link and your business address.</li>
-        <li><b>Timing:</b> send according to the destination country's time — night messages look like spam and raise block risk. The Campaigns page also gives a Smart Timing tip.</li>
-        <li><b>Language:</b> choose your software language (15 languages, with RTL for Urdu/Arabic/Persian); write the campaign message in the destination country's language.</li>
-        <li><b>Number format:</b> always save contacts with country code (e.g. +92, +1, +971) for correct country rates and delivery.</li>
+        <li><b>Customers:</b> one record per customer — phone, WhatsApp, email, city, tags, source, consent proof, deals, tasks, tickets and timeline.</li>
+        <li><b>Pipeline:</b> drag deals New to Won, probability, weighted forecast, expected close date.</li>
+        <li><b>Follow-ups:</b> overdue, today and next-7-days tasks with snooze.</li>
+        <li><b>Tickets:</b> priority, reply-by date, missed-SLA warning.</li>
+        <li><b>Segments + lead scoring:</b> explainable score with reasons; opted-in customers only counted for sending.</li>
+        <li><b>Forms, sources, import:</b> opt-in tick, consented/uploaded/public sources kept separate, import preview before confirm.</li>
+        <li><b>Templates + inbox record:</b> ready messages with name preview; every conversation on the customer timeline. Live sending: Coming Soon.</li>
+        <li><b>Reports:</b> forecast by stage, win rate, opt-in count, open tasks/tickets, CSV export.</li>
+        <li><b>Team:</b> unlimited team users, Manager / Agent / Viewer roles on every plan.</li>
+        <li><b>Bio Links + E-Sign:</b> your public links page, and simple signed records saved on your device.</li>
       </ul>
-    </div>
-
-    <div class="panel">
-      <h3>⭐ All Features — Complete Guide</h3>
-      <h4>📣 Marketing</h4>
-      <ul style="line-height:1.9;">
-        <li><b>Dashboard:</b> wallet, counts, quick actions, setup checklist, trial/free banners, My Businesses switcher.</li>
-        <li><b>Contacts:</b> add, Excel/CSV import, free data cleaning (duplicate/invalid removal), opt-in, tags, city, segments, export.</li>
-        <li><b>Campaigns:</b> WhatsApp/Email/SMS + 10 social channels, destination country rate, segment filter, personalisation {name} {city} {phone} {business}, schedule, pause/resume, no-repeat protection, full calculation before sending, AI Setup Wizard, Smart Timing.</li>
-        <li><b>AI Composer:</b> 15 languages + RTL, spell check, voice typing, image compressor, ready + saved templates, character/SMS-part counter.</li>
-        <li><b>Inbox:</b> 3-panel chat, reply, voice reply. <b>Reports:</b> spend, replies, cost per reply, ROI, channel breakdown, monthly report email toggle.</li>
-        <li><b>Channels:</b> separate dashboards for 13 channels — WhatsApp, Email, SMS, Facebook, Instagram, TikTok, LinkedIn, X, YouTube, Pinterest, Threads, Telegram, Snapchat.</li>
-      </ul>
-      <h4>📱 Social Planner &amp; Manager</h4>
-      <ul style="line-height:1.9;">
-        <li><b>Planner:</b> accounts for 10 platforms, Post/Reel/Story/Video, click the calendar to post, photo/video upload, caption + hashtags + voice, bio links, media library.</li>
-        <li><b>Approvals:</b> the owner approves team posts. <b>Social Inbox:</b> comments/DMs in one place (bulk DM is never offered — it is against policy).</li>
-        <li><b>Post results:</b> Views, Likes, Comments, Shares, Reach, Engagement, Best Post, AI analysis.</li>
-      </ul>
-      <h4>🛒 Services, Packages &amp; Payment</h4>
-      <ul style="line-height:1.9;">
-        <li><b>Bundles:</b> Base / Advance / Pro — compare table on the Subscription page, Most Popular badge, old price crossed out, countdown offers.</li>
-        <li><b>Single services:</b> build your own custom bundle, choose monthly/yearly, add to cart and pay — the service stays active for that period.</li>
-        <li><b>Free Forever:</b> data cleaning, 14-day trial, guide, support AI + FAQs, partner program, 15 languages.</li>
-        <li><b>Wallet:</b> prepaid — recharge first, then campaign; full calculation before sending; low-balance warning; auto-recharge setting.</li>
-        <li><b>Promo codes:</b> apply a code in the cart; some codes are only for a specific segment (owner/agency/partner).</li>
-        <li><b>Invoice:</b> download every order invoice from My Orders. <b>Refund:</b> unused money returned within 1 week with invoice; used services are non-refundable (see Terms page).</li>
-        <li><b>Referral Points:</b> send your referral link from the Dashboard. When a business you referred takes a subscription, you earn points (shown on your Dashboard with referred/subscribed counts). Points keep adding up and work as a discount on your yearly subscription — choose <b>Use my referral points</b> in the cart.</li>
-      </ul>
-      <h4>👥 Team, Agency &amp; Partner</h4>
-      <ul style="line-height:1.9;">
-        <li><b>Team:</b> invite employees (Owner/Manager/Agent/Viewer), unlimited team users included, join link.</li>
-        <li><b>Agency:</b> create separate client accounts, each with its own workspace, per-client charge, one-click switch into a client account.</li>
-        <li><b>Multiple businesses:</b> one owner can run up to 5 businesses, each with completely separate data/wallet/team.</li>
-        <li><b>Referral Partner:</b> sell the software from your own website, earn commission, partner dashboard + CSV.</li>
-      </ul>
-      <h4>🔐 Account &amp; Security</h4>
-      <ul style="line-height:1.9;">
-        <li><b>Login:</b> email/password or Google — Continue with Google takes you straight into your account. Forgot password, Remember Me, email verification.</li>
-        <li><b>Recovery email:</b> add a second email in Dashboard → Account &amp; Security — verification codes and password recovery will also arrive there.</li>
-        <li><b>2FA:</b> extra security with an authenticator app. <b>Login history</b> and <b>log out of all devices</b> are in the same panel.</li>
-        <li><b>Notification preferences, dark mode, download your data, delete account</b> — all in the Dashboard Account panel.</li>
-        <li><b>Ctrl+K</b> finds any tab instantly. On mobile the sidebar becomes a top scroll strip; you can also install the app (Install App button).</li>
-      </ul>
-      <h4>🤖 AI &amp; Support</h4>
-      <ul style="line-height:1.9;">
-        <li><b>Support AI (💬 button):</b> on every page, answers in 15 languages, voice questions and spoken answers too.</li>
-        <li><b>FAQs</b> page with category-wise questions and search.</li>
-        <li><b>Complaint Center:</b> create a ticket from the Guide page; our support team replies to your ticket.</li>
-        <li><b>Connect Your AI:</b> connect ChatGPT/Claude/Gemini/Z.ai in the Integrations tab and manage your account with AI (Pro feature, active in the connection phase). Sending/spending always needs your approval.</li>
-        <li><b>Service Status:</b> live status of every service on status.html. <b>Terms:</b> terms.html.</li>
-      </ul>
-    </div>
-
-    <div class="panel">
-      <h3>📱 Number &amp; Masking — Complete Guide (WhatsApp + SMS)</h3>
-      <h4>💰 How rates are built (markup model)</h4>
-      <ul style="line-height:1.9;">
-        <li>Real charges are <b>Meta (WhatsApp)</b> and <b>SMS aggregator</b> rates, different for every country.</li>
-        <li>These rates <b>update over time</b> — when Meta/aggregator changes a price, the software rate updates too (auto-update after connection).</li>
-        <li>The owner only sets a <b>markup % (profit)</b>. Customer rate = real cost + markup. Example: real SMS cost $0.01, markup 30% → customer rate $0.013.</li>
-        <li>The customer always sees the final rate and total in the calculation before sending — no hidden charges. A rate change applies from the next campaign, never to a previous one.</li>
-      </ul>
-      <h4>🟢 How you get a WhatsApp number</h4>
-      <ol style="line-height:1.9;">
-        <li><b>Your own business number:</b> WhatsApp campaigns need a <b>separate dedicated number</b> connected to the Meta Cloud API. That number then cannot be used in the normal WhatsApp app — all chats arrive in the software Inbox.</li>
-        <li><b>Where the number comes from:</b> (a) a new SIM number, (b) an old business landline/mobile not registered on the WhatsApp app, or (c) a virtual number from us (available in the connection phase). The number stays in your business's name.</li>
-        <li><b>Setup steps:</b> Meta Business account → business verification (documents, can take 2–7 days) → add number + OTP verify → <b>display name</b> approval (the business name customers see) → connect to the software. Our team guides you; you only provide documents and the OTP.</li>
-        <li><b>There is no masking on WhatsApp:</b> the sender always shows your number + display name — that is your identity. Hiding the name or using someone else's name is against Meta policy and can get the number banned.</li>
-        <li><b>Green tick (verified badge):</b> Meta gives it to notable/verified businesses, not to everyone — you can apply, with no guarantee.</li>
-        <li><b>Quality rating:</b> if customers block/report, the rating falls and the daily limit drops. Send only to opt-in customers and warm up a new number (few messages first, increase daily).</li>
-        <li><b>24-hour window:</b> when a customer messages you, replies are free for 24 hours; after that only approved template messages can be sent (charged).</li>
-      </ol>
-      <h4>✉️ What SMS masking is and how it works</h4>
-      <ul style="line-height:1.9;">
-        <li><b>Mask / Sender ID:</b> instead of a number, the SMS shows your business name, e.g. <b>"Branleash"</b> or <b>"MYSHOP"</b> (usually up to 11 characters). It looks professional and customers recognise you instantly.</li>
-        <li><b>Mask registration:</b> masks are registered separately in every country — through <b>PTA</b> in Pakistan, the local regulator in UAE/Saudi, the <b>DLT</b> system in India. Documents are required (business registration, authorisation letter) and it can take from a few days to a few weeks depending on the country.</li>
-        <li><b>Process:</b> you choose the mask name → we apply through the aggregator → once approved, the mask activates on your account → SMS goes out under that name. You do not need to go anywhere yourself.</li>
-        <li><b>Mask limit:</b> masked SMS is <b>one-way</b> — customers cannot reply to it. If you need replies, use the number option below, or write your WhatsApp number in the message.</li>
-      </ul>
-      <h4>🔢 SMS without masking (from a number)</h4>
-      <ul style="line-height:1.9;">
-        <li><b>Numeric sender:</b> the SMS comes from a number (long code / virtual number provided by the aggregator). No registration needed, starts immediately.</li>
-        <li><b>Benefit:</b> customers <b>can reply</b> — answers arrive in the software Inbox. Best for two-way conversation, OTP and order confirmation.</li>
-        <li><b>Drawback:</b> customers do not instantly recognise the business from a number; some countries restrict or filter promotional SMS without a mask.</li>
-        <li><b>How you get the number:</b> a virtual number from the aggregator is assigned to your account — no need to buy a SIM separately. A monthly number fee may apply by country and will be told upfront.</li>
-        <li><b>Never bulk SMS from your own SIM:</b> bulk sending from a personal SIM is against network policy and the SIM can be banned — the software does not support it.</li>
-      </ul>
-      <h4>✅ Which option should you choose?</h4>
-      <div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:14px;">
-        <tr><th style="text-align:left;padding:9px;border-bottom:2px solid var(--cms-soft);">Option</th><th style="padding:9px;border-bottom:2px solid var(--cms-soft);">Customer sees</th><th style="padding:9px;border-bottom:2px solid var(--cms-soft);">Reply</th><th style="padding:9px;border-bottom:2px solid var(--cms-soft);">Setup time</th><th style="padding:9px;border-bottom:2px solid var(--cms-soft);">Best for</th></tr>
-        <tr><td style="padding:9px;border-bottom:1px solid var(--cms-soft);"><b>WhatsApp API number</b></td><td style="text-align:center;border-bottom:1px solid var(--cms-soft);">Number + business name</td><td style="text-align:center;border-bottom:1px solid var(--cms-soft);">✅ Yes</td><td style="text-align:center;border-bottom:1px solid var(--cms-soft);">2–7 days (verification)</td><td style="text-align:center;border-bottom:1px solid var(--cms-soft);">Offers, chat, booking</td></tr>
-        <tr><td style="padding:9px;border-bottom:1px solid var(--cms-soft);"><b>SMS Mask (Sender ID)</b></td><td style="text-align:center;border-bottom:1px solid var(--cms-soft);">Business name</td><td style="text-align:center;border-bottom:1px solid var(--cms-soft);">❌ No</td><td style="text-align:center;border-bottom:1px solid var(--cms-soft);">Days–weeks (registration)</td><td style="text-align:center;border-bottom:1px solid var(--cms-soft);">Promotions, alerts</td></tr>
-        <tr><td style="padding:9px;"><b>SMS Number (no mask)</b></td><td style="text-align:center;">Number</td><td style="text-align:center;">✅ Yes</td><td style="text-align:center;">Immediate</td><td style="text-align:center;">OTP, confirmation, two-way</td></tr>
-      </table></div>
-      <p style="color:var(--cms-muted);font-size:13px;">Note: WhatsApp and SMS aggregator connections activate in the software's final connection phase. Until then campaigns queue; sending starts after connection.</p>
+      <p>Sending campaigns is <b>SCMS</b>, content is <b>SCCMS</b>, staff/accounts/stock is <b>BMS</b> — CMS is your customers only, linked to the rest through the Branleash Hub.</p>
     </div>
 
     <div class="panel">
       <h3>🤖 How AI Charges Work</h3>
       <ul style="line-height:1.8;color:var(--cms-text);">
-        <li><b>Your own AI:</b> Analysis and planning by ChatGPT, Claude or your connected AI are at your own AI cost — we do not charge for that analysis.</li>
-        <li><b>Our AI:</b> Per-command and per-draft AI charges are shown first and deducted from your prepaid wallet only after your approval.</li>
-        <li><b>Connect Your AI:</b> Included in the Pro plan — command your whole software from your own AI.</li>
+        <li><b>Your own AI:</b> analysis and planning by your connected AI are at your own AI cost.</li>
+        <li><b>Branleash AI:</b> included with your software. Paid AI work shows the full calculation first and runs only after your approval.</li>
+        <li><b>Connect Your AI:</b> included in the Pro plan — command CMS from your own AI.</li>
       </ul>
-      <p style="color:var(--cms-muted);font-size:13px;">Current AI fees are shown on the Services page and before you run a command. Prices are set by the owner and can change anytime.</p>
+      <p style="color:var(--cms-muted);font-size:13px;">Current AI fees are shown on the Services page and before you run a command.</p>
     </div>
+
+    <div class="panel" id="guideVideosPanel" style="display:none"><h3>🎬 Help Videos</h3><div id="guideVideos"></div></div>
 
     <div class="panel" id="my-folder">
       <h3>📁 My Folder — Your Files, On Your Device</h3>
@@ -557,12 +457,8 @@ td{border-color:var(--cms-border)!important}
         <li>On mobile, browsers cannot keep a folder connected — download a copy instead.</li>
       </ul>
       <p>Your files stay on your device.</p>
-      <p><a href="/integrations.html" data-i18n="nav_integrations">🔌 Integrations</a> • <a href="/tasks.html" data-i18n="page_media">Media Library</a></p>
+      <p><a href="/integrations.html" data-i18n="nav_integrations">🔌 Integrations</a> • <a href="/folder.html">Customer Folder</a></p>
     </div>
-
-    <div class="panel">
-      <h3>🎬 Help Videos</h3>
-      <div id="guideVideos"><p style="color:var(--cms-muted);">Videos coming soon.</p></div>
     </div>
 
     <div class="panel" id="guide-cms">
@@ -584,13 +480,13 @@ td{border-color:var(--cms-border)!important}
       <p>Your Branleash login, language, theme, wallet and integrations work here with zero re-setup.</p>
       <p>WhatsApp sending waits on Meta business verification — CMS never sells it as live before then.</p>
       <p>Connection phase: live WhatsApp sending, real payment and cloud/team sync open after business verification and processor connection — each is labelled Coming Soon until then, never faked.</p>
-      <p>Prices are never hard-coded — the owner sets Base / Advance / Pro prices; the current prices are shown on the Subscription page.</p>
+      <p>Current Base / Advance / Pro prices are shown on the Subscription page, in full before payment.</p>
     </div>
 
     <div class="panel">
       <h3 data-i18n="complaint">📧 Complaint / Support Center</h3>
       <p>Have a problem? Write it here — it opens in the Support chat (💬 button, bottom-right) and our team follows up by email.</p>
-      <input id="compSubject" placeholder="Subject (e.g. Campaign not sending)" data-i18n-ph="ph_subject">
+      <input id="compSubject" placeholder="Subject (e.g. Follow-up task not showing)" data-i18n-ph="ph_subject">
       <textarea id="compText" rows="4" placeholder="Describe your problem..." data-i18n-ph="ph_complaint"></textarea>
       <button type="button" class="mainbtn" onclick="sendComplaint()" data-i18n="sendComplaint">Send Complaint</button>
       <p id="msg"></p>
@@ -626,7 +522,7 @@ function sendComplaint(){
 }
 </script>
 
-<script src="/support.js?v=cms20"></script>
+<script src="/support.js?v=cms22"></script>
 <script>
 // PWA: register service worker + Install App button
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("/sw.js").catch(function(){}); }
@@ -653,8 +549,8 @@ window.addEventListener("appinstalled", function(){ document.querySelectorAll("[
     if (data && data[0] && data[0].value){
       const vids = JSON.parse(data[0].value);
       const entries = Object.entries(vids).filter(([k,v]) => v);
-      if (entries.length) document.getElementById("guideVideos").innerHTML = entries.map(([k,v]) =>
-        '<p style="margin:8px 0;">▶️ <a href="' + v + '" target="_blank" rel="noopener noreferrer"><b>' + k + '</b> — watch video</a></p>').join("");
+      if (entries.length){ document.getElementById("guideVideosPanel").style.display=""; document.getElementById("guideVideos").innerHTML = entries.map(([k,v]) =>
+        '<p style="margin:8px 0;">▶️ <a href="' + v + '" target="_blank" rel="noopener noreferrer"><b>' + k + '</b> — watch video</a></p>').join(""); }
     }
   } catch(e) {}
 })();
@@ -681,14 +577,14 @@ window.sendComplaint = async function(){
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){
       e.preventDefault();
       if (document.getElementById("lmSearch")) return;
-      const tabs = [["Dashboard","dashboard"],["Command Center","command"],["Customers","customers"],["Contact Sources","sources"],["Pipeline","deals"],["Tasks","tasks"],["Timeline","timeline"],["Tickets","tickets"],["Segments","segments"],["Automation","automation"],["Customer Folder","folder"],["AI Assistant","assistant"],["Inbox","inbox"],["Templates","templates"],["Approvals","approvals"],["Lead Forms","forms"],["Reports","reports"],["Reviews","reviews"],["Services","services"],["Subscription","subscription"],["Checkout","checkout"],["Team","team"],["Agency","agency"],["Integrations","integrations"],["User Guide","guide"],["FAQs","faq"],["Cart","cart"]];
+      const tabs = [["Dashboard","dashboard"],["Command Center","command"],["Customers","customers"],["Contact Sources","sources"],["Pipeline","deals"],["Tasks","tasks"],["Timeline","timeline"],["Tickets","tickets"],["Segments","segments"],["Automation","automation"],["Customer Folder","folder"],["AI Assistant","assistant"],["Inbox","inbox"],["Templates","templates"],["Approvals","approvals"],["Lead Forms","forms"],["Reports","reports"],["Reviews","reviews"],["Services","services"],["Subscription","subscription"],["Checkout","checkout"],["Team","team"],["Agency","agency"],["Integrations","integrations"],["User Guide","guide"],["FAQs","faq"],["Cart","cart"],["Bio Links","bio"],["E-Sign","esign"]];
       const ov = document.createElement("div"); ov.id = "lmSearch";
       ov.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10000;display:flex;align-items:flex-start;justify-content:center;padding:60px 16px";
-      ov.innerHTML = '<div style="background:var(--cms-card);border-radius:14px;max-width:480px;width:100%;padding:16px;color:var(--cms-text)"><input id="lmSearchIn" placeholder="🔍 Tab ya feature dhundein..." style="width:100%;padding:12px;border:1px solid var(--cms-border);border-radius:10px;font-size:16px"><div id="lmSearchList" style="margin-top:10px;max-height:320px;overflow:auto"></div></div>';
+      ov.innerHTML = '<div style="background:var(--cms-card);border-radius:14px;max-width:480px;width:100%;padding:16px;color:var(--cms-text)"><input id="lmSearchIn" placeholder="🔍 Search a tab or feature..." style="width:100%;padding:12px;border:1px solid var(--cms-border);border-radius:10px;font-size:16px"><div id="lmSearchList" style="margin-top:10px;max-height:320px;overflow:auto"></div></div>';
       document.body.appendChild(ov);
       const render = q => {
         document.getElementById("lmSearchList").innerHTML = tabs.filter(t => t[0].toLowerCase().includes(q.toLowerCase()))
-          .map(t => '<a href="/' + t[1] + '.html" style="display:block;padding:11px 12px;border-radius:8px;color:var(--cms-text);text-decoration:none;font-weight:600">' + t[0] + '</a>').join("") || '<p style="color:var(--cms-muted);padding:10px">Kuch nahi mila.</p>';
+          .map(t => '<a href="/' + t[1] + '.html" style="display:block;padding:11px 12px;border-radius:8px;color:var(--cms-text);text-decoration:none;font-weight:600">' + t[0] + '</a>').join("") || '<p style="color:var(--cms-muted);padding:10px">Nothing found.</p>';
       };
       render("");
       const inp = document.getElementById("lmSearchIn"); inp.focus();
@@ -751,7 +647,7 @@ window.sendComplaint = async function(){
 (function(){
   var btn = document.createElement("button");
   btn.textContent = "🤖 Translate this guide with AI";
-  btn.style.cssText = "position:fixed;bottom:90px;right:18px;z-index:9998;background:#0a7d4f;color:#fff;border:none;padding:12px 16px;border-radius:24px;cursor:pointer;font-weight:bold;box-shadow:0 4px 14px rgba(0,0,0,.25);";
+  btn.style.cssText = "position:fixed;bottom:142px;right:14px;z-index:9998;background:#0a7d4f;color:#fff;border:none;padding:12px 16px;border-radius:24px;cursor:pointer;font-weight:bold;box-shadow:0 4px 14px rgba(0,0,0,.25);";
   btn.onclick = async function(){
     var lang = localStorage.getItem("lang") || "en";
     if (lang === "en") { alert("Guide is already in English. Select another language first."); return; }
@@ -807,5 +703,5 @@ document.addEventListener("submit",function(e){var f=e.target;if(f.dataset.cmsBu
 <p>Segments: tap <b>Full calculation</b> first, check the total, then approve. Approval without a calculation is blocked.</p>
 <p>Live WhatsApp/Email sending stays <b>Coming Soon</b> until connected — opt-in only, full calculation + your approval before any send or spend. Bulk DM is never supported.</p>
 </section>
-<script src="branleash-hub.js?v=cms20" defer></script><section style="max-width:900px;margin:24px auto;padding:20px;background:var(--cms-card);border:2px solid var(--cms-primary);border-radius:14px"><h2>🪪 Licence, White-Label &amp; Social Customers</h2><p>Sidebar → <b>Licence &amp; White-Label</b>: Direct Single / Branleash Pack / Agency White-Label, unique licence ID, Trial/Active/Expired/Locked, trial once, unlimited team, owner-set prices, calculation + approval before test-mode checkout. White-label brand, initials, colour, hide-Branleash toggle, live preview and client switcher; custom domain/email Coming Soon. Customers → Social Leads queue with consent proof and 24-hour window; bulk DM prohibited. Forms shareable link, automation templates, saved views, report presets, backup JSON and sync status are on their pages.</p><p><a href="/licence.html">Open Licence &amp; White-Label Centre</a></p></section><script src="/cms17.js?v=cms20" defer></script></body>
+<script src="branleash-hub.js?v=cms22" defer></script><section style="max-width:900px;margin:24px auto;padding:20px;background:var(--cms-card);border:2px solid var(--cms-primary);border-radius:14px"><h2>🪪 Licence, White-Label &amp; Social Customers</h2><p>Sidebar → <b>Licence &amp; White-Label</b>: Direct Single / Branleash Pack / Agency White-Label, unique licence ID, Trial/Active/Expired/Locked, trial once, unlimited team, owner-set prices, calculation + approval before checkout. White-label brand, initials, colour, hide-Branleash toggle, live preview and client switcher; custom domain/email Coming Soon. Customers → Social Leads queue with consent proof and 24-hour window; bulk DM prohibited. Forms shareable link, automation templates, saved views, report presets, backup JSON and sync status are on their pages.</p><p><a href="/licence.html">Open Licence &amp; White-Label Centre</a></p></section><script src="/cms17.js?v=cms22" defer></script></body>
 </html>

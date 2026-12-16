@@ -52,7 +52,7 @@ window.BranleashHub.send=async function(toApp,title,detail,kind){
  if(!bid) throw new Error("Sign in first (same Branleash account), then send.");
  var row={business_id:bid,from_app:curApp(),to_app:toApp,title:title,detail:detail||"",kind:kind||"handoff",status:"waiting"};
  var r=await sb.from("branleash_handoffs").insert(row).select().single();
- if(r.error) throw new Error(r.error.message+" — run branleash-link-subscription-v1.sql in Supabase once.");
+ if(r.error) throw new Error("Handoff could not be sent yet — please try again in a moment.");
  return r.data;
 };
 window.BranleashHub.inbox=async function(){
@@ -115,7 +115,7 @@ function subscriptionState(){
  })();
  _subPromise=Promise.race([work,new Promise(function(_,rej){setTimeout(function(){rej(new Error("subscription check timed out"));},8000);})])
   .catch(function(e){
-    console.warn("[Branleash] Subscription check unavailable — leaving softwares open (fail-open). Run branleash-link-subscription-v1.sql once in Supabase SQL Editor.",e);
+    console.warn("[Branleash] Subscription check unavailable — leaving softwares open (fail-open).",e);
     return{ok:false,signedIn:false,owner:false,business:null,rows:[],subscribed:allApps(true),legacy:false,noBusiness:false,error:String((e&&e.message)||e)};
   });
  return _subPromise;
@@ -141,7 +141,7 @@ function applyGating(state){
  });
  var note=document.getElementById("bhGateNote");
  if(note){
-  if(!state.ok)note.textContent="Subscription check is not connected yet, so nothing is locked. Owner: run branleash-link-subscription-v1.sql once in Supabase.";
+  if(!state.ok)note.textContent="Sign in with your Branleash account to see your softwares. Only the software in your subscription opens; the rest show Locked with Subscribe.";
   else if(state.owner)note.textContent="Owner account — all five softwares are open for you.";
   else if(!state.signedIn)note.textContent="Sign in with your Branleash account to see your softwares. Only the software in your subscription opens; the rest show Locked with Subscribe.";
   else if(state.legacy)note.textContent="Your existing SCMS subscription is recognised. Every other software needs its own subscription — tap Subscribe on its Locked card.";
@@ -154,7 +154,7 @@ function showLockOverlay(){
  var o=document.createElement("div"); o.id="bhLock"; o.setAttribute("role","dialog"); o.setAttribute("aria-modal","true");
  o.setAttribute("aria-label",cur+" subscription needed");
  o.style.cssText="position:fixed;inset:0;z-index:100000;background:rgba(10,30,20,.72);display:flex;align-items:center;justify-content:center;padding:18px;font:15px system-ui";
- o.innerHTML='<div style="background:#fff;color:#14201a;max-width:460px;width:100%;border-radius:18px;padding:26px;box-shadow:0 24px 60px rgba(0,0,0,.35);text-align:center">'
+ o.innerHTML='<div style="background:var(--cms-card,#fff);color:var(--cms-text,#14201a);max-width:460px;width:100%;border-radius:18px;padding:26px;box-shadow:0 24px 60px rgba(0,0,0,.35);text-align:center">'
   +'<div style="font-size:42px">🔒</div>'
   +'<h2 style="margin:8px 0">'+cur+' subscription needed</h2>'
   +'<p style="color:#5a6b62;line-height:1.55">This software is not in your subscription yet. Only the software in your subscription opens — subscribe to '+cur+' to open it. Your other subscribed softwares stay open from the Hub.</p>'
@@ -182,16 +182,22 @@ window.BranleashHub.isPublicPage=isPublicPage;
 
 /* Floating one-window switcher on every page */
 function mount(){
+ try{
+  var signedIn=false;
+  for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+   if(/^sb-.*-auth-token$/.test(k||"")){var v=localStorage.getItem(k);if(v&&v.indexOf("access_token")>-1)signedIn=true;}}
+  document.body.classList.toggle("bl-logged-out",!signedIn);
+ }catch(e){}
  if(document.getElementById("bhBtn"))return;
  var cur=curApp();
  var b=document.createElement("button"); b.id="bhBtn"; b.type="button"; b.textContent="⬢ Branleash Hub";
  b.setAttribute("aria-label","Open Branleash Hub — all softwares");
- b.style.cssText="position:fixed;right:14px;bottom:76px;z-index:99998;background:var(--cms-btn,#0a7d4f);color:#fff;border:0;border-radius:999px;padding:11px 16px;font:700 14px system-ui;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer";
- var p=document.createElement("div"); p.id="bhPanel"; p.style.cssText="display:none;position:fixed;right:14px;bottom:126px;z-index:99999;width:min(340px,92vw);background:#fff;color:#14201a;border:1px solid #d8e2dc;border-radius:16px;box-shadow:0 16px 44px rgba(0,0,0,.28);padding:14px;font:14px system-ui";
+ b.style.cssText="position:fixed;right:14px;bottom:86px;z-index:99998;background:var(--cms-btn,#0a7d4f);color:#fff;border:0;border-radius:999px;padding:11px 16px;font:700 14px system-ui;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer";
+ var p=document.createElement("div"); p.id="bhPanel"; p.style.cssText="display:none;position:fixed;right:14px;bottom:198px;z-index:99999;width:min(340px,92vw);max-height:calc(100vh - 220px);overflow:auto;background:var(--cms-card,#fff);color:var(--cms-text,#14201a);border:1px solid #d8e2dc;border-radius:16px;box-shadow:0 16px 44px rgba(0,0,0,.28);padding:14px;font:14px system-ui";
  var html='<div style="font-weight:800;font-size:16px">Branleash — One Window</div><div style="color:#5a6b62;margin:4px 0 10px">One account, same business, all softwares linked. You are in <b>'+cur+'</b>.</div>';
  Object.keys(APPS).forEach(function(k){
    var here=k===cur;
-   html+='<a data-bh-app="'+k+'" href="'+(here?"/hub.html":appUrl(k)+"/hub.html")+'" '+(here?'':'target="_blank" rel="noopener"')+' style="display:flex;justify-content:space-between;gap:8px;padding:10px 12px;margin:6px 0;border:1px solid '+(here?'var(--cms-btn,#0a7d4f)':'#e2eae5')+';border-radius:12px;text-decoration:none;color:#14201a;background:'+(here?'#eaf6f0':'#fff')+'"><span><b>'+k+'</b><br><small style="color:#5a6b62">'+APPS[k].name.split("—")[1]+'</small></span><span data-bh-state>'+(here?'● Here':'Open ↗')+'</span></a>';
+   html+='<a data-bh-app="'+k+'" href="'+(here?"/hub.html":appUrl(k)+"/hub.html")+'" '+(here?'':'target="_blank" rel="noopener"')+' style="display:flex;justify-content:space-between;gap:8px;padding:10px 12px;margin:6px 0;border:1px solid '+(here?'var(--cms-btn,#0a7d4f)':'#e2eae5')+';border-radius:12px;text-decoration:none;color:var(--cms-text,#14201a);background:'+(here?'var(--cms-soft,#eaf6f0)':'var(--cms-card,#fff)')+'"><span><b>'+k+'</b><br><small style="color:#5a6b62">'+APPS[k].name.split("—")[1]+'</small></span><span data-bh-state>'+(here?'● Here':'Open ↗')+'</span></a>';
  });
  html+='<a href="https://branleash-ai.vercel.app" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:10px;border:2px solid var(--cms-btn,#0a7d4f);color:var(--cms-heading,#0a7d4f);padding:11px;border-radius:12px;text-decoration:none;font-weight:700">Branleash AI — included with your software</a>';
  html+='<a href="/hub.html" style="display:block;text-align:center;margin-top:10px;background:var(--cms-btn,#0a7d4f);color:#fff;padding:11px;border-radius:12px;text-decoration:none;font-weight:700">Data flow &amp; handoffs</a>';
@@ -205,7 +211,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 
 /* New services nav (added): links into sidebar, no duplicate. */
 (function(){function add(){var bar=document.querySelector('.sidebar');if(!bar)return;
-[["esign.html", "\u270d E-Sign"]].forEach(function(l){if(bar.querySelector('a[href="/'+l[0]+'"]'))return;
+[["bio.html", "\ud83d\udd17 Bio Links"],["esign.html", "\u270d E-Sign"]].forEach(function(l){if(bar.querySelector('a[href="/'+l[0]+'"]'))return;
 var a=document.createElement('a');a.href='/'+l[0];a.textContent=l[1];
 var sp=bar.querySelector('.spacer');if(sp)bar.insertBefore(a,sp);else bar.appendChild(a);});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();})();

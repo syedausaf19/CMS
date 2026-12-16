@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><link rel="manifest" href="/manifest.json?v=cmsv19"><link rel="icon" href="/favicon.ico?v=cmsv19" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v19"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v19"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v19">
+<head><link rel="manifest" href="/manifest.json?v=cmsv22"><link rel="icon" href="/favicon.ico?v=cmsv22" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v22"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v22"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v22">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Dashboard — Branleash CMS — Branleash CMS by HiFive Matrix. Customers, pipeline, follow-ups, tickets and reports in your own language.">
@@ -9,11 +9,11 @@
   <meta name="theme-color" content="#0a7d4f">
   
 <title>Dashboard — Branleash CMS</title>
-<script src="/lang.js?v=cms20"></script>
-<script src="/conn.js?v=cms20"></script>
-<script src="/media.js?v=cms20"></script>
-<script src="/world-channels.js?v=cms20"></script>
-<script src="/cms.js?v=cms20"></script>
+<script src="/lang.js?v=cms22"></script>
+<script src="/conn.js?v=cms22"></script>
+<script src="/media.js?v=cms22"></script>
+<script src="/world-channels.js?v=cms22"></script>
+<script src="/cms.js?v=cms22"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   * { box-sizing: border-box; }
@@ -214,6 +214,18 @@ td{border-color:var(--cms-border)!important}
 [style*="background:#0b2a4a"]{background:var(--cms-sidebar)!important;color:var(--cms-on-sidebar)!important}
 [style*="background:#086a43"],[style*="background:#22a35b"]{background:var(--cms-btn)!important;color:var(--cms-on-btn)!important}
 .soon,.pending{background:var(--cms-soft)!important;color:var(--cms-warn)!important}
+/* v21 white-on-white guard: guide/header/topbar/sidebar/hero + dropdown options */
+html{scroll-behavior:smooth}
+section[id],div[id]{scroll-margin-top:118px}
+select option{background:#ffffff!important;color:#14201a!important}
+.topbar .btn.outline{background:transparent!important;color:var(--cms-on-sidebar)!important;border:2px solid var(--cms-on-sidebar)!important}
+.topbar select,.sidebar select{background:var(--cms-input)!important;color:var(--cms-text)!important}
+.hero .btn.white,.cta .btn.white{background:var(--cms-card)!important;color:var(--cms-heading)!important}
+.sidebar a.active{background:var(--cms-card)!important;color:var(--cms-heading)!important}
+.panel h1,.panel h2,.panel h3,.card h1,.card h2,.card h3{color:var(--cms-heading)!important}
+body.bl-logged-out .sidebar{display:none!important}
+body.bl-logged-out .layout{grid-template-columns:1fr!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <script id="cms17-theme">
 /* CMS v16 shared theme: same key (lm_theme) + dark key (lm_dark) on 100% pages,
@@ -778,7 +790,7 @@ async function loadCmsDashboard(){
 })();
 </script>
 
-<script src="/support.js?v=cms20"></script>
+<script src="/support.js?v=cms22"></script>
 <script>
 // PWA: register service worker + Install App button
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("/sw.js").catch(function(){}); }
@@ -879,14 +891,14 @@ renderMyBusinesses();
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){
       e.preventDefault();
       if (document.getElementById("lmSearch")) return;
-      const tabs = [["Dashboard","dashboard"],["Command Center","command"],["Customers","customers"],["Contact Sources","sources"],["Pipeline","deals"],["Tasks","tasks"],["Timeline","timeline"],["Tickets","tickets"],["Segments","segments"],["Automation","automation"],["Customer Folder","folder"],["AI Assistant","assistant"],["Inbox","inbox"],["Templates","templates"],["Approvals","approvals"],["Lead Forms","forms"],["Reports","reports"],["Reviews","reviews"],["Services","services"],["Subscription","subscription"],["Checkout","checkout"],["Team","team"],["Agency","agency"],["Integrations","integrations"],["User Guide","guide"],["FAQs","faq"],["Cart","cart"]];
+      const tabs = [["Dashboard","dashboard"],["Command Center","command"],["Customers","customers"],["Contact Sources","sources"],["Pipeline","deals"],["Tasks","tasks"],["Timeline","timeline"],["Tickets","tickets"],["Segments","segments"],["Automation","automation"],["Customer Folder","folder"],["AI Assistant","assistant"],["Inbox","inbox"],["Templates","templates"],["Approvals","approvals"],["Lead Forms","forms"],["Reports","reports"],["Reviews","reviews"],["Services","services"],["Subscription","subscription"],["Checkout","checkout"],["Team","team"],["Agency","agency"],["Integrations","integrations"],["User Guide","guide"],["FAQs","faq"],["Cart","cart"],["Bio Links","bio"],["E-Sign","esign"]];
       const ov = document.createElement("div"); ov.id = "lmSearch";
       ov.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10000;display:flex;align-items:flex-start;justify-content:center;padding:60px 16px";
-      ov.innerHTML = '<div style="background:var(--cms-card);border-radius:14px;max-width:480px;width:100%;padding:16px;color:var(--cms-text)"><input id="lmSearchIn" placeholder="🔍 Tab ya feature dhundein..." style="width:100%;padding:12px;border:1px solid var(--cms-border);border-radius:10px;font-size:16px"><div id="lmSearchList" style="margin-top:10px;max-height:320px;overflow:auto"></div></div>';
+      ov.innerHTML = '<div style="background:var(--cms-card);border-radius:14px;max-width:480px;width:100%;padding:16px;color:var(--cms-text)"><input id="lmSearchIn" placeholder="🔍 Search a tab or feature..." style="width:100%;padding:12px;border:1px solid var(--cms-border);border-radius:10px;font-size:16px"><div id="lmSearchList" style="margin-top:10px;max-height:320px;overflow:auto"></div></div>';
       document.body.appendChild(ov);
       const render = q => {
         document.getElementById("lmSearchList").innerHTML = tabs.filter(t => t[0].toLowerCase().includes(q.toLowerCase()))
-          .map(t => '<a href="/' + t[1] + '.html" style="display:block;padding:11px 12px;border-radius:8px;color:var(--cms-text);text-decoration:none;font-weight:600">' + t[0] + '</a>').join("") || '<p style="color:var(--cms-muted);padding:10px">Kuch nahi mila.</p>';
+          .map(t => '<a href="/' + t[1] + '.html" style="display:block;padding:11px 12px;border-radius:8px;color:var(--cms-text);text-decoration:none;font-weight:600">' + t[0] + '</a>').join("") || '<p style="color:var(--cms-muted);padding:10px">Nothing found.</p>';
       };
       render("");
       const inp = document.getElementById("lmSearchIn"); inp.focus();
@@ -980,5 +992,5 @@ b.dataset.cmsBusy="1";b.disabled=true;b.setAttribute("aria-busy","true");
 setTimeout(function(){delete b.dataset.cmsBusy;b.disabled=false;b.removeAttribute("aria-busy");},2500);},true);
 document.addEventListener("submit",function(e){var f=e.target;if(f.dataset.cmsBusy){e.preventDefault();return;}f.dataset.cmsBusy="1";setTimeout(function(){delete f.dataset.cmsBusy;},2500);},true);})();
 </script>
-<script src="branleash-hub.js?v=cms20" defer></script><script src="/cms17.js?v=cms20" defer></script></body>
+<script src="branleash-hub.js?v=cms22" defer></script><script src="/cms17.js?v=cms22" defer></script><script src="/cms-top5.js?v=cms22" defer></script></body>
 </html>

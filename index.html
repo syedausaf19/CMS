@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><link rel="manifest" href="/manifest.json?v=cmsv19"><link rel="icon" href="/favicon.ico?v=cmsv19" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v19"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v19"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v19">
+<head><link rel="manifest" href="/manifest.json?v=cmsv22"><link rel="icon" href="/favicon.ico?v=cmsv22" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v22"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v22"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v22">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Branleash CMS — Customer Management | HiFive Matrix — Branleash CMS by HiFive Matrix. Customers, pipeline, follow-ups, tickets and reports in your own language.">
@@ -93,10 +93,10 @@ button:has(>img[src*="s2/favicons"]) img{width:20px!important;height:20px!import
 h1 img[src*="s2/favicons"],h3 img[src*="s2/favicons"],b img[src*="s2/favicons"]{vertical-align:-4px!important}
 label img[src*="s2/favicons"]{vertical-align:-3px!important}
 </style>
-<script src="/conn.js?v=cms20"></script>
-<script src="/media.js?v=cms20"></script>
-<script src="/world-channels.js?v=cms20"></script>
-<script src="/cms.js?v=cms20"></script>
+<script src="/conn.js?v=cms22"></script>
+<script src="/media.js?v=cms22"></script>
+<script src="/world-channels.js?v=cms22"></script>
+<script src="/cms.js?v=cms22"></script>
 <style id="cms13-polish">html,body{overflow-x:hidden}img,video{max-width:100%}button:disabled{opacity:.55;cursor:not-allowed}:focus-visible{outline:3px solid var(--cms-primary);outline-offset:2px}</style>
 <style id="cms13-icon-fix">
 .sidebar a{display:flex!important;align-items:center!important;gap:10px!important}
@@ -205,6 +205,18 @@ td{border-color:var(--cms-border)!important}
 [style*="background:#0b2a4a"]{background:var(--cms-sidebar)!important;color:var(--cms-on-sidebar)!important}
 [style*="background:#086a43"],[style*="background:#22a35b"]{background:var(--cms-btn)!important;color:var(--cms-on-btn)!important}
 .soon,.pending{background:var(--cms-soft)!important;color:var(--cms-warn)!important}
+/* v21 white-on-white guard: guide/header/topbar/sidebar/hero + dropdown options */
+html{scroll-behavior:smooth}
+section[id],div[id]{scroll-margin-top:118px}
+select option{background:#ffffff!important;color:#14201a!important}
+.topbar .btn.outline{background:transparent!important;color:var(--cms-on-sidebar)!important;border:2px solid var(--cms-on-sidebar)!important}
+.topbar select,.sidebar select{background:var(--cms-input)!important;color:var(--cms-text)!important}
+.hero .btn.white,.cta .btn.white{background:var(--cms-card)!important;color:var(--cms-heading)!important}
+.sidebar a.active{background:var(--cms-card)!important;color:var(--cms-heading)!important}
+.panel h1,.panel h2,.panel h3,.card h1,.card h2,.card h3{color:var(--cms-heading)!important}
+body.bl-logged-out .sidebar{display:none!important}
+body.bl-logged-out .layout{grid-template-columns:1fr!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <script id="cms17-theme">
 /* CMS v16 shared theme: same key (lm_theme) + dark key (lm_dark) on 100% pages,
@@ -304,7 +316,7 @@ td{border-color:var(--cms-border)!important}
     <a href="#services">Services</a>
     <a href="#how">How it works</a>
     <a href="#pricing">Pricing</a>
-    <a href="#reviews">Reviews</a>
+    <a href="#reviews" id="reviewsNav" style="display:none">Reviews</a>
     <a href="#faq">FAQ</a>
     <a href="/guide.html">User Guide</a>
   </nav>
@@ -365,41 +377,41 @@ td{border-color:var(--cms-border)!important}
   <div class="steps">
     <div class="step"><div class="stepnum">1</div><b>Sign Up</b><p>Create account & business profile in minutes.</p></div>
     <div class="step"><div class="stepnum">2</div><b>Choose Package</b><p>Monthly or Yearly. 14-day free trial.</p></div>
-    <div class="step"><div class="stepnum">3</div><b>Recharge Wallet</b><p>Prepaid balance — pay only for messages sent.</p></div>
-    <div class="step"><div class="stepnum">4</div><b>Add Customers</b><p>Import from Excel/CSV. Opt-in customers only.</p></div>
+    <div class="step"><div class="stepnum">3</div><b>Add Customers</b><p>Import from Excel/CSV with opt-in proof kept on every record.</p></div>
+    <div class="step"><div class="stepnum">4</div><b>Work the Pipeline</b><p>Deals, follow-up tasks and tickets — nothing slips.</p></div>
     <div class="step"><div class="stepnum">5</div><b>Follow Up &amp; Close</b><p>Follow-ups on time, deals closed, nothing lost.</p></div>
   </div>
 </div>
 
 <div class="section" id="pricing">
   <h2>Simple Pricing</h2>
-  <p class="sub">One clear price. No hidden charges. Message usage paid from wallet.</p>
+  <p class="sub">Three clear plans. No hidden charges. The final price is shown before payment.</p>
   <div class="pricebox">
     <div class="bigprice" id="priceText">$72<span style="font-size:18px;">/month</span></div>
-    <p>Yearly plan available with discount</p>
+    <p><b>Base $72</b> · <b>Advance $149</b> · <b>Pro $199</b> per month (USD). Yearly plan available with discount — final price shown before payment.</p>
     <ul>
-      <li>✅ WhatsApp + Email + SMS campaigns</li>
-      <li>✅ Anti-block safe sending system</li>
-      <li>✅ AI composer (spelling, voice, templates)</li>
-      <li>✅ Contact import/export (Excel/CSV)</li>
-      <li>✅ Smart inbox & full reports</li>
+      <li>✅ Customer 360 + consent (opt-in proof) record</li>
+      <li>✅ Pipeline, weighted forecast & follow-up tasks</li>
+      <li>✅ Tickets + SLA, timeline, reports + CSV</li>
+      <li>✅ Segments + explainable lead scoring (Advance+)</li>
+      <li>✅ Customer import/export (Excel/CSV), duplicate check</li>
       <li>✅ 15 languages with RTL support</li>
+      <li>✅ Unlimited team users on every plan</li>
       <li>✅ One subscription = one business</li>
-      <li>✅ Pause anytime — pay only for usage</li>
     </ul>
     <a class="btn green" href="/subscription.html" style="width:100%;">See Plans & Start Free Trial →</a>
   </div>
 </div>
 
-<div class="section" id="reviews">
+<div class="section" id="reviews" style="display:none">
   <h2>What Businesses Say</h2>
-  <p class="sub">Real reviews from verified customers.</p>
-  <div class="grid" id="reviewGrid"><div class="review">Customer reviews will appear here soon.</div></div>
+  <p class="sub">Approved reviews from our customers.</p>
+  <div class="grid" id="reviewGrid"></div>
 </div>
 
-<div class="section" id="video">
-  <h2>Watch & Learn</h2>
-  <p class="sub">Video tutorial — full setup in minutes.</p>
+<div class="section" id="guide-cta">
+  <h2>Learn Step by Step</h2>
+  <p class="sub">Full setup in plain steps — no video needed.</p>
   <div class="video">
     <div class="play">📖</div>
     <h3>Step-by-Step User Guide</h3>
@@ -411,11 +423,11 @@ td{border-color:var(--cms-border)!important}
 <div class="section" id="faq">
   <h2>Frequently Asked Questions</h2>
   <p class="sub">Quick answers to common questions.</p>
-  <details><summary>How much does it cost?</summary><p>Subscription starts at <span id="faqPrice">$72</span>/month (yearly discounted) + per-message charges from your wallet. You always see the full calculation before sending.</p></details>
+  <details><summary>How much does it cost?</summary><p>Base <span id="faqPrice">$72</span>/month, Advance $149/month, Pro $199/month (yearly discounted). You always see the full calculation before payment. Sending campaigns is SCMS, with its own calculation and your approval.</p></details>
   <details><summary>How does the free trial work?</summary><p>14 days with limited features and a small test-message allowance. Card required, not charged during trial.</p></details>
-  <details><summary>Do I use my own WhatsApp number?</summary><p>Yes — each business connects its own verified business number. We advise a separate business number (not personal).</p></details>
-  <details><summary>Will my number get blocked?</summary><p>Our anti-block system (warm-up, caps, opt-in only, quality watch) is designed to keep your number safe — if you follow the safe-sending rules in the User Guide.</p></details>
-  <details><summary>Can I cancel anytime?</summary><p>Yes. Pause or cancel anytime and pay only for the usage you actually used.</p></details>
+  <details><summary>Does CMS send WhatsApp campaigns?</summary><p>No — CMS keeps the customer record, consent, pipeline and follow-ups. Sending is done from SCMS after full calculation and your approval, to opted-in customers only.</p></details>
+  <details><summary>How is consent kept?</summary><p>Every customer record keeps opt-in status and proof. Imported customers start with no opt-in, and only opted-in customers are ever counted for a campaign in SCMS.</p></details>
+  <details><summary>Can I cancel anytime?</summary><p>Yes. Pause or cancel anytime; your customer data can be exported before you leave.</p></details>
   <details><summary>Is my customer data safe?</summary><p>Your data is yours — never sold, never used by us. Each business sees only its own data. Card details are never stored by us.</p></details>
 </div>
 
@@ -460,6 +472,8 @@ async function loadHome(){
   try {
     const { data: reviews } = await sb.from("reviews").select("*").eq("approved", true).order("created_at", { ascending:false }).limit(6);
     if (reviews && reviews.length > 0){
+      document.getElementById("reviews").style.display = "";
+      var _rn = document.getElementById("reviewsNav"); if (_rn) _rn.style.display = "";
       document.getElementById("reviewGrid").innerHTML = reviews.map(r =>
         '<div class="review"><div class="stars">' + "★".repeat(r.rating||5) + '</div><p>"' + escHtml(r.review_text||"") + '"</p><span style="color:var(--cms-muted);font-size:13px;">Verified customer</span></div>'
       ).join("");
@@ -471,7 +485,7 @@ loadHome();
 if (location.hash.indexOf("access_token") >= 0) { window.location.href = "/login.html" + location.hash; }
 </script>
 
-<script src="/support.js?v=cms20"></script>
+<script src="/support.js?v=cms22"></script>
 <script>
 // PWA: register service worker + Install App button
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("/sw.js").catch(function(){}); }
@@ -499,14 +513,14 @@ window.addEventListener("appinstalled", function(){ document.querySelectorAll("[
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){
       e.preventDefault();
       if (document.getElementById("lmSearch")) return;
-      const tabs = [["Dashboard","dashboard"],["Command Center","command"],["Customers","customers"],["Contact Sources","sources"],["Pipeline","deals"],["Tasks","tasks"],["Timeline","timeline"],["Tickets","tickets"],["Segments","segments"],["Automation","automation"],["Customer Folder","folder"],["AI Assistant","assistant"],["Inbox","inbox"],["Templates","templates"],["Approvals","approvals"],["Lead Forms","forms"],["Reports","reports"],["Reviews","reviews"],["Services","services"],["Subscription","subscription"],["Checkout","checkout"],["Team","team"],["Agency","agency"],["Integrations","integrations"],["User Guide","guide"],["FAQs","faq"],["Cart","cart"]];
+      const tabs = [["Dashboard","dashboard"],["Command Center","command"],["Customers","customers"],["Contact Sources","sources"],["Pipeline","deals"],["Tasks","tasks"],["Timeline","timeline"],["Tickets","tickets"],["Segments","segments"],["Automation","automation"],["Customer Folder","folder"],["AI Assistant","assistant"],["Inbox","inbox"],["Templates","templates"],["Approvals","approvals"],["Lead Forms","forms"],["Reports","reports"],["Reviews","reviews"],["Services","services"],["Subscription","subscription"],["Checkout","checkout"],["Team","team"],["Agency","agency"],["Integrations","integrations"],["User Guide","guide"],["FAQs","faq"],["Cart","cart"],["Bio Links","bio"],["E-Sign","esign"]];
       const ov = document.createElement("div"); ov.id = "lmSearch";
       ov.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10000;display:flex;align-items:flex-start;justify-content:center;padding:60px 16px";
-      ov.innerHTML = '<div style="background:var(--cms-card);border-radius:14px;max-width:480px;width:100%;padding:16px;color:var(--cms-text)"><input id="lmSearchIn" placeholder="🔍 Tab ya feature dhundein..." style="width:100%;padding:12px;border:1px solid var(--cms-border);border-radius:10px;font-size:16px"><div id="lmSearchList" style="margin-top:10px;max-height:320px;overflow:auto"></div></div>';
+      ov.innerHTML = '<div style="background:var(--cms-card);border-radius:14px;max-width:480px;width:100%;padding:16px;color:var(--cms-text)"><input id="lmSearchIn" placeholder="🔍 Search a tab or feature..." style="width:100%;padding:12px;border:1px solid var(--cms-border);border-radius:10px;font-size:16px"><div id="lmSearchList" style="margin-top:10px;max-height:320px;overflow:auto"></div></div>';
       document.body.appendChild(ov);
       const render = q => {
         document.getElementById("lmSearchList").innerHTML = tabs.filter(t => t[0].toLowerCase().includes(q.toLowerCase()))
-          .map(t => '<a href="/' + t[1] + '.html" style="display:block;padding:11px 12px;border-radius:8px;color:var(--cms-text);text-decoration:none;font-weight:600">' + t[0] + '</a>').join("") || '<p style="color:var(--cms-muted);padding:10px">Kuch nahi mila.</p>';
+          .map(t => '<a href="/' + t[1] + '.html" style="display:block;padding:11px 12px;border-radius:8px;color:var(--cms-text);text-decoration:none;font-weight:600">' + t[0] + '</a>').join("") || '<p style="color:var(--cms-muted);padding:10px">Nothing found.</p>';
       };
       render("");
       const inp = document.getElementById("lmSearchIn"); inp.focus();
@@ -565,7 +579,7 @@ window.addEventListener("appinstalled", function(){ document.querySelectorAll("[
   })();
 })();
 </script>
-<script src="lang.js?v=cms20"></script>
+<script src="lang.js?v=cms22"></script>
 <p style="text-align:center;color:var(--cms-muted);font-weight:bold;padding:16px;">Business, On Your Command.</p><script>/* CMS v12 double-submit guard: one tap = one action on mutating buttons. */
 (function(){var FNS=/^(?:CMS4\.(?:addCustomer|delCustomer|addNote|toggleOptin|addDeal|moveDeal|delDeal|addSegment|delSegment|approveSegment|decide|addForm|addField|delForm|submitForm|addRule|toggleRule|delRule|runRule|addTask|doneTask|snoozeTask|delTask|addTicket|cycleTicket|delTicket|addTimeline|addTemplate|delTemplate|importCsv|confirmImport|cancelImport|mergeDuplicates|recalcScores)|confirmOrder|placeOrder|signIn|signUp|saveKyc|submitReview|registerPartner|loginPartner|sendReply|sendSiReply|saveCustomer|createDeal|createTask|addTicket|addForm|addSegment|addRule|addTemplate|addStage|inviteMember|addClient|addContact|saveContact|createSegment|saveTemplate|decidePost|decideAi|deleteMyAccount|addBusiness|generateApiKey|saveAiKey|testAiKey|saveItem|saveMonthlyReport|selectPlan|joinTeam|saveRecovery|verify2FA|importContacts|saveAsCustomerDeal|createTicketFromChat|assignChat|addInternalNote|removeDuplicates|seedSector|applySector|disconnectChannel|disconnectAiProvider|revokeApiKey|changeRole|removeMember|completeTask|missTask|deleteTask|deleteDeal|deleteCustomer|markWon|markLost|saveDealEdit|closeDealWon|moveDeal|toggleRule|deleteRule|deleteTemplate|deleteStage|resolveTicket|addEntry|addRecordNote|aiSummary|submit|saveBio|publishBio)$/;
 document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("button"):null;if(!b||b.disabled)return;
@@ -575,5 +589,5 @@ b.dataset.cmsBusy="1";b.disabled=true;b.setAttribute("aria-busy","true");
 setTimeout(function(){delete b.dataset.cmsBusy;b.disabled=false;b.removeAttribute("aria-busy");},2500);},true);
 document.addEventListener("submit",function(e){var f=e.target;if(f.dataset.cmsBusy){e.preventDefault();return;}f.dataset.cmsBusy="1";setTimeout(function(){delete f.dataset.cmsBusy;},2500);},true);})();
 </script>
-<script src="branleash-hub.js?v=cms20" defer></script><script src="/cms17.js?v=cms20" defer></script></body>
+<script src="branleash-hub.js?v=cms22" defer></script><script src="/cms17.js?v=cms22" defer></script></body>
 </html>

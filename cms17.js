@@ -121,7 +121,7 @@
   /* Ctrl+K global search + shortcuts */
   var PAGES=[["dashboard.html","Dashboard"],["customers.html","Customers"],["deals.html","Deals / Pipeline"],["tasks.html","Tasks"],["tickets.html","Tickets"],
     ["segments.html","Segments"],["automation.html","Automation"],["templates.html","Templates"],["forms.html","Forms"],["reports.html","Reports"],
-    ["licence.html","Licence & White-Label"],["inbox.html","Inbox"],["timeline.html","Timeline"],["guide.html","User Guide"],["hub.html","Branleash Hub"]];
+    ["licence.html","Licence & White-Label"],["inbox.html","Inbox"],["timeline.html","Timeline"],["guide.html","User Guide"],["hub.html","Branleash Hub"],["bio.html","Bio Links"],["esign.html","E-Sign"]];
   var ov=document.createElement("div");ov.id="cms17search";ov.style.cssText="display:none;position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.45);padding:8vh 16px";
   ov.innerHTML='<div role="dialog" aria-label="Search" style="max-width:560px;margin:auto;background:var(--cms-card,#fff);color:var(--cms-text,#111);border-radius:14px;padding:16px">'+
     '<input id="cms17q" type="search" placeholder="'+esc(t.search)+'" style="width:100%;padding:12px" aria-label="Search"><div id="cms17res" style="max-height:50vh;overflow:auto;margin-top:10px"></div>'+

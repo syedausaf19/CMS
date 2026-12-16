@@ -51,7 +51,7 @@ window.renderAiMarkdown = lmRenderAiMarkdown85;
 window.LM_renderMarkdown = lmRenderAiMarkdown85;
 
 window.SUPPORT_KB = [
-  {
+{
     "id": "start",
     "cat": "Getting Started",
     "kw": [
@@ -94,7 +94,7 @@ window.SUPPORT_KB = [
     "q_ja": "ソフトウェアを使い始めるにはどうすればよいですか？",
     "a_ja": "ログインページでサインアップし、メールを確認して、KYC（事業情報）を完了してから、Dashboardを開いてください。User Guideページでは各タブをステップごとに説明しています。 Googleアカウントでもサインインできます。"
   },
-  {
+{
     "id": "login",
     "cat": "Login & Account",
     "kw": [
@@ -136,7 +136,7 @@ window.SUPPORT_KB = [
     "q_ja": "パスワードを忘れました。どうすればよいですか？",
     "a_ja": "ログインページでForgot Passwordをタップしてください。メールでリセットリンクが届きます。開いて新しいパスワードを設定してください。"
   },
-  {
+{
     "id": "verify",
     "cat": "Login & Account",
     "kw": [
@@ -177,7 +177,7 @@ window.SUPPORT_KB = [
     "q_ja": "メール認証はどのように機能しますか？",
     "a_ja": "サインアップ後、確認リンクをメールでお送りします。クリックして確認してください。見つからない場合は迷惑メールを確認してください。リンクからログインページに戻ります。"
   },
-  {
+{
     "id": "kyc",
     "cat": "Login & Account",
     "kw": [
@@ -218,7 +218,7 @@ window.SUPPORT_KB = [
     "q_ja": "KYCとは何ですか？何を入力すればよいですか？",
     "a_ja": "KYCは初回ログイン後の事業プロフィールです。所有者名、事業名、事業種別、国、都市、住所、WhatsApp番号、事業規模、使用したいチャネルを入力します。"
   },
-  {
+{
     "id": "language",
     "cat": "Getting Started",
     "kw": [
@@ -260,7 +260,7 @@ window.SUPPORT_KB = [
     "q_ja": "言語を変更するにはどうすればよいですか？",
     "a_ja": "Dashboardの言語ドロップダウンを使用してください。15 languagesがあります。一度選択すると、Urdu、Arabic、PersianのRTLを含め、すべての場所に適用されます。"
   },
-  {
+{
     "id": "dashboard",
     "cat": "Getting Started",
     "kw": [
@@ -300,7 +300,7 @@ window.SUPPORT_KB = [
     "q_ja": "Dashboardには何がありますか？",
     "a_ja": "ウォレット残高、連絡先総数、キャンペーンとメッセージ、最近のキャンペーン、チームバナー（チームメンバーの場合）、残りのトライアル日数です。クイックアクションからContacts、Campaigns、Inbox、Reportsを開けます。"
   },
-  {
+{
     "id": "contacts_add",
     "cat": "Contacts",
     "kw": [
@@ -339,7 +339,7 @@ window.SUPPORT_KB = [
     "q_ja": "連絡先を追加するにはどうすればよいですか？",
     "a_ja": "Contactsを開き、追加フォームを使用してください。名前、電話、メール、都市、タグを入力します。メッセージの受信に同意した連絡先にのみopt-inをチェックしてください。"
   },
-  {
+{
     "id": "contacts_import",
     "cat": "Contacts",
     "kw": [
@@ -379,7 +379,7 @@ window.SUPPORT_KB = [
     "q_ja": "ExcelやCSVから連絡先をインポートするにはどうすればよいですか？",
     "a_ja": "ContactsページでImportを使い、ExcelまたはCSVファイルをアップロードしてください。ソフトウェアが重複番号と無効な番号をチェックし、保存前にレポートを表示します。"
   },
-  {
+{
     "id": "contacts_clean",
     "cat": "Contacts",
     "kw": [
@@ -420,7 +420,7 @@ window.SUPPORT_KB = [
     "q_ja": "データクリーニングとは何ですか？",
     "a_ja": "データクリーニングは、連絡先の中の重複番号と無効な番号を見つけて削除できる機能です。無料で、キャンペーン送信時に使用可能な連絡先に対してのみ料金がかかります。"
   },
-  {
+{
     "id": "segments",
     "cat": "Contacts",
     "kw": [
@@ -462,169 +462,7 @@ window.SUPPORT_KB = [
     "q_ja": "Segmentsとは何ですか？",
     "a_ja": "Segmentsは、タグまたは都市別に保存された連絡先グループです。ContactsのSegmentsで作成し、キャンペーン作成時に選択すると、そのグループにのみメッセージを送信できます。"
   },
-  {
-    "id": "campaigns_create",
-    "cat": "Campaigns",
-    "kw": [
-      "campaign",
-      "create campaign",
-      "send campaign",
-      "new campaign"
-    ],
-    "q": "How do I create a campaign?",
-    "a": "Open Campaigns, set a name, pick any of the 13 channels, write your message or use a saved template, then schedule. WhatsApp, Email and SMS campaigns queue messages (wallet is charged per message). A social channel creates a free scheduled post in the Planner instead — no wallet charge.",
-    "q_ur": "مہم کیسے بناؤں؟",
-    "a_ur": "Campaigns کھولیں، نام رکھیں، 13 چینلز میں سے کوئی منتخب کریں، پیغام لکھیں یا محفوظ شدہ ٹیمپلیٹ استعمال کریں، پھر شیڈول کریں۔ WhatsApp, Email اور SMS مہمات پیغامات قطار میں لگاتی ہیں (ہر پیغام پر والیٹ چارج)۔ سوشل چینل منتخب کرنے پر Planner میں مفت شیڈول شدہ پوسٹ بنتی ہے — والیٹ چارج نہیں۔",
-    "q_ar": "كيف أنشئ حملة؟",
-    "a_ar": "افتح Campaigns، وحدد اسماً، واختر أي قناة من 13 channels، واكتب رسالتك أو استخدم template محفوظاً، ثم جدولها. حملات WhatsApp وEmail وSMS تضع الرسائل في قائمة الانتظار (تُخصم المحفظة لكل رسالة). اختيار قناة اجتماعية ينشئ منشوراً مجدولاً مجانياً في Planner بدلاً من ذلك — دون خصم من المحفظة.",
-    "q_fa": "چگونه کمپین بسازم؟",
-    "a_fa": "Campaigns را باز کنید، یک نام تعیین کنید، از میان 13 channels هر کانالی را انتخاب کنید، پیام خود را بنویسید یا از template ذخیره‌شده استفاده کنید، سپس زمان‌بندی کنید. کمپین‌های WhatsApp وEmail وSMS پیام‌ها را در صف قرار می‌دهند (کیف پول برای هر پیام شارژ می‌شود). انتخاب کانال اجتماعی به‌جای آن یک پست زمان‌بندی‌شده رایگان در Planner ایجاد می‌کند — بدون شارژ کیف پول.",
-    "q_hi": "मैं अभियान कैसे बनाऊँ?",
-    "a_hi": "Campaigns खोलें, नाम सेट करें, 13 channels में से कोई भी चैनल चुनें, अपना संदेश लिखें या सहेजा हुआ template उपयोग करें, फिर शेड्यूल करें। WhatsApp, Email और SMS अभियान संदेशों को कतार में लगाते हैं (वॉलेट से प्रति संदेश शुल्क लिया जाता है)। सोशल चैनल चुनने पर इसके बजाय Planner में एक मुफ़्त शेड्यूल पोस्ट बनती है — कोई वॉलेट शुल्क नहीं।",
-    "q_bn": "আমি কীভাবে একটি ক্যাম্পেইন তৈরি করব?",
-    "a_bn": "Campaigns খুলুন, একটি নাম সেট করুন, 13 channels থেকে যেকোনো চ্যানেল বেছে নিন, আপনার বার্তা লিখুন বা একটি সংরক্ষিত template ব্যবহার করুন, তারপর সময়সূচী করুন। WhatsApp, Email এবং SMS ক্যাম্পেইন বার্তাগুলিকে সারিতে রাখে (প্রতি বার্তায় ওয়ালেট চার্জ করা হয়)। একটি সামাজিক চ্যানেল বেছে নিলে পরিবর্তে Planner-এ একটি বিনামূল্যের নির্ধারিত পোস্ট তৈরি হয় — কোনো ওয়ালেট চার্জ নেই।",
-    "q_es": "¿Cómo creo una campaña?",
-    "a_es": "Abra Campaigns, ponga un nombre, elija cualquiera de los 13 channels, escriba su mensaje o use un template guardado, y luego prográmela. Las campañas de WhatsApp, Email y SMS ponen los mensajes en cola (la billetera se cobra por mensaje). Elegir un canal social crea en su lugar una publicación programada gratuita en el Planner — sin cargo a la billetera.",
-    "q_fr": "Comment créer une campagne ?",
-    "a_fr": "Ouvrez Campaigns, définissez un nom, choisissez l'un des 13 channels, rédigez votre message ou utilisez un template enregistré, puis programmez-la. Les campagnes WhatsApp, Email et SMS mettent les messages en file d'attente (le portefeuille est débité par message). Choisir un canal social crée à la place une publication programmée gratuite dans le Planner — sans frais de portefeuille.",
-    "q_pt": "Como crio uma campanha?",
-    "a_pt": "Abra Campaigns, defina um nome, escolha qualquer um dos 13 channels, escreva sua mensagem ou use um template salvo e depois agende-a. As campanhas de WhatsApp, Email e SMS colocam as mensagens na fila (a carteira é cobrada por mensagem). Escolher um canal social cria, em vez disso, uma publicação agendada gratuita no Planner — sem cobrança na carteira.",
-    "q_tr": "Kampanya nasıl oluştururum?",
-    "a_tr": "Campaigns'u açın, bir ad belirleyin, 13 channels arasından herhangi birini seçin, mesajınızı yazın veya kaydedilmiş bir template kullanın, ardından zamanlayın. WhatsApp, Email ve SMS kampanyaları mesajları sıraya alır (cüzdan mesaj başına ücretlendirilir). Sosyal kanal seçmek bunun yerine Planner'da ücretsiz zamanlanmış bir gönderi oluşturur — cüzdan ücreti yoktur.",
-    "q_id": "Bagaimana cara membuat kampanye?",
-    "a_id": "Buka Campaigns, atur nama, pilih salah satu dari 13 channels, tulis pesan Anda atau gunakan template tersimpan, lalu jadwalkan. Kampanye WhatsApp, Email, dan SMS mengantrekan pesan (dompet dikenakan biaya per pesan). Memilih saluran sosial justru membuat postingan terjadwal gratis di Planner — tanpa biaya dompet.",
-    "q_zh": "如何创建营销活动？",
-    "a_zh": "打开Campaigns，设置名称，从13 channels中选择任意渠道，撰写消息或使用已保存的template，然后安排发送。WhatsApp、Email和SMS营销活动会将消息排队（钱包按每条消息扣费）。选择社交渠道则会在Planner中创建免费的定时帖子——不收取钱包费用。",
-    "q_ru": "Как создать кампанию?",
-    "a_ru": "Откройте Campaigns, задайте имя, выберите любой из 13 channels, напишите сообщение или используйте сохранённый template, затем запланируйте. Кампании WhatsApp, Email и SMS ставят сообщения в очередь (кошелёк списывается за сообщение). Выбор социального канала создаёт вместо этого бесплатный запланированный пост в Planner — без списания с кошелька.",
-    "q_de": "Wie erstelle ich eine Kampagne?",
-    "a_de": "Öffnen Sie Campaigns, legen Sie einen Namen fest, wählen Sie einen der 13 channels, schreiben Sie Ihre Nachricht oder verwenden Sie ein gespeichertes Template und planen Sie sie dann. WhatsApp-, Email- und SMS-Kampagnen stellen Nachrichten in die Warteschlange (das Wallet wird pro Nachricht belastet). Die Wahl eines sozialen Kanals erstellt stattdessen einen kostenlosen geplanten Beitrag im Planner — ohne Wallet-Gebühr.",
-    "q_ja": "キャンペーンを作成するにはどうすればよいですか？",
-    "a_ja": "Campaignsを開き、名前を設定し、13 channelsから任意のチャネルを選択し、メッセージを書くか保存済みのtemplateを使用してからスケジュールします。WhatsApp、Email、SMSのキャンペーンはメッセージをキューに入れます（ウォレットはメッセージごとに課金されます）。ソーシャルチャネルを選択すると、代わりにPlannerに無料のスケジュール投稿が作成されます。ウォレット課金はありません。"
-  },
-  {
-    "id": "campaigns_cost",
-    "cat": "Campaigns",
-    "kw": [
-      "cost",
-      "price",
-      "calculation",
-      "how much",
-      "charges"
-    ],
-    "q": "How is campaign cost calculated?",
-    "a": "Opt-in contacts × per-message rate for the channel. The calculation box shows total cost, your wallet balance and balance after sending — before you confirm. Your wallet is deducted per message sent.",
-    "q_ur": "مہم کی لاگت کیسے نکلتی ہے؟",
-    "a_ur": "Opt-in رابطے × چینل کی فی پیغام قیمت۔ تصدیق سے پہلے calculation box کل لاگت، والیٹ بیلنس اور بعد کا بیلنس دکھاتا ہے۔ بھیجے گئے ہر پیغام پر والیٹ سے کٹوتی ہوتی ہے۔",
-    "q_ar": "كيف تُحسب تكلفة الحملة؟",
-    "a_ar": "جهات الاتصال التي اختارت الاشتراك × سعر الرسالة الواحدة للقناة. يعرض مربع الحساب التكلفة الإجمالية ورصيد محفظتك والرصيد بعد الإرسال — قبل التأكيد. تُخصم محفظتك لكل رسالة مرسلة.",
-    "q_fa": "هزینه کمپین چگونه محاسبه می‌شود؟",
-    "a_fa": "مخاطبان opt-in × نرخ هر پیام برای کانال. جعبه محاسبه هزینه کل، موجودی کیف پول و موجودی پس از ارسال را پیش از تأیید نشان می‌دهد. کیف پول شما برای هر پیام ارسال‌شده شارژ می‌شود.",
-    "q_hi": "अभियान की लागत कैसे गिनी जाती है?",
-    "a_hi": "Opt-in संपर्क × चैनल के लिए प्रति-संदेश दर। गणना बॉक्स पुष्टि से पहले कुल लागत, आपका वॉलेट बैलेंस और भेजने के बाद का बैलेंस दिखाता है। आपके वॉलेट से प्रति भेजा गया संदेश कटौती होती है।",
-    "q_bn": "ক্যাম্পেইনের খরচ কীভাবে গণনা করা হয়?",
-    "a_bn": "Opt-in যোগাযোগ × চ্যানেলের প্রতি-বার্তার হার। গণনার বাক্সটি নিশ্চিত করার আগে মোট খরচ, আপনার ওয়ালেট ব্যালেন্স এবং পাঠানোর পরের ব্যালেন্স দেখায়। প্রতি পাঠানো বার্তার জন্য আপনার ওয়ালেট থেকে কাটা হয়।",
-    "q_es": "¿Cómo se calcula el costo de la campaña?",
-    "a_es": "Contactos opt-in × tarifa por mensaje del canal. El cuadro de cálculo muestra el costo total, su saldo de billetera y el saldo después del envío — antes de confirmar. Su billetera se descuenta por mensaje enviado.",
-    "q_fr": "Comment le coût de la campagne est-il calculé ?",
-    "a_fr": "Contacts opt-in × tarif par message du canal. La boîte de calcul affiche le coût total, le solde de votre portefeuille et le solde après envoi — avant confirmation. Votre portefeuille est débité par message envoyé.",
-    "q_pt": "Como o custo da campanha é calculado?",
-    "a_pt": "Contatos opt-in × taxa por mensagem do canal. A caixa de cálculo mostra o custo total, o saldo da sua carteira e o saldo após o envio — antes de confirmar. Sua carteira é debitada por mensagem enviada.",
-    "q_tr": "Kampanya maliyeti nasıl hesaplanır?",
-    "a_tr": "Opt-in kişiler × kanal için mesaj başına ücret. Hesaplama kutusu onaylamadan önce toplam maliyeti, cüzdan bakiyenizi ve gönderim sonrası bakiyeyi gösterir. Cüzdanınızdan gönderilen mesaj başına kesinti yapılır.",
-    "q_id": "Bagaimana biaya kampanye dihitung?",
-    "a_id": "Kontak opt-in × tarif per pesan untuk saluran tersebut. Kotak perhitungan menunjukkan total biaya, saldo dompet Anda, dan saldo setelah pengiriman — sebelum Anda mengonfirmasi. Dompet Anda dipotong per pesan yang dikirim.",
-    "q_zh": "营销活动费用如何计算？",
-    "a_zh": "Opt-in联系人 × 该渠道的每条消息费率。计算框会在确认前显示总费用、您的钱包余额和发送后的余额。您的钱包按每条已发送消息扣费。",
-    "q_ru": "Как рассчитывается стоимость кампании?",
-    "a_ru": "Контакты opt-in × тариф за сообщение для канала. Окно расчёта показывает общую стоимость, баланс кошелька и баланс после отправки — до подтверждения. Кошелёк списывается за каждое отправленное сообщение.",
-    "q_de": "Wie werden die Kampagnenkosten berechnet?",
-    "a_de": "Opt-in-Kontakte × Preis pro Nachricht für den Kanal. Das Berechnungsfeld zeigt vor der Bestätigung die Gesamtkosten, Ihr Wallet-Guthaben und das Guthaben nach dem Versand. Ihr Wallet wird pro gesendeter Nachricht belastet.",
-    "q_ja": "キャンペーンの費用はどのように計算されますか？",
-    "a_ja": "Opt-in連絡先 × チャネルのメッセージ単価です。計算ボックスには、確認前に合計費用、ウォレット残高、送信後の残高が表示されます。ウォレットは送信されたメッセージごとに差し引かれます。"
-  },
-  {
-    "id": "campaigns_schedule",
-    "cat": "Campaigns",
-    "kw": [
-      "schedule",
-      "scheduling",
-      "time",
-      "date",
-      "later"
-    ],
-    "q": "How do I schedule a campaign?",
-    "a": "In the campaign form, set the date and time. The campaign will queue and send at that time. You can pause or resume it anytime from the Campaigns page.",
-    "q_ur": "مہم شیڈول کیسے کروں؟",
-    "a_ur": "مہم فارم میں تاریخ اور وقت سیٹ کریں۔ مہم اس وقت قطار میں لگ کر بھیجی جائے گی۔ Campaigns پیج سے کسی بھی وقت pause یا resume کر سکتے ہیں۔",
-    "q_ar": "كيف أجدول حملة؟",
-    "a_ar": "في نموذج الحملة، حدد التاريخ والوقت. ستدخل الحملة قائمة الانتظار وتُرسل في ذلك الوقت. يمكنك إيقافها مؤقتاً أو استئنافها في أي وقت من صفحة Campaigns.",
-    "q_fa": "چگونه کمپین را زمان‌بندی کنم؟",
-    "a_fa": "در فرم کمپین، تاریخ و زمان را تعیین کنید. کمپین در صف قرار می‌گیرد و در آن زمان ارسال می‌شود. می‌توانید هر زمان از صفحه Campaigns آن را متوقف یا ادامه دهید.",
-    "q_hi": "मैं अभियान कैसे शेड्यूल करूँ?",
-    "a_hi": "अभियान फ़ॉर्म में तारीख और समय सेट करें। अभियान कतार में लगेगा और उस समय भेजा जाएगा। आप Campaigns पेज से कभी भी उसे रोक या फिर से शुरू कर सकते हैं।",
-    "q_bn": "আমি কীভাবে একটি ক্যাম্পেইন সময়সূচী করব?",
-    "a_bn": "ক্যাম্পেইন ফর্মে তারিখ ও সময় সেট করুন। ক্যাম্পেইনটি সারিতে যাবে এবং সেই সময়ে পাঠানো হবে। আপনি Campaigns পেজ থেকে যেকোনো সময় এটি থামাতে বা আবার শুরু করতে পারেন।",
-    "q_es": "¿Cómo programo una campaña?",
-    "a_es": "En el formulario de la campaña, fije la fecha y la hora. La campaña entrará en cola y se enviará a esa hora. Puede pausarla o reanudarla cuando quiera desde la página Campaigns.",
-    "q_fr": "Comment programmer une campagne ?",
-    "a_fr": "Dans le formulaire de campagne, définissez la date et l'heure. La campagne sera mise en file d'attente et envoyée à ce moment-là. Vous pouvez la mettre en pause ou la reprendre à tout moment depuis la page Campaigns.",
-    "q_pt": "Como agendo uma campanha?",
-    "a_pt": "No formulário da campanha, defina a data e a hora. A campanha entrará na fila e será enviada nesse horário. Você pode pausá-la ou retomá-la a qualquer momento na página Campaigns.",
-    "q_tr": "Kampanya nasıl zamanlanır?",
-    "a_tr": "Kampanya formunda tarih ve saati belirleyin. Kampanya sıraya girer ve o saatte gönderilir. Campaigns sayfasından istediğiniz zaman duraklatabilir veya devam ettirebilirsiniz.",
-    "q_id": "Bagaimana cara menjadwalkan kampanye?",
-    "a_id": "Di formulir kampanye, atur tanggal dan waktu. Kampanye akan mengantre dan dikirim pada waktu itu. Anda dapat menjeda atau melanjutkannya kapan saja dari halaman Campaigns.",
-    "q_zh": "如何安排营销活动？",
-    "a_zh": "在营销活动表单中设置日期和时间。营销活动将排队并在该时间发送。您可以随时从Campaigns页面暂停或恢复它。",
-    "q_ru": "Как запланировать кампанию?",
-    "a_ru": "В форме кампании задайте дату и время. Кампания встанет в очередь и отправится в это время. Вы можете приостановить или возобновить её в любой момент со страницы Campaigns.",
-    "q_de": "Wie plane ich eine Kampagne?",
-    "a_de": "Legen Sie im Kampagnenformular Datum und Uhrzeit fest. Die Kampagne wird in die Warteschlange gestellt und zu diesem Zeitpunkt gesendet. Sie können sie jederzeit von der Seite Campaigns aus pausieren oder fortsetzen.",
-    "q_ja": "キャンペーンをスケジュールするにはどうすればよいですか？",
-    "a_ja": "キャンペーンフォームで日付と時刻を設定してください。キャンペーンはキューに入り、その時刻に送信されます。Campaignsページからいつでも一時停止または再開できます。"
-  },
-  {
-    "id": "campaigns_pause",
-    "cat": "Campaigns",
-    "kw": [
-      "pause",
-      "resume",
-      "stop",
-      "cancel campaign"
-    ],
-    "q": "Can I pause a campaign?",
-    "a": "Yes. Open Campaigns and tap Pause on a running campaign. Tap Resume to continue. Sent messages are never sent twice — the software skips them.",
-    "q_ur": "کیا مہم pause کر سکتا ہوں؟",
-    "a_ur": "جی ہاں۔ Campaigns کھولیں اور چلتی مہم پر Pause دبائیں۔ Resume سے دوبارہ شروع کریں۔ بھیجے گئے پیغامات دوبارہ نہیں بھیجے جاتے۔",
-    "q_ar": "هل يمكنني إيقاف حملة مؤقتاً؟",
-    "a_ar": "نعم. افتح Campaigns واضغط Pause على الحملة الجارية. اضغط Resume للمتابعة. الرسائل المرسلة لا تُرسل مرتين أبداً — يتخطاها البرنامج.",
-    "q_fa": "آیا می‌توانم کمپین را متوقف کنم؟",
-    "a_fa": "بله. Campaigns را باز کنید و روی Pause در کمپین در حال اجرا بزنید. برای ادامه روی Resume بزنید. پیام‌های ارسال‌شده هرگز دوباره ارسال نمی‌شوند — نرم‌افزار آن‌ها را رد می‌کند.",
-    "q_hi": "क्या मैं अभियान रोक सकता हूँ?",
-    "a_hi": "हाँ। Campaigns खोलें और चल रहे अभियान पर Pause दबाएँ। जारी रखने के लिए Resume दबाएँ। भेजे गए संदेश कभी दोबारा नहीं भेजे जाते — सॉफ़्टवेयर उन्हें छोड़ देता है।",
-    "q_bn": "আমি কি একটি ক্যাম্পেইন থামাতে পারি?",
-    "a_bn": "হ্যাঁ। Campaigns খুলুন এবং চলমান ক্যাম্পেইনে Pause চাপুন। চালিয়ে যেতে Resume চাপুন। পাঠানো বার্তা কখনও দুবার পাঠানো হয় না — সফটওয়্যার সেগুলি এড়িয়ে যায়।",
-    "q_es": "¿Puedo pausar una campaña?",
-    "a_es": "Sí. Abra Campaigns y toque Pause en una campaña en curso. Toque Resume para continuar. Los mensajes enviados nunca se envían dos veces — el software los omite.",
-    "q_fr": "Puis-je mettre une campagne en pause ?",
-    "a_fr": "Oui. Ouvrez Campaigns et appuyez sur Pause sur une campagne en cours. Appuyez sur Resume pour continuer. Les messages envoyés ne sont jamais envoyés deux fois — le logiciel les ignore.",
-    "q_pt": "Posso pausar uma campanha?",
-    "a_pt": "Sim. Abra Campaigns e toque em Pause em uma campanha em andamento. Toque em Resume para continuar. As mensagens enviadas nunca são enviadas duas vezes — o software as ignora.",
-    "q_tr": "Kampanyayı duraklatabilir miyim?",
-    "a_tr": "Evet. Campaigns'u açın ve devam eden bir kampanyada Pause'a dokunun. Devam etmek için Resume'a dokunun. Gönderilen mesajlar asla iki kez gönderilmez — yazılım onları atlar.",
-    "q_id": "Bisakah saya menjeda kampanye?",
-    "a_id": "Ya. Buka Campaigns dan ketuk Pause pada kampanye yang sedang berjalan. Ketuk Resume untuk melanjutkan. Pesan yang terkirim tidak pernah dikirim dua kali — perangkat lunak melewatinya.",
-    "q_zh": "我可以暂停营销活动吗？",
-    "a_zh": "可以。打开Campaigns并点击正在运行的营销活动上的Pause。点击Resume继续。已发送的消息永远不会重复发送——软件会跳过它们。",
-    "q_ru": "Можно ли приостановить кампанию?",
-    "a_ru": "Да. Откройте Campaigns и нажмите Pause на выполняющейся кампании. Нажмите Resume, чтобы продолжить. Отправленные сообщения никогда не отправляются дважды — программа пропускает их.",
-    "q_de": "Kann ich eine Kampagne pausieren?",
-    "a_de": "Ja. Öffnen Sie Campaigns und tippen Sie bei einer laufenden Kampagne auf Pause. Tippen Sie auf Resume, um fortzufahren. Gesendete Nachrichten werden nie zweimal gesendet — die Software überspringt sie.",
-    "q_ja": "キャンペーンを一時停止できますか？",
-    "a_ja": "はい。Campaignsを開き、実行中のキャンペーンでPauseをタップしてください。再開するにはResumeをタップします。送信済みのメッセージが二度送信されることはありません。ソフトウェアがスキップします。"
-  },
-  {
+{
     "id": "wallet",
     "cat": "Wallet & Payments",
     "kw": [
@@ -665,7 +503,7 @@ window.SUPPORT_KB = [
     "q_ja": "ウォレットにチャージするにはどうすればよいですか？",
     "a_ja": "ウォレットはメッセージ利用料の支払いに使います。DashboardまたはSubscriptionページからチャージしてください。Campaignsにはウォレット残高が必要です。残高がないと送信はブロックされます."
   },
-  {
+{
     "id": "trial",
     "cat": "Plans & Billing",
     "kw": [
@@ -705,48 +543,7 @@ window.SUPPORT_KB = [
     "q_ja": "14-dayトライアルはどのように機能しますか？",
     "a_ja": "新しい事業には、機能限定の14-dayトライアルが提供されます。ブロードキャストは5 test messagesを除きロックされています。フル送信を解除するにはサブスクライブしてください。"
   },
-  {
-    "id": "composer",
-    "cat": "Campaigns",
-    "kw": [
-      "composer",
-      "ai composer",
-      "draft",
-      "write",
-      "caption"
-    ],
-    "q": "What is AI Composer?",
-    "a": "AI Composer drafts messages in 15 languages with correct RTL, spell check, voice drafting and an image compressor. It also has ready-made templates and saves drafts.",
-    "q_ur": "AI Composer کیا ہے؟",
-    "a_ur": "AI Composer 15 زبانوں میں پیغامات لکھتا ہے، RTL، سپیل چیک، وائس ڈرافٹنگ اور امیج کمپریسر کے ساتھ۔ تیار شدہ ٹیمپلیٹس اور ڈرافٹ سیو بھی ہے۔",
-    "q_ar": "ما هو AI Composer؟",
-    "a_ar": "AI Composer يصيغ الرسائل بـ 15 languages مع RTL صحيح، وتدقيق إملائي، وصياغة صوتية، وضاغط صور. ويحتوي أيضاً على templates جاهزة ويحفظ المسودات.",
-    "q_fa": "AI Composer چیست؟",
-    "a_fa": "AI Composer پیام‌ها را به 15 languages با RTL صحیح، غلط‌یاب املایی، پیش‌نویس صوتی و فشرده‌ساز تصویر می‌نویسد. همچنین templateهای آماده دارد و پیش‌نویس‌ها را ذخیره می‌کند.",
-    "q_hi": "AI Composer क्या है?",
-    "a_hi": "AI Composer सही RTL के साथ 15 languages में संदेश लिखता है, वर्तनी जाँच, वॉइस ड्राफ्टिंग और इमेज कंप्रेसर के साथ। इसमें तैयार template भी हैं और ड्राफ्ट सहेजे जाते हैं।",
-    "q_bn": "AI Composer কী?",
-    "a_bn": "AI Composer সঠিক RTL সহ 15 languages-এ বার্তা লেখে, বানান পরীক্ষা, ভয়েস ড্রাফটিং এবং ছবি কম্প্রেসর সহ। এতে প্রস্তুত template-ও রয়েছে এবং খসড়া সংরক্ষণ করে।",
-    "q_es": "¿Qué es AI Composer?",
-    "a_es": "AI Composer redacta mensajes en 15 languages con RTL correcto, corrección ortográfica, redacción por voz y un compresor de imágenes. También tiene templates listos y guarda borradores.",
-    "q_fr": "Qu'est-ce que AI Composer ?",
-    "a_fr": "AI Composer rédige des messages en 15 languages avec un RTL correct, une vérification orthographique, une rédaction vocale et un compresseur d'images. Il contient aussi des templates prêts à l'emploi et enregistre les brouillons.",
-    "q_pt": "O que é o AI Composer?",
-    "a_pt": "O AI Composer redige mensagens em 15 languages com RTL correto, verificação ortográfica, redação por voz e um compressor de imagens. Também tem templates prontos e salva rascunhos.",
-    "q_tr": "AI Composer nedir?",
-    "a_tr": "AI Composer, doğru RTL ile 15 languages dilinde mesajlar yazar; yazım denetimi, sesli taslak ve görsel sıkıştırıcı içerir. Ayrıca hazır template'ler vardır ve taslakları kaydeder.",
-    "q_id": "Apa itu AI Composer?",
-    "a_id": "AI Composer menulis pesan dalam 15 languages dengan RTL yang benar, pemeriksaan ejaan, penulisan suara, dan kompresor gambar. Ia juga memiliki template siap pakai dan menyimpan draf.",
-    "q_zh": "什么是AI Composer？",
-    "a_zh": "AI Composer能以15 languages撰写消息，并支持正确的RTL、拼写检查、语音起草和图片压缩。它还有现成的template，并可保存草稿。",
-    "q_ru": "Что такое AI Composer?",
-    "a_ru": "AI Composer пишет сообщения на 15 languages с правильным RTL, проверкой орфографии, голосовым черновиком и компрессором изображений. В нём также есть готовые template, и он сохраняет черновики.",
-    "q_de": "Was ist der AI Composer?",
-    "a_de": "Der AI Composer verfasst Nachrichten in 15 languages mit korrektem RTL, Rechtschreibprüfung, Sprachentwurf und einem Bildkomprimierer. Er enthält außerdem fertige Templates und speichert Entwürfe.",
-    "q_ja": "AI Composerとは何ですか？",
-    "a_ja": "AI Composerは、正しいRTLで15 languagesのメッセージを作成します。スペルチェック、音声下書き、画像圧縮機能を備えています。既製のtemplateもあり、下書きを保存できます。"
-  },
-  {
+{
     "id": "voice",
     "cat": "Campaigns",
     "kw": [
@@ -787,7 +584,7 @@ window.SUPPORT_KB = [
     "q_ja": "ソフトウェアで音声はどのように機能しますか？",
     "a_ja": "メッセージ、キャプション、返信、検索ボックスの横にある🎙️マイクボタンをタップして話してください。言葉がテキストとして表示されます。Support AIボットも聞いています。🎙️ボタンをタップして音声で質問すると、あなたの言語で回答し、回答を音声で読み上げます（ミュートするには🔊をタップ）。Chromeブラウザが最適です。"
   },
-  {
+{
     "id": "inbox",
     "cat": "Campaigns",
     "kw": [
@@ -828,7 +625,7 @@ window.SUPPORT_KB = [
     "q_ja": "Inboxはどのように機能しますか？",
     "a_ja": "Inboxには3つのパネルがあります。チャットリスト、会話バブル、連絡先詳細です。送信した返信はキューに入り、チャネルが接続されると配信されます。🎙️マイクボタンをタップすると、返信を音声で入力できます。"
   },
-  {
+{
     "id": "reports",
     "cat": "Campaigns",
     "kw": [
@@ -869,7 +666,7 @@ window.SUPPORT_KB = [
     "q_ja": "Reportsには何が表示されますか？",
     "a_ja": "Reportsはすべての13 channelsの分析の中心です。Allタブにはメッセージ合計とソーシャル合計が一緒に表示されます。チャネルタブ（WhatsApp、Email、SMS、または任意のソーシャルプラットフォーム）を選択すると、そのチャネルのみの分析が表示されます。メッセージは支出、返信、ROI。ソーシャルは投稿、閲覧、いいね、コメント、トップ投稿、ベスト投稿です。"
   },
-  {
+{
     "id": "reviews",
     "cat": "Plans & Billing",
     "kw": [
@@ -909,7 +706,7 @@ window.SUPPORT_KB = [
     "q_ja": "レビューはどのように機能しますか？",
     "a_ja": "お客様は1〜5つ星のレビューを残すことができます。事業所有者が設定で承認すると、サイトに公開表示されます。"
   },
-  {
+{
     "id": "templates",
     "cat": "Campaigns",
     "kw": [
@@ -948,7 +745,7 @@ window.SUPPORT_KB = [
     "q_ja": "Templatesとは何ですか？",
     "a_ja": "Templatesは、{name}、{city}、{phone}、{business}などの変数を含む、WhatsApp、Email、SMS用の保存済みメッセージです。AI ComposerページのSaved Templates内にあります。そこで作成、編集、削除してから、キャンペーンで使用してください。WhatsAppのtemplateは接続後にMetaの承認が必要です。"
   },
-  {
+{
     "id": "channels",
     "cat": "Campaigns",
     "kw": [
@@ -989,87 +786,7 @@ window.SUPPORT_KB = [
     "q_ja": "Channelsページとは何ですか？",
     "a_ja": "Channelsはすべての13 channels（WhatsApp、Email、SMS、10のソーシャルプラットフォーム）の中心で、タブ形式です。タブをクリックすると、そのチャネルのダッシュボードが表示されます。アカウント、メッセージまたは投稿、閲覧、いいね、コメント、ベスト投稿です。完全な分析にはOpen Full Reportをタップしてください。そのチャネルのReportsに移動します。"
   },
-  {
-    "id": "planner",
-    "cat": "Planner",
-    "kw": [
-      "planner",
-      "plan",
-      "schedule post",
-      "calendar",
-      "social"
-    ],
-    "q": "How does the Social Planner work?",
-    "a": "Connect your accounts from the platform chips at the top, then create your post in 4 steps: pick accounts, choose a content type (Post, Reel, Story or Video), write your caption (or use AI ideas or voice), choose a photo or video from the Media dropdown and attach a link from the Links dropdown, then set a date. The calendar shows posts and campaigns together — click a date to see or add that day's posts and campaigns. Stories are manual reminders: no platform auto-posts stories, so post them yourself in the app at the scheduled time.",
-    "q_ur": "Social Planner کیسے کام کرتا ہے؟",
-    "a_ur": "اوپر پلیٹفارم چپس سے اپنے اکاؤنٹس کنیکٹ کریں، پھر 4 مراحل میں پوسٹ بنائیں: اکاؤنٹس منتخب کریں، مواد کی قسم منتخب کریں (پوسٹ، ریل، اسٹوری یا ویڈیو)، کیپشن لکھیں (یا AI ideas یا وائس استعمال کریں)، Media ڈراپ ڈاؤن سے تصویر یا ویڈیو منتخب کریں اور Links ڈراپ ڈاؤن سے لنک شامل کریں، پھر تاریخ مقرر کریں۔ کیلنڈر پوسٹس اور کیمپینز ایک ساتھ دکھاتا ہے؛ کسی تاریخ پر کلک کریں تو اس دن کی پوسٹس اور کیمپینز دیکھیں یا شامل کریں۔ اسٹوریز دستی یاد دہانی ہیں: کوئی پلیٹفارم اسٹوری خود بخود پوسٹ نہیں کرتا، اس لیے مقررہ وقت پر ایپ میں خود پوسٹ کریں۔",
-    "q_ar": "كيف يعمل Social Planner؟",
-    "a_ar": "اربط حساباتك من شرائح المنصات في الأعلى، ثم أنشئ منشورك في 4 خطوات: اختر الحسابات، اختر نوع المحتوى (منشور أو ريلز أو قصة أو فيديو)، اكتب التعليق (أو استخدم أفكار الذكاء الاصطناعي أو الصوت)، اختر صورة أو فيديو من قائمة Media المنسدلة وأرفق رابطًا من قائمة Links المنسدلة، ثم حدد التاريخ. يعرض التقويم المنشورات والحملات معًا — انقر على تاريخ لرؤية منشورات وحملات ذلك اليوم أو إضافتها. القصص تذكيرات يدوية: لا تنشر أي منصة القصص تلقائيًا، لذا انشرها بنفسك في التطبيق في الوقت المحدد.",
-    "q_fa": "Social Planner چگونه کار می‌کند؟",
-    "a_fa": "حساب‌های خود را از چیپ‌های پلتفرم در بالا متصل کنید، سپس پست خود را در ۴ مرحله بسازید: حساب‌ها را انتخاب کنید، نوع محتوا را انتخاب کنید (پست، ریلز، استوری یا ویدیو)، کپشن را بنویسید (یا از ایده‌های هوش مصنوعی یا صدا استفاده کنید)، از منوی Media یک عکس یا ویدیو انتخاب کنید و از منوی Links یک پیوند اضافه کنید، سپس تاریخ را تعیین کنید. تقویم پست‌ها و کمپین‌ها را با هم نشان می‌دهد — روی یک تاریخ کلیک کنید تا پست‌ها و کمپین‌های آن روز را ببینید یا اضافه کنید. استوری‌ها یادآوری دستی هستند: هیچ پلتفرمی استوری را خودکار پست نمی‌کند، پس در زمان تعیین‌شده خودتان در برنامه پست کنید.",
-    "q_hi": "Social Planner कैसे काम करता है?",
-    "a_hi": "ऊपर प्लेटफ़ॉर्म चिप्स से अपने अकाउंट कनेक्ट करें, फिर 4 चरणों में अपनी पोस्ट बनाएँ: अकाउंट चुनें, कंटेंट का प्रकार चुनें (पोस्ट, रील, स्टोरी या वीडियो), कैप्शन लिखें (या AI ideas या वॉइस इस्तेमाल करें), Media ड्रॉपडाउन से फ़ोटो या वीडियो चुनें और Links ड्रॉपडाउन से लिंक जोड़ें, फिर तारीख़ तय करें। कैलेंडर पोस्ट और कैंपेन एक साथ दिखाता है; किसी तारीख़ पर क्लिक करें तो उस दिन की पोस्ट और कैंपेन देखें या जोड़ें। स्टोरीज़ मैनुअल रिमाइंडर हैं: कोई प्लेटफ़ॉर्म स्टोरी ऑटो-पोस्ट नहीं करता, इसलिए तय समय पर ऐप में खुद पोस्ट करें।",
-    "q_bn": "Social Planner কীভাবে কাজ করে?",
-    "a_bn": "উপরের প্ল্যাটফর্ম চিপস থেকে আপনার অ্যাকাউন্ট সংযুক্ত করুন, তারপর ৪ ধাপে আপনার পোস্ট তৈরি করুন: অ্যাকাউন্ট বেছে নিন, কন্টেন্টের ধরন বেছে নিন (পোস্ট, রিল, স্টোরি বা ভিডিও), ক্যাপশন লিখুন (বা AI ideas বা ভয়েস ব্যবহার করুন), Media ড্রপডাউন থেকে ছবি বা ভিডিও বেছে নিন এবং Links ড্রপডাউন থেকে লিঙ্ক যোগ করুন, তারপর তারিখ নির্ধারণ করুন। ক্যালেন্ডার পোস্ট ও ক্যাম্পেইন একসাথে দেখায়; কোনো তারিখে ক্লিক করলে সেই দিনের পোস্ট ও ক্যাম্পেইন দেখতে বা যোগ করতে পারবেন। স্টোরি ম্যানুয়াল রিমাইন্ডার: কোনো প্ল্যাটফর্ম স্টোরি স্বয়ংক্রিয়ভাবে পোস্ট করে না, তাই নির্ধারিত সময়ে অ্যাপে নিজে পোস্ট করুন।",
-    "q_es": "¿Cómo funciona el Social Planner?",
-    "a_es": "Conecta tus cuentas desde las fichas de plataforma de arriba y crea tu publicación en 4 pasos: elige las cuentas, elige un tipo de contenido (Publicación, Reel, Historia o Video), escribe el texto (o usa las ideas de IA o la voz), elige una foto o un video del menú Media y adjunta un enlace del menú Links, luego fija la fecha. El calendario muestra publicaciones y campañas juntas; haz clic en una fecha para ver o añadir las publicaciones y campañas de ese día. Las historias son recordatorios manuales: ninguna plataforma publica historias automáticamente, así que publícalas tú mismo en la app a la hora programada.",
-    "q_fr": "Comment fonctionne le Social Planner ?",
-    "a_fr": "Connectez vos comptes depuis les pastilles de plateforme en haut, puis créez votre publication en 4 étapes : choisissez les comptes, choisissez un type de contenu (Publication, Reel, Story ou Vidéo), rédigez la légende (ou utilisez les idées IA ou la voix), choisissez une photo ou une vidéo dans le menu Media et joignez un lien depuis le menu Links, puis fixez la date. Le calendrier affiche les publications et les campagnes ensemble ; cliquez sur une date pour voir ou ajouter les publications et campagnes de ce jour. Les stories sont des rappels manuels : aucune plateforme ne publie les stories automatiquement, publiez-les vous-même dans l'application à l'heure prévue.",
-    "q_pt": "Como funciona o Social Planner?",
-    "a_pt": "Conecte suas contas nas fichas de plataforma no topo e crie sua postagem em 4 passos: escolha as contas, escolha um tipo de conteúdo (Post, Reel, Story ou Vídeo), escreva a legenda (ou use as ideias de IA ou a voz), escolha uma foto ou um vídeo no menu Media e anexe um link no menu Links, depois defina a data. O calendário mostra postagens e campanhas juntas; clique numa data para ver ou adicionar as postagens e campanhas desse dia. Stories são lembretes manuais: nenhuma plataforma publica stories automaticamente, então publique você mesmo no app no horário agendado.",
-    "q_tr": "Social Planner nasıl çalışır?",
-    "a_tr": "Hesaplarınızı üstteki platform çiplerinden bağlayın, ardından gönderinizi 4 adımda oluşturun: hesapları seçin, bir içerik türü seçin (Gönderi, Reels, Hikâye veya Video), açıklamayı yazın (veya yapay zekâ fikirlerini ya da sesi kullanın), Media açılır listesinden bir fotoğraf veya video seçin ve Links açılır listesinden bir bağlantı ekleyin, sonra tarihi belirleyin. Takvim gönderileri ve kampanyaları birlikte gösterir; bir güne tıklayarak o günün gönderilerini ve kampanyalarını görün veya ekleyin. Hikâyeler manuel hatırlatmadır: hiçbir platform hikâyeleri otomatik paylaşmaz, bu yüzden belirlenen saatte uygulamadan kendiniz paylaşın.",
-    "q_id": "Bagaimana cara kerja Social Planner?",
-    "a_id": "Hubungkan akun Anda dari chip platform di atas, lalu buat postingan dalam 4 langkah: pilih akun, pilih jenis konten (Postingan, Reel, Story, atau Video), tulis caption (atau gunakan ide AI atau suara), pilih foto atau video dari dropdown Media dan lampirkan tautan dari dropdown Links, lalu atur tanggal. Kalender menampilkan postingan dan kampanye bersama; klik tanggal untuk melihat atau menambah postingan dan kampanye hari itu. Story adalah pengingat manual: tidak ada platform yang memposting story otomatis, jadi posting sendiri di aplikasi pada waktu yang dijadwalkan.",
-    "q_zh": "Social Planner如何工作？",
-    "a_zh": "从顶部的平台芯片连接您的账号，然后按 4 步创建帖子：选择账号、选择内容类型（帖子、短视频、快拍或视频）、编写文案（或使用 AI 创意或语音）、从 Media 下拉菜单选择照片或视频、从 Links 下拉菜单附加链接，然后设定日期。日历同时显示帖子和营销活动；点击某个日期即可查看或添加当天的帖子和活动。快拍是手动提醒：没有任何平台会自动发布快拍，因此请在预定时间在应用中自行发布。",
-    "q_ru": "Как работает Social Planner?",
-    "a_ru": "Подключите аккаунты с помощью чипов платформ вверху, затем создайте пост за 4 шага: выберите аккаунты, выберите тип контента (Пост, Рилс, История или Видео), напишите подпись (или используйте идеи ИИ либо голос), выберите фото или видео в списке Media и прикрепите ссылку из списка Links, затем задайте дату. Календарь показывает посты и кампании вместе; нажмите на дату, чтобы увидеть посты и кампании этого дня или добавить новые. Истории — это ручные напоминания: ни одна платформа не публикует истории автоматически, поэтому публикуйте их сами в приложении в запланированное время.",
-    "q_de": "Wie funktioniert der Social Planner?",
-    "a_de": "Verbinde deine Konten über die Plattform-Chips oben und erstelle deinen Beitrag in 4 Schritten: Konten auswählen, Inhaltstyp wählen (Beitrag, Reel, Story oder Video), Bildtext schreiben (oder KI-Ideen oder Sprache nutzen), Foto oder Video aus dem Media-Dropdown wählen und einen Link aus dem Links-Dropdown anhängen, dann das Datum festlegen. Der Kalender zeigt Beiträge und Kampagnen gemeinsam; klicke auf ein Datum, um die Beiträge und Kampagnen dieses Tages zu sehen oder hinzuzufügen. Stories sind manuelle Erinnerungen: Keine Plattform postet Stories automatisch, also poste sie selbst in der App zur geplanten Zeit.",
-    "q_ja": "Social Plannerはどのように機能しますか？",
-    "a_ja": "上部のプラットフォームチップからアカウントを接続し、4つのステップで投稿を作成します：アカウントを選択し、コンテンツタイプを選択（投稿、リール、ストーリー、動画）し、キャプションを書く（AIアイデアや音声も使えます）、Mediaドロップダウンから写真や動画を選び、Linksドロップダウンからリンクを添付して、日付を設定します。カレンダーには投稿とキャンペーンが一緒に表示されます。日付をクリックすると、その日の投稿とキャンペーンを確認・追加できます。ストーリーは手動リマインダーです。どのプラットフォームもストーリーを自動投稿しないため、予定時刻にアプリで自分で投稿してください。"
-  },
-  {
-    "id": "preview",
-    "cat": "Planner",
-    "kw": [
-      "preview",
-      "see post",
-      "how looks"
-    ],
-    "q": "How do I preview a post?",
-    "a": "On the Planner page, tap Preview on any post. You will see it like a real social media post — photo, caption, hashtags, Like, Comment and Share — before you approve it.",
-    "q_ur": "پوسٹ کا preview کیسے دیکھوں؟",
-    "a_ur": "Planner پیج پر کسی بھی پوسٹ پر Preview دبائیں۔ آپ کو وہ اصلی سوشل میڈیا پوسٹ جیسی دکھے گی — تصویر، کیپشن، ہیش ٹیگز، Like, Comment اور Share — منظوری سے پہلے۔",
-    "q_ar": "كيف أعاين منشوراً؟",
-    "a_ar": "في صفحة Planner، اضغط Preview على أي منشور. ستراه كما يبدو منشوراً حقيقياً على وسائل التواصل الاجتماعي — الصورة والتعليق والوسوم وLike وComment وShare — قبل الموافقة عليه.",
-    "q_fa": "چگونه پست را پیش‌نمایش بگیرم؟",
-    "a_fa": "در صفحه Planner، روی Preview در هر پست بزنید. آن را مانند یک پست واقعی در شبکه‌های اجتماعی می‌بینید — عکس، کپشن، هشتگ‌ها، Like وComment وShare — پیش از تأیید آن.",
-    "q_hi": "मैं पोस्ट का प्रीव्यू कैसे देखूँ?",
-    "a_hi": "Planner पेज पर, किसी भी पोस्ट पर Preview दबाएँ। आप इसे असली सोशल मीडिया पोस्ट की तरह देखेंगे — फ़ोटो, कैप्शन, हैशटैग, Like, Comment और Share — स्वीकृत करने से पहले।",
-    "q_bn": "আমি কীভাবে একটি পোস্টের প্রিভিউ দেখব?",
-    "a_bn": "Planner পেজে, যেকোনো পোস্টে Preview চাপুন। আপনি এটি একটি আসল সামাজিক মিডিয়া পোস্টের মতো দেখতে পাবেন — ছবি, ক্যাপশন, হ্যাশট্যাগ, Like, Comment এবং Share — অনুমোদনের আগে।",
-    "q_es": "¿Cómo veo la vista previa de una publicación?",
-    "a_es": "En la página Planner, toque Preview en cualquier publicación. La verá como una publicación real de redes sociales — foto, título, hashtags, Like, Comment y Share — antes de aprobarla.",
-    "q_fr": "Comment prévisualiser une publication ?",
-    "a_fr": "Sur la page Planner, appuyez sur Preview sur n'importe quelle publication. Vous la verrez comme une vraie publication sur les réseaux sociaux — photo, légende, hashtags, Like, Comment et Share — avant de l'approuver.",
-    "q_pt": "Como visualizo uma publicação?",
-    "a_pt": "Na página Planner, toque em Preview em qualquer publicação. Você a verá como uma publicação real de mídia social — foto, legenda, hashtags, Like, Comment e Share — antes de aprová-la.",
-    "q_tr": "Gönderiyi nasıl önizlerim?",
-    "a_tr": "Planner sayfasında, herhangi bir gönderide Preview'a dokunun. Onaylamadan önce gerçek bir sosyal medya gönderisi gibi görürsünüz — fotoğraf, başlık, hashtag'ler, Like, Comment ve Share.",
-    "q_id": "Bagaimana cara melihat pratinjau postingan?",
-    "a_id": "Di halaman Planner, ketuk Preview pada postingan apa pun. Anda akan melihatnya seperti postingan media sosial asli — foto, keterangan, hashtag, Like, Comment, dan Share — sebelum menyetujuinya.",
-    "q_zh": "如何预览帖子？",
-    "a_zh": "在Planner页面，点击任何帖子上的Preview。您会看到它像真实的社交媒体帖子一样——照片、标题、标签、Like、Comment和Share——在批准之前。",
-    "q_ru": "Как посмотреть предпросмотр поста?",
-    "a_ru": "На странице Planner нажмите Preview на любом посте. Вы увидите его как настоящий пост в соцсетях — фото, подпись, хэштеги, Like, Comment и Share — до одобрения.",
-    "q_de": "Wie zeige ich eine Vorschau eines Beitrags an?",
-    "a_de": "Tippen Sie auf der Seite Planner bei einem beliebigen Beitrag auf Preview. Sie sehen ihn wie einen echten Social-Media-Beitrag — Foto, Bildunterschrift, Hashtags, Like, Comment und Share — bevor Sie ihn genehmigen.",
-    "q_ja": "投稿をプレビューするにはどうすればよいですか？",
-    "a_ja": "Plannerページで、任意の投稿のPreviewをタップしてください。承認する前に、実際のソーシャルメディア投稿のように表示されます。写真、キャプション、ハッシュタグ、Like、Comment、Shareです。"
-  },
-  {
+{
     "id": "approvals",
     "cat": "Manager & CRM",
     "kw": [
@@ -1109,7 +826,7 @@ window.SUPPORT_KB = [
     "q_ja": "承認はどのように機能しますか？",
     "a_ja": "チームメンバーが作成した投稿はApprovalsページで待機します。事業所有者がApproveまたはRejectをタップします。承認された投稿のみがスケジュールされます。"
   },
-  {
+{
     "id": "social_inbox",
     "cat": "Manager & CRM",
     "kw": [
@@ -1149,168 +866,7 @@ window.SUPPORT_KB = [
     "q_ja": "Social Inboxとは何ですか？",
     "a_ja": "Social Inboxは、接続したソーシャルアカウントからのコメントとDMを1か所に集めます。プラットフォームAPI経由でアカウントが接続されれば、ここから返信できます。"
   },
-  {
-    "id": "analytics",
-    "cat": "Manager & CRM",
-    "kw": [
-      "analytics",
-      "social analytics",
-      "growth",
-      "performance"
-    ],
-    "q": "What is Social Analytics?",
-    "a": "Social Analytics now lives inside Reports. Open Reports and pick a social platform tab — Facebook, Instagram, TikTok and the rest — to see its posts, views, likes, comments, top posts and best post. The All tab shows everything together.",
-    "q_ur": "Social Analytics کیا ہے؟",
-    "a_ur": "Social Analytics اب Reports کے اندر ہے۔ Reports کھولیں اور سوشل پلیٹفارم کا ٹیب منتخب کریں — Facebook, Instagram, TikTok وغیرہ — اس کی پوسٹس، Views, Likes, Comments, بہترین پوسٹس اور بہترین پوسٹ دیکھیں۔ All ٹیب سب کچھ ایک ساتھ دکھاتا ہے۔",
-    "q_ar": "ما هو Social Analytics؟",
-    "a_ar": "أصبح Social Analytics الآن داخل Reports. افتح Reports واختر تبويب منصة اجتماعية — Facebook وInstagram وTikTok وغيرها — لترى منشوراتها ومشاهداتها وإعجاباتها وتعليقاتها وأفضل منشوراتها وأفضل منشور. يعرض تبويب All كل شيء معاً.",
-    "q_fa": "Social Analytics چیست؟",
-    "a_fa": "Social Analytics اکنون داخل Reports است. Reports را باز کنید و تب یک پلتفرم اجتماعی را انتخاب کنید — Facebook وInstagram وTikTok و بقیه — تا پست‌ها، بازدیدها، لایک‌ها، کامنت‌ها، پست‌های برتر و بهترین پست آن را ببینید. تب All همه‌چیز را با هم نشان می‌دهد.",
-    "q_hi": "Social Analytics क्या है?",
-    "a_hi": "Social Analytics अब Reports के अंदर है। Reports खोलें और सोशल प्लेटफ़ॉर्म का टैब चुनें — Facebook, Instagram, TikTok और बाकी — ताकि उसकी पोस्ट, व्यू, लाइक, कमेंट, टॉप पोस्ट और सर्वश्रेष्ठ पोस्ट देखें। All टैब सब कुछ एक साथ दिखाता है।",
-    "q_bn": "Social Analytics কী?",
-    "a_bn": "Social Analytics এখন Reports-এর ভিতরে রয়েছে। Reports খুলুন এবং একটি সামাজিক প্ল্যাটফর্ম ট্যাব বেছে নিন — Facebook, Instagram, TikTok এবং বাকিগুলি — এর পোস্ট, ভিউ, লাইক, মন্তব্য, শীর্ষ পোস্ট এবং সেরা পোস্ট দেখতে। All ট্যাব সবকিছু একসাথে দেখায়।",
-    "q_es": "¿Qué es Social Analytics?",
-    "a_es": "Social Analytics ahora está dentro de Reports. Abra Reports y elija una pestaña de plataforma social — Facebook, Instagram, TikTok y las demás — para ver sus publicaciones, vistas, me gusta, comentarios, publicaciones destacadas y mejor publicación. La pestaña All muestra todo junto.",
-    "q_fr": "Qu'est-ce que Social Analytics ?",
-    "a_fr": "Social Analytics se trouve désormais dans Reports. Ouvrez Reports et choisissez un onglet de plateforme sociale — Facebook, Instagram, TikTok et les autres — pour voir ses publications, vues, mentions J'aime, commentaires, meilleures publications et meilleure publication. L'onglet All montre tout ensemble.",
-    "q_pt": "O que é o Social Analytics?",
-    "a_pt": "O Social Analytics agora fica dentro de Reports. Abra Reports e escolha uma aba de plataforma social — Facebook, Instagram, TikTok e as demais — para ver suas publicações, visualizações, curtidas, comentários, principais publicações e melhor publicação. A aba All mostra tudo junto.",
-    "q_tr": "Social Analytics nedir?",
-    "a_tr": "Social Analytics artık Reports'un içindedir. Reports'u açın ve bir sosyal platform sekmesi seçin — Facebook, Instagram, TikTok ve diğerleri — gönderilerini, görüntülemelerini, beğenilerini, yorumlarını, en iyi gönderilerini ve en iyi gönderisini görmek için. All sekmesi her şeyi birlikte gösterir.",
-    "q_id": "Apa itu Social Analytics?",
-    "a_id": "Social Analytics kini berada di dalam Reports. Buka Reports dan pilih tab platform sosial — Facebook, Instagram, TikTok, dan lainnya — untuk melihat postingannya, tampilan, suka, komentar, postingan teratas, dan postingan terbaik. Tab All menampilkan semuanya bersama-sama.",
-    "q_zh": "什么是Social Analytics？",
-    "a_zh": "Social Analytics现在位于Reports内。打开Reports并选择一个社交平台选项卡——Facebook、Instagram、TikTok等——查看其帖子、浏览量、点赞、评论、热门帖子和最佳帖子。All选项卡会一起显示所有内容。",
-    "q_ru": "Что такое Social Analytics?",
-    "a_ru": "Social Analytics теперь находится внутри Reports. Откройте Reports и выберите вкладку соцплатформы — Facebook, Instagram, TikTok и остальные — чтобы увидеть её посты, просмотры, лайки, комментарии, лучшие посты и лучший пост. Вкладка All показывает всё вместе.",
-    "q_de": "Was ist Social Analytics?",
-    "a_de": "Social Analytics befindet sich jetzt in Reports. Öffnen Sie Reports und wählen Sie eine Registerkarte für eine soziale Plattform — Facebook, Instagram, TikTok und die anderen — um deren Beiträge, Aufrufe, Likes, Kommentare, Top-Beiträge und besten Beitrag zu sehen. Die Registerkarte All zeigt alles zusammen.",
-    "q_ja": "Social Analyticsとは何ですか？",
-    "a_ja": "Social Analyticsは現在Reports内にあります。Reportsを開き、ソーシャルプラットフォームのタブ（Facebook、Instagram、TikTokなど）を選択すると、その投稿、閲覧、いいね、コメント、トップ投稿、ベスト投稿が表示されます。Allタブにはすべて一緒に表示されます。"
-  },
-  {
-    "id": "crm",
-    "cat": "Manager & CRM",
-    "kw": [
-      "results",
-      "post results",
-      "views",
-      "likes",
-      "crm"
-    ],
-    "q": "How do I see a post's results?",
-    "a": "Tap View Results on any post (Planner or Analytics). You will see Views, Likes, Comments, Shares and Reach as numbers and a chart, plus AI tips on what to improve next time.",
-    "q_ur": "پوسٹ کے نتائج کیسے دیکھوں؟",
-    "a_ur": "کسی بھی پوسٹ پر View Results دبائیں (Planner یا Analytics سے)۔ آپ کو Views, Likes, Comments, Shares اور Reach نمبرز اور چارٹ میں دکھیں گے، ساتھ AI tips کہ اگلی بار کیا بہتر کرنا ہے۔",
-    "q_ar": "كيف أرى نتائج منشور؟",
-    "a_ar": "اضغط View Results على أي منشور (Planner أو Analytics). سترى Views وLikes وComments وShares وReach كأرقام ورسم بياني، بالإضافة إلى نصائح AI حول ما يجب تحسينه في المرة القادمة.",
-    "q_fa": "چگونه نتایج یک پست را ببینم؟",
-    "a_fa": "روی View Results در هر پست (Planner یا Analytics) بزنید. Views وLikes وComments وShares وReach را به‌صورت عدد و نمودار می‌بینید، به‌علاوه نکات AI درباره اینکه دفعه بعد چه چیزی را بهبود دهید.",
-    "q_hi": "मैं किसी पोस्ट के परिणाम कैसे देखूँ?",
-    "a_hi": "किसी भी पोस्ट पर View Results दबाएँ (Planner या Analytics)। आप Views, Likes, Comments, Shares और Reach संख्या और चार्ट के रूप में देखेंगे, साथ ही अगली बार क्या सुधारें इस पर AI सुझाव भी।",
-    "q_bn": "আমি কীভাবে একটি পোস্টের ফলাফল দেখব?",
-    "a_bn": "যেকোনো পোস্টে View Results চাপুন (Planner বা Analytics)। আপনি Views, Likes, Comments, Shares এবং Reach সংখ্যা এবং চার্ট হিসাবে দেখতে পাবেন, সাথে পরের বার কী উন্নত করবেন সে সম্পর্কে AI টিপস।",
-    "q_es": "¿Cómo veo los resultados de una publicación?",
-    "a_es": "Toque View Results en cualquier publicación (Planner o Analytics). Verá Views, Likes, Comments, Shares y Reach como números y un gráfico, además de consejos de AI sobre qué mejorar la próxima vez.",
-    "q_fr": "Comment voir les résultats d'une publication ?",
-    "a_fr": "Appuyez sur View Results sur n'importe quelle publication (Planner ou Analytics). Vous verrez Views, Likes, Comments, Shares et Reach sous forme de chiffres et de graphique, ainsi que des conseils AI sur ce qu'il faut améliorer la prochaine fois.",
-    "q_pt": "Como vejo os resultados de uma publicação?",
-    "a_pt": "Toque em View Results em qualquer publicação (Planner ou Analytics). Você verá Views, Likes, Comments, Shares e Reach como números e um gráfico, além de dicas de AI sobre o que melhorar da próxima vez.",
-    "q_tr": "Bir gönderinin sonuçlarını nasıl görürüm?",
-    "a_tr": "Herhangi bir gönderide View Results'a dokunun (Planner veya Analytics). Views, Likes, Comments, Shares ve Reach'i sayı ve grafik olarak görürsünüz; ayrıca bir dahaki sefere neyi iyileştireceğinize dair AI ipuçları alırsınız.",
-    "q_id": "Bagaimana cara melihat hasil postingan?",
-    "a_id": "Ketuk View Results pada postingan apa pun (Planner atau Analytics). Anda akan melihat Views, Likes, Comments, Shares, dan Reach sebagai angka dan grafik, plus tips AI tentang apa yang harus ditingkatkan lain kali.",
-    "q_zh": "如何查看帖子的结果？",
-    "a_zh": "点击任何帖子上的View Results（Planner或Analytics）。您将看到Views、Likes、Comments、Shares和Reach的数字和图表，以及关于下次改进的AI提示。",
-    "q_ru": "Как посмотреть результаты поста?",
-    "a_ru": "Нажмите View Results на любом посте (Planner или Analytics). Вы увидите Views, Likes, Comments, Shares и Reach в виде чисел и графика, а также советы AI о том, что улучшить в следующий раз.",
-    "q_de": "Wie sehe ich die Ergebnisse eines Beitrags?",
-    "a_de": "Tippen Sie bei einem beliebigen Beitrag auf View Results (Planner oder Analytics). Sie sehen Views, Likes, Comments, Shares und Reach als Zahlen und Diagramm, plus AI-Tipps, was Sie beim nächsten Mal verbessern können.",
-    "q_ja": "投稿の結果を確認するにはどうすればよいですか？",
-    "a_ja": "任意の投稿でView Resultsをタップしてください（PlannerまたはAnalytics）。Views、Likes、Comments、Shares、Reachが数値とグラフで表示され、次回改善するためのAIのヒントも表示されます。"
-  },
-  {
-    "id": "best_post",
-    "cat": "Manager & CRM",
-    "kw": [
-      "best post",
-      "best content",
-      "top post"
-    ],
-    "q": "What is the Best Post feature?",
-    "a": "The software finds the best-performing post on each of your accounts and highlights it with a trophy badge, plus an analysis of why it worked — so you can repeat what works.",
-    "q_ur": "Best Post فیچر کیا ہے؟",
-    "a_ur": "سافٹ ویئر آپ کے ہر اکاؤنٹ کی بہترین پوسٹ ڈھونڈ کر ٹرافی بیج کے ساتھ نمایاں کرتا ہے، اور بتاتا ہے کہ وہ کیوں کامیاب رہی — تاکہ آپ وہی دہرا سکیں۔",
-    "q_ar": "ما هي ميزة Best Post؟",
-    "a_ar": "يجد البرنامج أفضل منشور أداءً في كل حساب من حساباتك ويبرزه بشارة الكأس، مع تحليل لسبب نجاحه — لتتمكن من تكرار ما ينجح.",
-    "q_fa": "ویژگی Best Post چیست؟",
-    "a_fa": "نرم‌افزار بهترین پست هر یک از حساب‌های شما را پیدا می‌کند و با نشان جام آن را برجسته می‌کند، به‌علاوه تحلیلی از اینکه چرا موفق بود — تا بتوانید آنچه را که جواب می‌دهد تکرار کنید.",
-    "q_hi": "Best Post सुविधा क्या है?",
-    "a_hi": "सॉफ़्टवेयर आपके हर खाते की सर्वश्रेष्ठ प्रदर्शन वाली पोस्ट ढूँढता है और उसे ट्रॉफ़ी बैज से हाइलाइट करता है, साथ ही यह विश्लेषण भी कि वह क्यों काम कर गई — ताकि आप जो काम करता है उसे दोहरा सकें।",
-    "q_bn": "Best Post বৈশিষ্ট্যটি কী?",
-    "a_bn": "সফটওয়্যার আপনার প্রতিটি অ্যাকাউন্টের সেরা পারফরম্যান্স করা পোস্টটি খুঁজে বের করে এবং ট্রফি ব্যাজ দিয়ে হাইলাইট করে, সাথে কেন এটি কাজ করেছে তার বিশ্লেষণ — যাতে আপনি যা কাজ করে তা পুনরাবৃত্তি করতে পারেন।",
-    "q_es": "¿Qué es la función Best Post?",
-    "a_es": "El software encuentra la publicación con mejor rendimiento en cada una de sus cuentas y la destaca con una insignia de trofeo, además de un análisis de por qué funcionó — para que pueda repetir lo que funciona.",
-    "q_fr": "Qu'est-ce que la fonction Best Post ?",
-    "a_fr": "Le logiciel trouve la publication la plus performante de chacun de vos comptes et la met en avant avec un badge trophée, ainsi qu'une analyse expliquant pourquoi elle a fonctionné — pour que vous puissiez répéter ce qui marche.",
-    "q_pt": "O que é o recurso Best Post?",
-    "a_pt": "O software encontra a publicação de melhor desempenho em cada uma de suas contas e a destaca com um selo de troféu, além de uma análise do porquê funcionou — para que você possa repetir o que funciona.",
-    "q_tr": "Best Post özelliği nedir?",
-    "a_tr": "Yazılım, her hesabınızdaki en iyi performans gösteren gönderiyi bulur ve kupa rozetiyle öne çıkarır; ayrıca neden işe yaradığının analizini verir — böylece işe yarayanı tekrarlayabilirsiniz.",
-    "q_id": "Apa itu fitur Best Post?",
-    "a_id": "Perangkat lunak menemukan postingan berkinerja terbaik di setiap akun Anda dan menyorotnya dengan lencana trofi, plus analisis mengapa itu berhasil — sehingga Anda dapat mengulangi apa yang berhasil.",
-    "q_zh": "Best Post功能是什么？",
-    "a_zh": "软件会找出您每个账号上表现最佳的帖子，并用奖杯徽章突出显示，同时分析它为何有效——这样您可以重复有效的做法。",
-    "q_ru": "Что такое функция Best Post?",
-    "a_ru": "Программа находит самый успешный пост в каждом вашем аккаунте и выделяет его значком трофея, а также даёт анализ, почему он сработал, — чтобы вы могли повторять то, что работает.",
-    "q_de": "Was ist die Best-Post-Funktion?",
-    "a_de": "Die Software findet den erfolgreichsten Beitrag jedes Ihrer Konten und hebt ihn mit einem Trophäen-Abzeichen hervor, plus einer Analyse, warum er funktioniert hat — damit Sie wiederholen können, was funktioniert.",
-    "q_ja": "Best Post機能とは何ですか？",
-    "a_ja": "ソフトウェアは各アカウントで最もパフォーマンスの高い投稿を見つけ、トロフィーバッジで強調し、なぜうまくいったのかを分析します。うまくいったことを繰り返すことができます。"
-  },
-  {
-    "id": "media",
-    "cat": "Manager & CRM",
-    "kw": [
-      "media",
-      "library",
-      "photo",
-      "image",
-      "video"
-    ],
-    "q": "What is the Media Library?",
-    "a": "The Media Library lives inside the Social Planner. Save your image and video links there once with names and tags, then tap Use in Post to send a media item straight into a post. Bio Links are in the Planner too — add links there and share your public links page anywhere.",
-    "q_ur": "Media Library کیا ہے؟",
-    "a_ur": "Media Library Social Planner کے اندر ہے۔ اپنی تصاویر اور ویڈیوز کے لنکس وہاں نام اور ٹیگز کے ساتھ ایک بار محفوظ کریں، پھر Use in Post سے میڈیا سیدھا پوسٹ میں بھیجیں۔ Bio Links بھی Planner میں ہیں — وہاں لنکس شامل کریں اور اپنا عوامی لنکس پیج کہیں بھی شیئر کریں۔",
-    "q_ar": "ما هي Media Library؟",
-    "a_ar": "توجد Media Library داخل Social Planner. احفظ روابط صورك وفيديوهاتك هناك مرة واحدة بأسماء وعلامات، ثم اضغط Use in Post لإرسال عنصر وسائط مباشرة إلى منشور. توجد Bio Links أيضاً في Planner — أضف روابط هناك وشارك صفحة روابطك العامة في أي مكان.",
-    "q_fa": "Media Library چیست؟",
-    "a_fa": "Media Library داخل Social Planner قرار دارد. لینک‌های عکس و ویدیوی خود را یک بار با نام و برچسب آنجا ذخیره کنید، سپس روی Use in Post بزنید تا یک مورد رسانه‌ای مستقیم به پست برود. Bio Links هم در Planner هستند — آنجا لینک اضافه کنید و صفحه لینک‌های عمومی خود را هرجا به اشتراک بگذارید.",
-    "q_hi": "Media Library क्या है?",
-    "a_hi": "Media Library Social Planner के अंदर है। अपनी इमेज और वीडियो लिंक वहाँ नाम और टैग के साथ एक बार सहेजें, फिर किसी मीडिया आइटम को सीधे पोस्ट में भेजने के लिए Use in Post दबाएँ। Bio Links भी Planner में हैं — वहाँ लिंक जोड़ें और अपना सार्वजनिक लिंक पेज कहीं भी साझा करें।",
-    "q_bn": "Media Library কী?",
-    "a_bn": "Media Library Social Planner-এর ভিতরে রয়েছে। আপনার ছবি ও ভিডিও লিংকগুলি সেখানে নাম ও ট্যাগ সহ একবার সংরক্ষণ করুন, তারপর একটি মিডিয়া আইটেম সরাসরি পোস্টে পাঠাতে Use in Post চাপুন। Bio Links-ও Planner-এ রয়েছে — সেখানে লিংক যোগ করুন এবং আপনার সর্বজনীন লিংক পেজ যেকোনো জায়গায় শেয়ার করুন।",
-    "q_es": "¿Qué es la Media Library?",
-    "a_es": "La Media Library está dentro del Social Planner. Guarde los enlaces de sus imágenes y videos allí una vez con nombres y etiquetas, y luego toque Use in Post para enviar un elemento multimedia directamente a una publicación. Los Bio Links también están en el Planner — añada enlaces allí y comparta su página pública de enlaces en cualquier lugar.",
-    "q_fr": "Qu'est-ce que la Media Library ?",
-    "a_fr": "La Media Library se trouve dans le Social Planner. Enregistrez-y une fois les liens de vos images et vidéos avec des noms et des étiquettes, puis appuyez sur Use in Post pour envoyer un élément multimédia directement dans une publication. Les Bio Links sont aussi dans le Planner — ajoutez-y des liens et partagez votre page de liens publique partout.",
-    "q_pt": "O que é a Media Library?",
-    "a_pt": "A Media Library fica dentro do Social Planner. Salve os links de suas imagens e vídeos lá uma vez com nomes e etiquetas e depois toque em Use in Post para enviar um item de mídia diretamente para uma publicação. Os Bio Links também ficam no Planner — adicione links lá e compartilhe sua página pública de links em qualquer lugar.",
-    "q_tr": "Media Library nedir?",
-    "a_tr": "Media Library, Social Planner'ın içindedir. Görsel ve video bağlantılarınızı adlar ve etiketlerle bir kez oraya kaydedin, ardından bir medya öğesini doğrudan gönderiye göndermek için Use in Post'a dokunun. Bio Links de Planner'dadır — oraya bağlantı ekleyin ve herkese açık bağlantı sayfanızı her yerde paylaşın.",
-    "q_id": "Apa itu Media Library?",
-    "a_id": "Media Library berada di dalam Social Planner. Simpan tautan gambar dan video Anda di sana sekali dengan nama dan tag, lalu ketuk Use in Post untuk mengirim item media langsung ke postingan. Bio Links juga ada di Planner — tambahkan tautan di sana dan bagikan halaman tautan publik Anda di mana saja.",
-    "q_zh": "什么是Media Library？",
-    "a_zh": "Media Library位于Social Planner内。将您的图片和视频链接连同名称和标签保存一次，然后点击Use in Post将媒体项目直接发送到帖子中。Bio Links也在Planner中——在那里添加链接，并在任何地方分享您的公开链接页面。",
-    "q_ru": "Что такое Media Library?",
-    "a_ru": "Media Library находится внутри Social Planner. Сохраните там ссылки на свои изображения и видео один раз с именами и тегами, затем нажмите Use in Post, чтобы отправить медиафайл прямо в пост. Bio Links тоже в Planner — добавляйте там ссылки и делитесь своей публичной страницей ссылок где угодно.",
-    "q_de": "Was ist die Media Library?",
-    "a_de": "Die Media Library befindet sich im Social Planner. Speichern Sie dort einmal Ihre Bild- und Videolinks mit Namen und Tags und tippen Sie dann auf Use in Post, um ein Medienelement direkt in einen Beitrag zu senden. Bio Links sind ebenfalls im Planner — fügen Sie dort Links hinzu und teilen Sie Ihre öffentliche Linkseite überall.",
-    "q_ja": "Media Libraryとは何ですか？",
-    "a_ja": "Media LibraryはSocial Planner内にあります。画像や動画のリンクを名前とタグ付きで一度保存し、Use in Postをタップすると、メディアアイテムを直接投稿に送ることができます。Bio LinksもPlannerにあります。リンクを追加し、公開リンクページをどこでも共有してください。"
-  },
-  {
+{
     "id": "bio",
     "cat": "Manager & CRM",
     "kw": [
@@ -1350,7 +906,7 @@ window.SUPPORT_KB = [
     "q_ja": "Bio Linksとは何ですか？",
     "a_ja": "Bio Linksは公開リンクページです。PlannerのBio Linksからリンクを追加し、公開ページのリンクをどこでも共有できます。たとえばInstagramのプロフィール欄などです。"
   },
-  {
+{
     "id": "services",
     "cat": "Plans & Billing",
     "kw": [
@@ -1391,7 +947,7 @@ window.SUPPORT_KB = [
     "q_ja": "Servicesページとは何ですか？",
     "a_ja": "Servicesには3つのパッケージ（Base $72、Advance $149、Pro $199）と、追加できる個別サービス（WhatsApp、AI Chatbot、Social Plannerなど）が表示されます。必要なものをカートに追加してください。 さらに無料サービスもあります：データクリーニング、14日間トライアル、ユーザーガイド、Support AI + FAQs、パートナープログラム、15言語——すべて無料です。 クライアントアカウントを含むAgencyプラン（Starter / Growth / Pro）も表示されます。チームユーザーは各プランで無制限です。"
   },
-  {
+{
     "id": "cart",
     "cat": "Plans & Billing",
     "kw": [
@@ -1431,7 +987,7 @@ window.SUPPORT_KB = [
     "q_ja": "Cartはどのように機能しますか？",
     "a_ja": "Cartには、月額または年額請求とプロモクーポンボックス付きの注文概要が表示されます。Place Orderで保留中の注文が作成されます。カード決済は、決済プロセッサ接続後に有効になります。"
   },
-  {
+{
     "id": "subscription",
     "cat": "Plans & Billing",
     "kw": [
@@ -1474,7 +1030,7 @@ window.SUPPORT_KB = [
     "q_ja": "プランは何ですか？",
     "a_ja": "Base $72、Advance $149、Pro $199（月額）で、年間割引と14-dayトライアルがあります。上位プランにはsegmentation、チームアカウント、AI Campaign Designer、完全なAIセグメントが追加されます。 各Businessプランにはチームユーザー無制限が含まれます。代理店は、クライアントアカウント（初期値10 / 25 / 100）を含みクライアントごとにユーザー無制限のAgency Starter $199、Agency Growth $349、Agency Pro $499を選びます。ホワイトラベル、SaaS再販／再請求、スナップショットは近日公開。"
   },
-  {
+{
     "id": "checkout",
     "cat": "Plans & Billing",
     "kw": [
@@ -1514,7 +1070,7 @@ window.SUPPORT_KB = [
     "q_ja": "支払い方法を教えてください。",
     "a_ja": "プランを選択し、Checkoutに進んでください。トライアル期間中、本日のお支払い合計は$0です。カード情報は決済プロセッサの安全なページでのみ入力され、当社のページでは決して入力されません。"
   },
-  {
+{
     "id": "team",
     "cat": "Team",
     "kw": [
@@ -1556,7 +1112,7 @@ window.SUPPORT_KB = [
     "q_ja": "Team Accountsはどのように機能しますか？",
     "a_ja": "Teamページで、所有者がメールでメンバーを招待します。メンバーは同じメールでサインアップし、自動的に参加します。役割はOwner、Manager、Agent、Viewerです。チームユーザーは各プランで無制限 — 席ごとの料金なし。"
   },
-  {
+{
         "id": "agency",
         "cat": "Plans & Billing",
         "kw": [
@@ -1604,7 +1160,7 @@ window.SUPPORT_KB = [
         "q_ja": "Agencyプランはどのように機能しますか？",
         "a_ja": "Agency Starter、Growth、Proにはクライアントアカウント（初期値10 / 25 / 100）が含まれ、各クライアントアカウントでユーザー無制限です。価格は初期値で月額$199 / $349 / $499で、オーナーが変更できます。ランクを超える場合はアップグレードするかAgency Extra Clientを追加してください。ホワイトラベル、SaaS再販／再請求、スナップショットは近日公開。"
   },
-  {
+{
     "id": "partner",
     "cat": "Partner",
     "kw": [
@@ -1645,7 +1201,7 @@ window.SUPPORT_KB = [
     "q_ja": "Partnerプログラムとは何ですか？",
     "a_ja": "Partnerは、紹介した事業の有料売上に対してコミッションを得ます。Partnerページで登録し、紹介リンクを共有して、CSVエクスポート付きのパートナーダッシュボードで顧客、売上、収益を追跡してください。"
   },
-  {
+{
     "id": "theme",
     "cat": "Settings",
     "kw": [
@@ -1686,7 +1242,7 @@ window.SUPPORT_KB = [
     "q_ja": "色を変更できますか？",
     "a_ja": "はい。事業所有者は設定でテーマを変更できます。6つのプリセット、スタイルオプション、サイドバー、ボタン、見出し、背景のカスタムカラーがあります。"
   },
-  {
+{
     "id": "promo",
     "cat": "Plans & Billing",
     "kw": [
@@ -1727,7 +1283,7 @@ window.SUPPORT_KB = [
     "q_ja": "Promoオファーはどのように機能しますか？",
     "a_ja": "所有者が設定でオファーとクーポンコードを設定します。お客様はCheckoutまたはCartでクーポンを適用し、割引率分の割引を受けます。"
   },
-  {
+{
     "id": "password_change",
     "cat": "Login & Account",
     "kw": [
@@ -1765,7 +1321,7 @@ window.SUPPORT_KB = [
     "q_ja": "パスワードを変更するにはどうすればよいですか？",
     "a_ja": "ログインページのForgot Passwordを使用して、メールでリセットリンクを受け取るか、サインイン後にChange Passwordを使用してください。"
   },
-  {
+{
     "id": "whatsapp",
     "cat": "Campaigns",
     "kw": [
@@ -1805,7 +1361,7 @@ window.SUPPORT_KB = [
     "q_ja": "WhatsApp送信はいつ使えるようになりますか？",
     "a_ja": "WhatsApp送信はMeta WhatsApp接続後に開始されます。各お客様は自分の認証済みビジネスWhatsApp番号を接続します。それまではキャンペーンはキューに入り、Inbox、Reports、Plannerは準備できています。"
   },
-  {
+{
     "id": "anti_block",
     "cat": "Campaigns",
     "kw": [
@@ -1847,7 +1403,7 @@ window.SUPPORT_KB = [
     "q_ja": "ブロックを避けるにはどうすればよいですか？",
     "a_ja": "opt-inした連絡先にのみ送信してください。少量からゆっくりと開始し、1日の上限を制限以下に保ち、品質を監視してください。1日に何千ものメッセージを一度に送信しないでください。"
   },
-  {
+{
     "id": "support",
     "cat": "Getting Started",
     "kw": [
@@ -1888,7 +1444,7 @@ window.SUPPORT_KB = [
     "q_ja": "どこでヘルプを受けられますか？",
     "a_ja": "任意のページの緑色のチャットアイコンをタップしてこのSupport AIボットに質問するか、FAQsページを開くか、User Guideページを読んで各タブのステップごとのヘルプを確認してください。"
   },
-  {
+{
     "id": "logout",
     "cat": "Login & Account",
     "kw": [
@@ -1928,7 +1484,7 @@ window.SUPPORT_KB = [
     "q_ja": "ログアウトするにはどうすればよいですか？",
     "a_ja": "サイドバーの下部にあるLogoutボタンをタップしてください。メインページに戻ります。"
   },
-  {
+{
     "id": "contacts_why",
     "cat": "Contacts",
     "kw": [
@@ -1968,7 +1524,7 @@ window.SUPPORT_KB = [
     "q_ja": "Contactsページは何のためですか？",
     "a_ja": "Contactsはあなたのオーディエンスです。メッセージを送信できるすべての人です。1人ずつ追加するか、Excel/CSVからインポートし、重複番号と無効な番号を無料でクリーニングし、Segments（タグまたは都市別）にグループ化することで、各キャンペーンが適切な人々に届きます。連絡先がなければ、キャンペーンを送信できません。"
   },
-  {
+{
     "id": "one_roof",
     "cat": "Planner",
     "kw": [
@@ -2011,7 +1567,8 @@ window.SUPPORT_KB = [
     "a_ru": "«Всё под одной крышей» означает всё в одном месте: один календарь показывает ваши кампании и соцпосты вместе, Рост в Отчётах сравнивает последние 7 дней с предыдущими 7 днями для каждого канала, а Правила ответов в Социальном входящем предлагают ответ, когда сообщение клиента содержит ваше ключевое слово. Истории — единственное исключение: ни один API платформы не публикует истории автоматически, поэтому история — это ручное напоминание: вы публикуете её сами в приложении в запланированное время.",
     "a_de": "One Roof bedeutet alles an einem Ort: Ein Kalender zeigt deine Kampagnen und Social Posts gemeinsam, Wachstum in den Berichten vergleicht die letzten 7 Tage mit den vorherigen 7 Tagen für jeden Kanal, und Antwortregeln im Social-Posteingang schlagen eine Antwort vor, wenn die Nachricht eines Kunden dein Schlüsselwort enthält. Stories sind die einzige Ausnahme: Keine Plattform-API postet Stories automatisch, also ist eine Story eine manuelle Erinnerung — du postest sie selbst in der App zur geplanten Zeit.",
     "a_ja": "ワンルーフとは、すべてが一か所にあることです。1つのカレンダーにキャンペーンとソーシャル投稿が一緒に表示され、レポートの成長では各チャンネルの直近7日間とその前の7日間を比較し、ソーシャル受信箱の返信ルールは、顧客のメッセージにキーワードが含まれている場合に返信を提案します。ストーリーだけが例外です。どのプラットフォームAPIもストーリーを自動投稿しないため、ストーリーは手動リマインダーであり、予定時刻にアプリで自分で投稿します。"
-  }  ,{
+  },
+{
     "id": "integrations",
     "cat": "Settings",
     "kw": ["integrations", "connect", "chatgpt", "claude", "ai connect", "connect ai", "whatsapp connect", "api", "gemini"],
@@ -2046,7 +1603,6 @@ window.SUPPORT_KB = [
     "q_ja": "WhatsApp、Email、SMS、自分のAIはどこで接続しますか？",
     "a_ja": "サイドバーから「連携」ページを開いてください。WhatsApp、Email、SMSの接続はそこで設定します。「AIを接続」（ChatGPT、Claude、Gemini、Z.ai）は同じページのPro機能です。AIが下書きとレポートを作成し、送信やウォレット引き落としの前にあなたの承認が必要です。"
   }
-
 ];
 
 (function(){
@@ -2108,7 +1664,7 @@ window.SUPPORT_KB = [
   var themeBtn = "#0a7d4f";
   try { var _lt = JSON.parse(localStorage.getItem("lm_theme") || "{}"); if (_lt.button) themeBtn = _lt.button; } catch(e){}
   var css = ".sb-btn{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:'+themeBtn+';color:#fff;border:none;font-size:26px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3);z-index:9999}"
-  + ".sb-panel{position:fixed;right:18px;bottom:86px;width:360px;max-width:92vw;height:480px;max-height:75vh;background:#fff;border:1px solid #d8e2dc;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:9999;display:flex;flex-direction:column;overflow:hidden;font-family:inherit}"
+  + ".sb-panel{position:fixed;right:18px;bottom:86px;z-index:100000;width:360px;max-width:92vw;height:480px;max-height:75vh;background:var(--cms-card,#fff);color:var(--cms-text,#14201a);border:1px solid var(--cms-border,#d8e2dc);border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:9999;display:flex;flex-direction:column;overflow:hidden;font-family:inherit}"
   + ".sb-head{background:'+themeBtn+';color:#fff;padding:12px 14px;font-weight:700;display:flex;justify-content:space-between;align-items:center}"
   + ".sb-head a{color:#fff;font-size:13px;margin-right:10px;text-decoration:underline}"
   + ".sb-head button{background:none;border:none;color:#fff;font-size:16px;cursor:pointer}"
@@ -2129,7 +1685,7 @@ window.SUPPORT_KB = [
   panel.innerHTML = '<div class="sb-head"><span>🤖 <span id="sbTitle"></span></span><span><a href="/faq.html">FAQs</a><button id="sbSpeak" title="Voice on/off">🔊</button><button id="sbClose">✕</button></span></div><div id="sbMsgs" class="sb-msgs"></div><div id="sbChips" class="sb-chips"></div><div class="sb-input"><input id="sbText" type="text"><button id="sbMic" title="Speak">🎙️</button><button id="sbSend">➤</button></div>';
   document.body.appendChild(btn); document.body.appendChild(panel);
   var msgs = panel.querySelector("#sbMsgs"), input = panel.querySelector("#sbText");
-  var CHIP_IDS = ["start","campaigns_create","wallet","planner","subscription"];
+  var CHIP_IDS = ["start","contacts_add","segments","subscription","support"];
   function addMsg(txt, who){
     var d = document.createElement("div"); d.className = "sb-m sb-" + who; d.textContent = txt;
     msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight;
@@ -2636,7 +2192,7 @@ window.SUPPORT_KB = [
       (document.head || document.documentElement).appendChild(_ic);
     }
   } catch(e){}
-  var NAV = {'/dashboard.html':'home','/command.html':'chat','/integrations.html':'grid','/contacts.html':'users','/composer.html':'sparkles','/campaigns.html':'megaphone','/planner.html':'calendar','/approvals.html':'checksquare','/inbox.html':'inbox','/social_inbox.html':'share','/channels.html':'rss','/reports.html':'chart','/reviews.html':'star','/services.html':'bag','/subscription.html':'card','/checkout.html':'receipt','/team.html':'users','/agency.html':'building','/licence.html':'lock','/guide.html':'book','/faq.html':'help','/cart.html':'bag','/preview.html':'calendar','/customers.html':'users','/sources.html':'upload','/deals.html':'chart','/tasks.html':'checksquare','/timeline.html':'clock','/tickets.html':'message','/segments.html':'filter','/automation.html':'zap','/folder.html':'folder','/assistant.html':'sparkles','/templates.html':'file','/forms.html':'file','/social_inbox.html':'share'};
+  var NAV = {'/dashboard.html':'home','/command.html':'chat','/customers.html':'users','/sources.html':'upload','/deals.html':'chart','/tasks.html':'checksquare','/timeline.html':'clock','/tickets.html':'message','/segments.html':'filter','/automation.html':'zap','/folder.html':'folder','/assistant.html':'sparkles','/inbox.html':'inbox','/templates.html':'file','/approvals.html':'checksquare','/forms.html':'file','/reports.html':'chart','/reviews.html':'star','/services.html':'bag','/subscription.html':'card','/checkout.html':'receipt','/team.html':'users','/agency.html':'building','/licence.html':'lock','/integrations.html':'grid','/guide.html':'book','/faq.html':'help','/cart.html':'bag','/bio.html':'share','/esign.html':'file','/hub.html':'grid','/channels.html':'rss','/contacts.html':'users','/social_inbox.html':'share','/partner.html':'users','/status.html':'checksquare','/terms.html':'file'};
   function stripEmoji(t){ return String(t||'').replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D]/gu,'').replace(/\s+/g,' ').trim(); }
 
   /* ---- rail: dynamic links + tooltip + translated title/aria sync ---- */
