@@ -4,7 +4,7 @@
 // data-i18n -> element text; data-i18n-ph -> input placeholder.
 const LM_LANG = {
   "en": {
-    "cms_top5_title": "Top-5 professional controls",
+    "cms_top5_title": "Professional customer controls",
     "cms_biz_size": "Business size",
     "cms_size_small": "Small",
     "cms_size_medium": "Medium",
@@ -282,7 +282,7 @@ const LM_LANG = {
     "ph_coupon": "Coupon code (e.g. EID20)",
     "gettingStarted": "🚀 Getting Started (5 steps)",
     "whatEachTab": "📱 What each tab does",
-    "safeRules": "🛡️ Safe Sending Rules (Anti-Block)",
+    "safeRules": "Consent & Safe Handoff to SCMS",
     "faqs": "❓ FAQs",
     "complaint": "📧 Complaint / Support Center",
     "sendComplaint": "Send Complaint",
@@ -10379,7 +10379,7 @@ window.LM_KEY = "sb_publishable_X6wRW5Z4zvMg-bndKplOcA_s9CcRtIa";
     else document.addEventListener("DOMContentLoaded", run);
   }
   var sc = document.createElement("script");
-  sc.src = "dict-" + lang + ".js?v=cms22";
+  sc.src = "dict-" + lang + ".js?v=cms23";
   sc.onload = start;
   document.head.appendChild(sc);
 

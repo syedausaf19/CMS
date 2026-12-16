@@ -51,7 +51,7 @@ window.renderAiMarkdown = lmRenderAiMarkdown85;
 window.LM_renderMarkdown = lmRenderAiMarkdown85;
 
 window.SUPPORT_KB = [
-{
+  {
     "id": "start",
     "cat": "Getting Started",
     "kw": [
@@ -94,7 +94,7 @@ window.SUPPORT_KB = [
     "q_ja": "ソフトウェアを使い始めるにはどうすればよいですか？",
     "a_ja": "ログインページでサインアップし、メールを確認して、KYC（事業情報）を完了してから、Dashboardを開いてください。User Guideページでは各タブをステップごとに説明しています。 Googleアカウントでもサインインできます。"
   },
-{
+  {
     "id": "login",
     "cat": "Login & Account",
     "kw": [
@@ -136,7 +136,7 @@ window.SUPPORT_KB = [
     "q_ja": "パスワードを忘れました。どうすればよいですか？",
     "a_ja": "ログインページでForgot Passwordをタップしてください。メールでリセットリンクが届きます。開いて新しいパスワードを設定してください。"
   },
-{
+  {
     "id": "verify",
     "cat": "Login & Account",
     "kw": [
@@ -177,7 +177,7 @@ window.SUPPORT_KB = [
     "q_ja": "メール認証はどのように機能しますか？",
     "a_ja": "サインアップ後、確認リンクをメールでお送りします。クリックして確認してください。見つからない場合は迷惑メールを確認してください。リンクからログインページに戻ります。"
   },
-{
+  {
     "id": "kyc",
     "cat": "Login & Account",
     "kw": [
@@ -218,7 +218,7 @@ window.SUPPORT_KB = [
     "q_ja": "KYCとは何ですか？何を入力すればよいですか？",
     "a_ja": "KYCは初回ログイン後の事業プロフィールです。所有者名、事業名、事業種別、国、都市、住所、WhatsApp番号、事業規模、使用したいチャネルを入力します。"
   },
-{
+  {
     "id": "language",
     "cat": "Getting Started",
     "kw": [
@@ -260,47 +260,21 @@ window.SUPPORT_KB = [
     "q_ja": "言語を変更するにはどうすればよいですか？",
     "a_ja": "Dashboardの言語ドロップダウンを使用してください。15 languagesがあります。一度選択すると、Urdu、Arabic、PersianのRTLを含め、すべての場所に適用されます。"
   },
-{
+  {
     "id": "dashboard",
-    "cat": "Getting Started",
     "kw": [
       "dashboard",
       "home",
       "main",
       "overview"
     ],
+    "cat": "Getting Started",
     "q": "What is on the Dashboard?",
-    "a": "Your wallet balance, total contacts, campaigns and messages, recent campaigns, team banner (if you are a team member) and trial days left. Quick actions open Contacts, Campaigns, Inbox and Reports.",
+    "a": "Your customers, open pipeline value, follow-ups due today and overdue, open tickets, opt-in count and recent activity. Quick actions open Customers, Pipeline, Tasks and Reports.",
     "q_ur": "ڈیش بورڈ پر کیا ہے؟",
-    "a_ur": "آپ کا والیٹ بیلنس، کل رابطے، مہمات اور پیغامات، حالیہ مہمات، ٹیم بینر اور ٹرائل کے باقی دن۔ Quick actions سے Contacts, Campaigns, Inbox اور Reports کھلتے ہیں۔",
-    "q_ar": "ماذا يوجد في Dashboard؟",
-    "a_ar": "رصيد محفظتك، وإجمالي جهات الاتصال، والحملات والرسائل، وأحدث الحملات، وشريط الفريق (إذا كنت عضو فريق)، والأيام المتبقية من التجربة. الإجراءات السريعة تفتح Contacts وCampaigns وInbox وReports.",
-    "q_fa": "در Dashboard چه چیزی هست؟",
-    "a_fa": "موجودی کیف پول، تعداد کل مخاطبان، کمپین‌ها و پیام‌ها، آخرین کمپین‌ها، بنر تیم (اگر عضو تیم هستید) و روزهای باقی‌مانده از دوره آزمایشی. اقدامات سریع Contacts وCampaigns وInbox وReports را باز می‌کنند.",
-    "q_hi": "Dashboard पर क्या है?",
-    "a_hi": "आपका वॉलेट बैलेंस, कुल संपर्क, अभियान और संदेश, हाल के अभियान, टीम बैनर (यदि आप टीम सदस्य हैं) और बचे हुए परीक्षण दिन। त्वरित कार्रवाइयाँ Contacts, Campaigns, Inbox और Reports खोलती हैं।",
-    "q_bn": "Dashboard-এ কী আছে?",
-    "a_bn": "আপনার ওয়ালেট ব্যালেন্স, মোট যোগাযোগ, ক্যাম্পেইন ও বার্তা, সাম্প্রতিক ক্যাম্পেইন, টিম ব্যানার (যদি আপনি টিম সদস্য হন) এবং অবশিষ্ট ট্রায়াল দিন। দ্রুত পদক্ষেপগুলি Contacts, Campaigns, Inbox এবং Reports খোলে।",
-    "q_es": "¿Qué hay en el Dashboard?",
-    "a_es": "Su saldo de billetera, contactos totales, campañas y mensajes, campañas recientes, banner de equipo (si es miembro del equipo) y días de prueba restantes. Las acciones rápidas abren Contacts, Campaigns, Inbox y Reports.",
-    "q_fr": "Que contient le Dashboard ?",
-    "a_fr": "Votre solde de portefeuille, le nombre total de contacts, les campagnes et messages, les campagnes récentes, la bannière d'équipe (si vous êtes membre d'une équipe) et les jours d'essai restants. Les actions rapides ouvrent Contacts, Campaigns, Inbox et Reports.",
-    "q_pt": "O que há no Dashboard?",
-    "a_pt": "Seu saldo de carteira, total de contatos, campanhas e mensagens, campanhas recentes, banner da equipe (se você for membro da equipe) e dias de teste restantes. As ações rápidas abrem Contacts, Campaigns, Inbox e Reports.",
-    "q_tr": "Dashboard'da ne var?",
-    "a_tr": "Cüzdan bakiyeniz, toplam kişiler, kampanyalar ve mesajlar, son kampanyalar, ekip bandı (ekip üyesiyseniz) ve kalan deneme günleri. Hızlı işlemler Contacts, Campaigns, Inbox ve Reports'u açar.",
-    "q_id": "Apa saja yang ada di Dashboard?",
-    "a_id": "Saldo dompet Anda, total kontak, kampanye dan pesan, kampanye terbaru, banner tim (jika Anda anggota tim), dan sisa hari uji coba. Tindakan cepat membuka Contacts, Campaigns, Inbox, dan Reports.",
-    "q_zh": "Dashboard上有什么？",
-    "a_zh": "您的钱包余额、联系人总数、营销活动和消息、最近的营销活动、团队横幅（如果您是团队成员）以及剩余试用天数。快捷操作可打开Contacts、Campaigns、Inbox和Reports。",
-    "q_ru": "Что находится на Dashboard?",
-    "a_ru": "Баланс вашего кошелька, общее число контактов, кампании и сообщения, недавние кампании, баннер команды (если вы участник команды) и оставшиеся дни пробного периода. Быстрые действия открывают Contacts, Campaigns, Inbox и Reports.",
-    "q_de": "Was ist auf dem Dashboard?",
-    "a_de": "Ihr Wallet-Guthaben, Gesamtkontakte, Kampagnen und Nachrichten, aktuelle Kampagnen, Team-Banner (wenn Sie Teammitglied sind) und verbleibende Testtage. Schnellaktionen öffnen Contacts, Campaigns, Inbox und Reports.",
-    "q_ja": "Dashboardには何がありますか？",
-    "a_ja": "ウォレット残高、連絡先総数、キャンペーンとメッセージ、最近のキャンペーン、チームバナー（チームメンバーの場合）、残りのトライアル日数です。クイックアクションからContacts、Campaigns、Inbox、Reportsを開けます。"
+    "a_ur": "آپ کے کسٹمر، کھلی پائپ لائن کی قیمت، آج کے اور تاخیر شدہ فالو اپ، کھلے ٹکٹ، آپٹ اِن تعداد اور حالیہ سرگرمی۔ فوری اقدامات کسٹمر، پائپ لائن، ٹاسک اور رپورٹس کھولتے ہیں۔"
   },
-{
+  {
     "id": "contacts_add",
     "cat": "Contacts",
     "kw": [
@@ -339,7 +313,7 @@ window.SUPPORT_KB = [
     "q_ja": "連絡先を追加するにはどうすればよいですか？",
     "a_ja": "Contactsを開き、追加フォームを使用してください。名前、電話、メール、都市、タグを入力します。メッセージの受信に同意した連絡先にのみopt-inをチェックしてください。"
   },
-{
+  {
     "id": "contacts_import",
     "cat": "Contacts",
     "kw": [
@@ -379,9 +353,8 @@ window.SUPPORT_KB = [
     "q_ja": "ExcelやCSVから連絡先をインポートするにはどうすればよいですか？",
     "a_ja": "ContactsページでImportを使い、ExcelまたはCSVファイルをアップロードしてください。ソフトウェアが重複番号と無効な番号をチェックし、保存前にレポートを表示します。"
   },
-{
+  {
     "id": "contacts_clean",
-    "cat": "Contacts",
     "kw": [
       "clean",
       "cleaning",
@@ -389,40 +362,14 @@ window.SUPPORT_KB = [
       "invalid",
       "data cleaning"
     ],
+    "cat": "Customers",
     "q": "What is data cleaning?",
-    "a": "Data cleaning finds duplicate and invalid numbers in your contacts and lets you remove them. It is free, and you only pay for usable contacts when you send campaigns.",
-    "q_ur": "Data cleaning کیا ہے؟",
-    "a_ur": "Data cleaning آپ کے رابطوں میں ڈپلیکیٹ اور غلط نمبر ڈھونڈ کر ہٹانے دیتی ہے۔ یہ مفت ہے، اور مہم بھیجتے وقت آپ صرف قابلِ استعمال رابطوں کے لیے ادائیگی کرتے ہیں۔",
-    "q_ar": "ما هو تنظيف البيانات؟",
-    "a_ar": "تنظيف البيانات يجد الأرقام المكررة وغير الصالحة في جهات اتصالك ويتيح لك إزالتها. إنه مجاني، وتدفع فقط مقابل جهات الاتصال القابلة للاستخدام عند إرسال الحملات.",
-    "q_fa": "پاکسازی داده‌ها چیست؟",
-    "a_fa": "پاکسازی داده‌ها شماره‌های تکراری و نامعتبر را در مخاطبان شما پیدا می‌کند و امکان حذف آن‌ها را می‌دهد. رایگان است و هنگام ارسال کمپین فقط برای مخاطبان قابل‌استفاده پرداخت می‌کنید.",
-    "q_hi": "डेटा सफ़ाई क्या है?",
-    "a_hi": "डेटा सफ़ाई आपके संपर्कों में डुप्लिकेट और अमान्य नंबर ढूँढती है और आपको उन्हें हटाने देती है। यह मुफ़्त है, और अभियान भेजते समय आप केवल उपयोगी संपर्कों के लिए भुगतान करते हैं।",
-    "q_bn": "ডেটা পরিষ্কার করা কী?",
-    "a_bn": "ডেটা পরিষ্কার করা আপনার যোগাযোগগুলিতে ডুপ্লিকেট এবং অবৈধ নম্বর খুঁজে বের করে এবং সেগুলি সরাতে দেয়। এটি বিনামূল্যে, এবং ক্যাম্পেইন পাঠানোর সময় আপনি শুধুমাত্র ব্যবহারযোগ্য যোগাযোগের জন্য অর্থ প্রদান করেন।",
-    "q_es": "¿Qué es la limpieza de datos?",
-    "a_es": "La limpieza de datos encuentra los números duplicados e inválidos en sus contactos y le permite eliminarlos. Es gratuita, y solo paga por los contactos utilizables cuando envía campañas.",
-    "q_fr": "Qu'est-ce que le nettoyage des données ?",
-    "a_fr": "Le nettoyage des données trouve les numéros en double et invalides dans vos contacts et vous permet de les supprimer. C'est gratuit, et vous ne payez que pour les contacts utilisables lorsque vous envoyez des campagnes.",
-    "q_pt": "O que é limpeza de dados?",
-    "a_pt": "A limpeza de dados encontra números duplicados e inválidos em seus contatos e permite removê-los. É gratuita, e você só paga pelos contatos utilizáveis ao enviar campanhas.",
-    "q_tr": "Veri temizleme nedir?",
-    "a_tr": "Veri temizleme, kişilerinizdeki yinelenen ve geçersiz numaraları bulur ve kaldırmanıza olanak tanır. Ücretsizdir ve kampanya gönderirken yalnızca kullanılabilir kişiler için ödeme yaparsınız.",
-    "q_id": "Apa itu pembersihan data?",
-    "a_id": "Pembersihan data menemukan nomor duplikat dan tidak valid di kontak Anda dan memungkinkan Anda menghapusnya. Gratis, dan Anda hanya membayar untuk kontak yang dapat digunakan saat mengirim kampanye.",
-    "q_zh": "什么是数据清理？",
-    "a_zh": "数据清理会找出您联系人中的重复和无效号码，并让您将其删除。这是免费的，发送营销活动时您只需为可用的联系人付费。",
-    "q_ru": "Что такое очистка данных?",
-    "a_ru": "Очистка данных находит повторяющиеся и недействительные номера в ваших контактах и позволяет удалить их. Это бесплатно, и вы платите только за пригодные контакты при отправке кампаний.",
-    "q_de": "Was ist Datenbereinigung?",
-    "a_de": "Die Datenbereinigung findet doppelte und ungültige Nummern in Ihren Kontakten und lässt Sie diese entfernen. Sie ist kostenlos, und Sie zahlen beim Versenden von Kampagnen nur für nutzbare Kontakte.",
-    "q_ja": "データクリーニングとは何ですか？",
-    "a_ja": "データクリーニングは、連絡先の中の重複番号と無効な番号を見つけて削除できる機能です。無料で、キャンペーン送信時に使用可能な連絡先に対してのみ料金がかかります。"
+    "a": "Data cleaning finds duplicate and invalid numbers in your customer list and lets you merge or remove them. It is included in CMS; sending charges, when you send from SCMS, are calculated separately there.",
+    "q_ur": "ڈیٹا کلیننگ کیا ہے؟",
+    "a_ur": "ڈیٹا کلیننگ آپ کی کسٹمر فہرست میں دہرے اور غلط نمبر تلاش کرتی ہے اور آپ انہیں ملا یا حذف کر سکتے ہیں۔ یہ CMS میں شامل ہے؛ SCMS سے بھیجنے کے چارجز وہاں الگ سے حساب ہوتے ہیں۔"
   },
-{
+  {
     "id": "segments",
-    "cat": "Contacts",
     "kw": [
       "segment",
       "segments",
@@ -431,40 +378,14 @@ window.SUPPORT_KB = [
       "tag",
       "city"
     ],
+    "cat": "Customers",
     "q": "What are segments?",
-    "a": "Segments are saved groups of contacts by tag or city. Create one in Contacts under Segments, then choose it when creating a campaign to message only that group.",
-    "q_ur": "Segments کیا ہیں؟",
-    "a_ur": "Segments ٹیگ یا شہر کے لحاظ سے رابطوں کے محفوظ شدہ گروپ ہیں۔ Contacts میں Segments سے بنائیں، پھر مہم بناتے وقت صرف اس گروپ کو منتخب کریں۔",
-    "q_ar": "ما هي Segments؟",
-    "a_ar": "Segments هي مجموعات محفوظة من جهات الاتصال حسب العلامة أو المدينة. أنشئ واحدة في Contacts ضمن Segments، ثم اخترها عند إنشاء حملة لمراسلة تلك المجموعة فقط.",
-    "q_fa": "Segments چیست؟",
-    "a_fa": "Segments گروه‌های ذخیره‌شده مخاطبان بر اساس برچسب یا شهر هستند. یکی را در Contacts زیر Segments بسازید، سپس هنگام ساخت کمپین آن را انتخاب کنید تا فقط به آن گروه پیام بدهید.",
-    "q_hi": "Segments क्या हैं?",
-    "a_hi": "Segments टैग या शहर के अनुसार संपर्कों के सहेजे गए समूह हैं। Contacts में Segments के अंतर्गत एक बनाएँ, फिर अभियान बनाते समय उसे चुनें ताकि केवल उस समूह को संदेश जाए।",
-    "q_bn": "Segments কী?",
-    "a_bn": "Segments হল ট্যাগ বা শহর অনুযায়ী যোগাযোগের সংরক্ষিত গোষ্ঠী। Contacts-এ Segments-এর অধীনে একটি তৈরি করুন, তারপর ক্যাম্পেইন তৈরির সময় সেটি বেছে নিন যাতে শুধুমাত্র সেই গোষ্ঠীকে বার্তা যায়।",
-    "q_es": "¿Qué son los Segments?",
-    "a_es": "Los Segments son grupos guardados de contactos por etiqueta o ciudad. Cree uno en Contacts, en Segments, y luego elíjalo al crear una campaña para enviar mensajes solo a ese grupo.",
-    "q_fr": "Que sont les Segments ?",
-    "a_fr": "Les Segments sont des groupes enregistrés de contacts par étiquette ou par ville. Créez-en un dans Contacts, sous Segments, puis choisissez-le lors de la création d'une campagne pour envoyer des messages uniquement à ce groupe.",
-    "q_pt": "O que são Segments?",
-    "a_pt": "Segments são grupos salvos de contatos por etiqueta ou cidade. Crie um em Contacts, em Segments, e depois escolha-o ao criar uma campanha para enviar mensagens apenas a esse grupo.",
-    "q_tr": "Segments nedir?",
-    "a_tr": "Segments, etiket veya şehre göre kişilerin kaydedilmiş gruplarıdır. Contacts'ta Segments altında bir tane oluşturun, ardından kampanya oluştururken onu seçin; böylece yalnızca o gruba mesaj gönderilir.",
-    "q_id": "Apa itu Segments?",
-    "a_id": "Segments adalah grup kontak tersimpan berdasarkan tag atau kota. Buat satu di Contacts di bawah Segments, lalu pilih saat membuat kampanye untuk mengirim pesan hanya ke grup itu.",
-    "q_zh": "什么是Segments？",
-    "a_zh": "Segments是按标签或城市保存的联系人分组。在Contacts的Segments下创建一个，然后在创建营销活动时选择它，只向该组发送消息。",
-    "q_ru": "Что такое Segments?",
-    "a_ru": "Segments — это сохранённые группы контактов по тегу или городу. Создайте группу в Contacts в разделе Segments, затем выберите её при создании кампании, чтобы писать только этой группе.",
-    "q_de": "Was sind Segments?",
-    "a_de": "Segments sind gespeicherte Kontaktgruppen nach Tag oder Stadt. Erstellen Sie eines in Contacts unter Segments und wählen Sie es dann beim Erstellen einer Kampagne, um nur dieser Gruppe Nachrichten zu senden.",
-    "q_ja": "Segmentsとは何ですか？",
-    "a_ja": "Segmentsは、タグまたは都市別に保存された連絡先グループです。ContactsのSegmentsで作成し、キャンペーン作成時に選択すると、そのグループにのみメッセージを送信できます。"
+    "a": "Segments are saved groups of customers by tag, city or consent. Only opted-in customers are counted when a segment goes to SCMS for sending, after full calculation and your approval.",
+    "q_ur": "سیگمنٹ کیا ہیں؟",
+    "a_ur": "سیگمنٹ ٹیگ، شہر یا اجازت کے مطابق کسٹمر کے محفوظ گروپ ہیں۔ جب کوئی سیگمنٹ بھیجنے کے لیے SCMS جاتا ہے تو صرف آپٹ اِن کسٹمر گنے جاتے ہیں، مکمل حساب اور آپ کی منظوری کے بعد۔"
   },
-{
+  {
     "id": "wallet",
-    "cat": "Wallet & Payments",
     "kw": [
       "wallet",
       "recharge",
@@ -472,80 +393,28 @@ window.SUPPORT_KB = [
       "top up",
       "add money"
     ],
-    "q": "How do I recharge my wallet?",
-    "a": "Your wallet pays for message usage. Recharge it from the Dashboard or Subscription page. Campaigns need wallet balance — without it, sending is blocked.",
-    "q_ur": "والیٹ ری چارج کیسے کروں؟",
-    "a_ur": "آپ کا والیٹ پیغامات کی ادائیگی کے لیے ہے۔ ڈیش بورڈ یا Subscription پیج سے ری چارج کریں۔ مہمات کے لیے والیٹ بیلنس ضروری ہے۔",
-    "q_ar": "كيف أشحن محفظتي؟",
-    "a_ar": "محفظتك تدفع مقابل استخدام الرسائل. اشحنها من Dashboard أو صفحة Subscription. Campaigns تحتاج رصيداً في المحفظة — بدونه، يُمنع الإرسال.",
-    "q_fa": "چگونه کیف پول خود را شارژ کنم؟",
-    "a_fa": "کیف پول شما هزینه استفاده از پیام‌ها را می‌پردازد. آن را از Dashboard یا صفحه Subscription شارژ کنید. Campaigns به موجودی کیف پول نیاز دارند — بدون آن، ارسال مسدود می‌شود.",
-    "q_hi": "मैं अपना वॉलेट कैसे रिचार्ज करूँ?",
-    "a_hi": "आपका वॉलेट संदेश उपयोग के लिए भुगतान करता है। उसे Dashboard या Subscription पेज से रिचार्ज करें। Campaigns को वॉलेट बैलेंस चाहिए — उसके बिना भेजना अवरुद्ध है।",
-    "q_bn": "আমি কীভাবে আমার ওয়ালেট রিচার্জ করব?",
-    "a_bn": "আপনার ওয়ালেট বার্তা ব্যবহারের জন্য অর্থ প্রদান করে। Dashboard বা Subscription পেজ থেকে এটি রিচার্জ করুন। Campaigns-এর জন্য ওয়ালেট ব্যালেন্স প্রয়োজন — এটি ছাড়া পাঠানো বন্ধ থাকে।",
-    "q_es": "¿Cómo recargo mi billetera?",
-    "a_es": "Su billetera paga el uso de mensajes. Recárguela desde el Dashboard o la página Subscription. Campaigns necesitan saldo en la billetera — sin él, el envío está bloqueado.",
-    "q_fr": "Comment recharger mon portefeuille ?",
-    "a_fr": "Votre portefeuille paie l'utilisation des messages. Rechargez-le depuis le Dashboard ou la page Subscription. Campaigns ont besoin d'un solde de portefeuille — sans lui, l'envoi est bloqué.",
-    "q_pt": "Como recarrego minha carteira?",
-    "a_pt": "Sua carteira paga pelo uso de mensagens. Recarregue-a no Dashboard ou na página Subscription. Campaigns precisam de saldo na carteira — sem ele, o envio é bloqueado.",
-    "q_tr": "Cüzdanımı nasıl yüklerim?",
-    "a_tr": "Cüzdanınız mesaj kullanımı için ödeme yapar. Dashboard veya Subscription sayfasından yükleyin. Campaigns cüzdan bakiyesi gerektirir — olmadan gönderim engellenir.",
-    "q_id": "Bagaimana cara mengisi ulang dompet saya?",
-    "a_id": "Dompet Anda membayar penggunaan pesan. Isi ulang dari Dashboard atau halaman Subscription. Campaigns membutuhkan saldo dompet — tanpanya, pengiriman diblokir.",
-    "q_zh": "如何给钱包充值？",
-    "a_zh": "您的钱包用于支付消息费用。从Dashboard或Subscription页面充值。Campaigns需要钱包余额——没有余额，发送将被阻止。",
-    "q_ru": "Как пополнить кошелёк?",
-    "a_ru": "Ваш кошелёк оплачивает использование сообщений. Пополните его с Dashboard или со страницы Subscription. Campaigns нужен баланс кошелька — без него отправка заблокирована.",
-    "q_de": "Wie lade ich mein Wallet auf?",
-    "a_de": "Ihr Wallet bezahlt die Nachrichtennutzung. Laden Sie es über das Dashboard oder die Seite Subscription auf. Campaigns benötigen Wallet-Guthaben — ohne Guthaben ist der Versand blockiert.",
-    "q_ja": "ウォレットにチャージするにはどうすればよいですか？",
-    "a_ja": "ウォレットはメッセージ利用料の支払いに使います。DashboardまたはSubscriptionページからチャージしてください。Campaignsにはウォレット残高が必要です。残高がないと送信はブロックされます."
-  },
-{
-    "id": "trial",
     "cat": "Plans & Billing",
+    "q": "What does CMS charge for, and what is charged separately?",
+    "a": "CMS charges for your customer software plan (Base $72, Advance $149, Pro $199 per month by default, yearly discounted; prices are set by the owner). Sending charges are separate in SCMS: prepaid, with the full calculation and your approval before any send. Real payment: Coming Soon.",
+    "q_ur": "CMS کس چیز کے چارجز لیتا ہے اور کیا الگ سے چارج ہوتا ہے؟",
+    "a_ur": "CMS آپ کے کسٹمر سافٹ ویئر پلان کے چارجز لیتا ہے (بنیادی $72، ایڈوانس $149، پرو $199 ماہانہ بطور ڈیفالٹ، سالانہ رعایت کے ساتھ؛ قیمتیں مالک طے کرتا ہے)۔ بھیجنے کے چارجز SCMS میں الگ ہیں: پری پیڈ، کسی بھی بھیجنے سے پہلے مکمل حساب اور آپ کی منظوری کے ساتھ۔ اصل ادائیگی: جلد آ رہی ہے۔"
+  },
+  {
+    "id": "trial",
     "kw": [
       "trial",
       "free trial",
       "14 days",
       "test"
     ],
+    "cat": "Plans & Billing",
     "q": "How does the 14-day trial work?",
-    "a": "New businesses get a 14-day trial with limited features. Broadcast is locked except 5 test messages. Subscribe to unlock full sending.",
+    "a": "New businesses get a 14-day trial with limited features; paid features stay locked and sending is locked in trial. Card required, not charged during trial. Subscribe to unlock your full CMS plan.",
     "q_ur": "14 دن کا ٹرائل کیسے کام کرتا ہے؟",
-    "a_ur": "نئے کاروبار کو 14 دن کا ٹرائل ملتا ہے۔ Broadcast بند ہوتی ہے سوائے 5 ٹیسٹ پیغامات کے۔ مکمل بھیجنے کے لیے سبسکرائب کریں۔",
-    "q_ar": "كيف تعمل التجربة المجانية لمدة 14-day؟",
-    "a_ar": "تحصل الأنشطة التجارية الجديدة على تجربة 14-day بميزات محدودة. البث مقفل باستثناء 5 test messages. اشترك لفتح الإرسال الكامل.",
-    "q_fa": "دوره آزمایشی 14-day چگونه کار می‌کند؟",
-    "a_fa": "کسب‌وکارهای جدید یک دوره آزمایشی 14-day با امکانات محدود دریافت می‌کنند. ارسال انبوه قفل است، به‌جز 5 test messages. برای باز کردن ارسال کامل، اشتراک بگیرید.",
-    "q_hi": "14-day ट्रायल कैसे काम करता है?",
-    "a_hi": "नए व्यवसायों को सीमित सुविधाओं के साथ 14-day ट्रायल मिलता है। प्रसारण 5 test messages को छोड़कर लॉक है। पूर्ण भेजने को अनलॉक करने के लिए सब्सक्राइब करें।",
-    "q_bn": "14-day ট্রায়াল কীভাবে কাজ করে?",
-    "a_bn": "নতুন ব্যবসাগুলি সীমিত বৈশিষ্ট্য সহ 14-day ট্রায়াল পায়। সম্প্রচার 5 test messages ছাড়া লক থাকে। সম্পূর্ণ পাঠানো আনলক করতে সাবস্ক্রাইব করুন।",
-    "q_es": "¿Cómo funciona la prueba de 14-day?",
-    "a_es": "Los negocios nuevos reciben una prueba de 14-day con funciones limitadas. La difusión está bloqueada excepto 5 test messages. Suscríbase para desbloquear el envío completo.",
-    "q_fr": "Comment fonctionne l'essai de 14-day ?",
-    "a_fr": "Les nouvelles entreprises reçoivent un essai de 14-day avec des fonctionnalités limitées. La diffusion est verrouillée sauf 5 test messages. Abonnez-vous pour débloquer l'envoi complet.",
-    "q_pt": "Como funciona o teste de 14-day?",
-    "a_pt": "Novas empresas recebem um teste de 14-day com recursos limitados. A transmissão fica bloqueada, exceto 5 test messages. Assine para desbloquear o envio completo.",
-    "q_tr": "14-day deneme nasıl çalışır?",
-    "a_tr": "Yeni işletmeler sınırlı özelliklerle 14-day deneme alır. Yayın, 5 test messages dışında kilitlidir. Tam gönderimi açmak için abone olun.",
-    "q_id": "Bagaimana cara kerja uji coba 14-day?",
-    "a_id": "Bisnis baru mendapatkan uji coba 14-day dengan fitur terbatas. Siaran terkunci kecuali 5 test messages. Berlangganan untuk membuka pengiriman penuh.",
-    "q_zh": "14-day试用如何工作？",
-    "a_zh": "新企业可获得功能有限的14-day试用。除5 test messages外，群发功能处于锁定状态。订阅以解锁完整发送功能。",
-    "q_ru": "Как работает пробный период 14-day?",
-    "a_ru": "Новые компании получают пробный период 14-day с ограниченными функциями. Рассылка заблокирована, кроме 5 test messages. Оформите подписку, чтобы разблокировать полную отправку.",
-    "q_de": "Wie funktioniert die 14-day-Testphase?",
-    "a_de": "Neue Unternehmen erhalten eine 14-day-Testphase mit eingeschränkten Funktionen. Der Versand ist gesperrt, außer 5 test messages. Abonnieren Sie, um den vollständigen Versand freizuschalten.",
-    "q_ja": "14-dayトライアルはどのように機能しますか？",
-    "a_ja": "新しい事業には、機能限定の14-dayトライアルが提供されます。ブロードキャストは5 test messagesを除きロックされています。フル送信を解除するにはサブスクライブしてください。"
+    "a_ur": "نئے کاروباروں کو محدود فیچرز کے ساتھ 14 دن کا ٹرائل ملتا ہے؛ ادا شدہ فیچرز بند رہتے ہیں اور ٹرائل میں بھیجنا بند ہوتا ہے۔ کارڈ درکار ہے، ٹرائل کے دوران چارج نہیں ہوتا۔ مکمل CMS پلان کھولنے کے لیے سبسکرائب کریں۔"
   },
-{
+  {
     "id": "voice",
-    "cat": "Campaigns",
     "kw": [
       "voice",
       "mic",
@@ -553,40 +422,14 @@ window.SUPPORT_KB = [
       "talk",
       "dictate"
     ],
+    "cat": "Customers",
     "q": "How does voice work in the software?",
-    "a": "Tap the 🎙️ mic button next to any message, caption, reply or search box and speak — your words appear as text. The Support AI bot also listens: tap its 🎙️ button, ask your question by voice, and it answers in your language — and speaks the answer aloud (tap 🔊 to mute it). Chrome browser works best.",
-    "q_ur": "سافٹ ویئر میں وائس کیسے کام کرتی ہے؟",
-    "a_ur": "کسی بھی پیغام، کیپشن، جواب یا سرچ باکس کے ساتھ 🎙️ mic بٹن دبائیں اور بولیں — آپ کے الفاظ متن بن جائیں گے۔ Support AI bot بھی سنتا ہے: اس کا 🎙️ بٹن دبائیں، وائس سے سوال پوچھیں، اور وہ آپ کی زبان میں جواب دے گا — اور جواب بول کر بھی سنائے گا (خاموش کرنے کے لیے 🔊 دبائیں)۔ Chrome بہترین ہے۔",
-    "q_ar": "كيف يعمل الصوت في البرنامج؟",
-    "a_ar": "اضغط زر الميكروفون 🎙️ بجانب أي رسالة أو تعليق أو رد أو مربع بحث وتحدث — ستظهر كلماتك كنص. بوت Support AI يستمع أيضاً: اضغط زر 🎙️ الخاص به، واسأل سؤالك بالصوت، وسيجيب بلغتك — وينطق الإجابة بصوت عالٍ (اضغط 🔊 لكتمه). متصفح Chrome يعمل بشكل أفضل.",
-    "q_fa": "صدا در نرم‌افزار چگونه کار می‌کند؟",
-    "a_fa": "دکمه میکروفون 🎙️ کنار هر پیام، کپشن، پاسخ یا جعبه جستجو را بزنید و صحبت کنید — کلمات شما به‌صورت متن ظاهر می‌شوند. ربات Support AI هم گوش می‌دهد: دکمه 🎙️ آن را بزنید، سؤال خود را با صدا بپرسید، و به زبان شما پاسخ می‌دهد — و پاسخ را با صدای بلند می‌خواند (برای بی‌صدا کردن 🔊 را بزنید). مرورگر Chrome بهترین کارکرد را دارد.",
-    "q_hi": "सॉफ़्टवेयर में वॉइस कैसे काम करती है?",
-    "a_hi": "किसी भी संदेश, कैप्शन, उत्तर या खोज बॉक्स के बगल में 🎙️ माइक बटन दबाएँ और बोलें — आपके शब्द टेक्स्ट बन जाएँगे। Support AI बॉट भी सुनता है: उसका 🎙️ बटन दबाएँ, अपना प्रश्न वॉइस से पूछें, और वह आपकी भाषा में उत्तर देगा — और उत्तर ज़ोर से बोलेगा भी (म्यूट करने के लिए 🔊 दबाएँ)। Chrome ब्राउज़र सबसे अच्छा काम करता है।",
-    "q_bn": "সফটওয়্যারে ভয়েস কীভাবে কাজ করে?",
-    "a_bn": "যেকোনো বার্তা, ক্যাপশন, উত্তর বা অনুসন্ধান বাক্সের পাশে 🎙️ মাইক বোতাম চাপুন এবং বলুন — আপনার শব্দগুলি টেক্সট হয়ে যাবে। Support AI বটও শোনে: এর 🎙️ বোতাম চাপুন, ভয়েসে আপনার প্রশ্ন জিজ্ঞাসা করুন, এবং এটি আপনার ভাষায় উত্তর দেবে — এবং উত্তরটি জোরে বলেও শোনাবে (নীরব করতে 🔊 চাপুন)। Chrome ব্রাউজার সবচেয়ে ভালো কাজ করে।",
-    "q_es": "¿Cómo funciona la voz en el software?",
-    "a_es": "Toque el botón de micrófono 🎙️ junto a cualquier mensaje, título, respuesta o cuadro de búsqueda y hable — sus palabras aparecerán como texto. El bot Support AI también escucha: toque su botón 🎙️, pregunte por voz, y responderá en su idioma — y dirá la respuesta en voz alta (toque 🔊 para silenciarlo). El navegador Chrome funciona mejor.",
-    "q_fr": "Comment fonctionne la voix dans le logiciel ?",
-    "a_fr": "Appuyez sur le bouton micro 🎙️ à côté de n'importe quel message, légende, réponse ou champ de recherche et parlez — vos mots apparaîtront sous forme de texte. Le bot Support AI écoute aussi : appuyez sur son bouton 🎙️, posez votre question à voix haute, et il répondra dans votre langue — et dira la réponse à voix haute (appuyez sur 🔊 pour le mettre en sourdine). Le navigateur Chrome fonctionne le mieux.",
-    "q_pt": "Como a voz funciona no software?",
-    "a_pt": "Toque no botão de microfone 🎙️ ao lado de qualquer mensagem, legenda, resposta ou caixa de pesquisa e fale — suas palavras aparecerão como texto. O bot Support AI também ouve: toque no botão 🎙️ dele, pergunte por voz, e ele responderá no seu idioma — e dirá a resposta em voz alta (toque em 🔊 para silenciá-lo). O navegador Chrome funciona melhor.",
-    "q_tr": "Yazılımda ses nasıl çalışır?",
-    "a_tr": "Herhangi bir mesaj, başlık, yanıt veya arama kutusunun yanındaki 🎙️ mikrofon düğmesine dokunun ve konuşun — sözleriniz metin olarak görünür. Support AI botu da dinler: 🎙️ düğmesine dokunun, sorunuzu sesle sorun; bot dilinizde yanıt verir — ve yanıtı sesli olarak da söyler (sessize almak için 🔊 düğmesine dokunun). Chrome tarayıcısı en iyi çalışır.",
-    "q_id": "Bagaimana cara kerja suara dalam perangkat lunak?",
-    "a_id": "Ketuk tombol mikrofon 🎙️ di samping pesan, keterangan, balasan, atau kotak pencarian apa pun dan bicaralah — kata-kata Anda akan muncul sebagai teks. Bot Support AI juga mendengarkan: ketuk tombol 🎙️-nya, tanyakan pertanyaan Anda dengan suara, dan bot akan menjawab dalam bahasa Anda — dan mengucapkan jawabannya dengan lantang (ketuk 🔊 untuk membisukannya). Browser Chrome bekerja paling baik.",
-    "q_zh": "软件中的语音如何工作？",
-    "a_zh": "点击任何消息、标题、回复或搜索框旁边的🎙️麦克风按钮并说话——您的话语将显示为文本。Support AI机器人也会聆听：点击它的🎙️按钮，用语音提问，它会用您的语言回答——并大声读出答案（点击🔊可静音）。Chrome浏览器效果最佳。",
-    "q_ru": "Как работает голос в программе?",
-    "a_ru": "Нажмите кнопку микрофона 🎙️ рядом с любым сообщением, подписью, ответом или полем поиска и говорите — ваши слова появятся в виде текста. Бот Support AI тоже слушает: нажмите его кнопку 🎙️, задайте вопрос голосом, и он ответит на вашем языке — и произнесёт ответ вслух (нажмите 🔊, чтобы выключить звук). Лучше всего работает браузер Chrome.",
-    "q_de": "Wie funktioniert Sprache in der Software?",
-    "a_de": "Tippen Sie auf die Mikrofontaste 🎙️ neben einer beliebigen Nachricht, Bildunterschrift, Antwort oder einem Suchfeld und sprechen Sie — Ihre Worte erscheinen als Text. Auch der Support AI-Bot hört zu: Tippen Sie auf seine 🎙️-Taste, stellen Sie Ihre Frage per Sprache, und er antwortet in Ihrer Sprache — und spricht die Antwort laut vor (tippen Sie auf 🔊, um ihn stummzuschalten). Der Browser Chrome funktioniert am besten.",
-    "q_ja": "ソフトウェアで音声はどのように機能しますか？",
-    "a_ja": "メッセージ、キャプション、返信、検索ボックスの横にある🎙️マイクボタンをタップして話してください。言葉がテキストとして表示されます。Support AIボットも聞いています。🎙️ボタンをタップして音声で質問すると、あなたの言語で回答し、回答を音声で読み上げます（ミュートするには🔊をタップ）。Chromeブラウザが最適です。"
+    "a": "Tap the mic button next to a search, note or command box and speak — your words appear as text. The Support AI bot also listens: tap its mic button and ask your question by voice.",
+    "q_ur": "سافٹ ویئر میں آواز کیسے کام کرتی ہے؟",
+    "a_ur": "تلاش، نوٹ یا کمانڈ باکس کے ساتھ مائیک بٹن دبائیں اور بولیں — آپ کے الفاظ متن بن جائیں گے۔ سپورٹ AI بوٹ بھی سنتا ہے: اس کا مائیک بٹن دبائیں اور آواز سے سوال پوچھیں۔"
   },
-{
+  {
     "id": "inbox",
-    "cat": "Campaigns",
     "kw": [
       "inbox",
       "reply",
@@ -594,40 +437,14 @@ window.SUPPORT_KB = [
       "chat",
       "messages"
     ],
+    "cat": "Customers",
     "q": "How does the Inbox work?",
-    "a": "The Inbox has three panels: chat list, conversation bubbles and contact details. Replies you send are queued and delivered once the channel is connected. Tap the 🎙️ mic button to dictate your reply by voice.",
-    "q_ur": "Inbox کیسے کام کرتا ہے؟",
-    "a_ur": "Inbox میں تین پینل ہیں: چیٹ لسٹ، گفتگو اور رابطے کی تفصیل۔ آپ کے جوابات قطار میں لگ کر چینل کنیکٹ ہونے پر بھیجے جاتے ہیں۔ جواب وائس سے لکھنے کے لیے 🎙️ mic بٹن دبائیں۔",
-    "q_ar": "كيف يعمل Inbox؟",
-    "a_ar": "يحتوي Inbox على ثلاث لوحات: قائمة المحادثات، وفقاعات المحادثة، وتفاصيل جهة الاتصال. الردود التي ترسلها تدخل قائمة الانتظار وتُسلَّم بمجرد اتصال القناة. اضغط زر الميكروفون 🎙️ لإملاء ردك بالصوت.",
-    "q_fa": "Inbox چگونه کار می‌کند؟",
-    "a_fa": "Inbox سه پنل دارد: فهرست گفتگوها، حباب‌های گفتگو و جزئیات مخاطب. پاسخ‌هایی که می‌فرستید در صف قرار می‌گیرند و پس از اتصال کانال تحویل داده می‌شوند. برای دیکته پاسخ با صدا، دکمه میکروفون 🎙️ را بزنید.",
-    "q_hi": "Inbox कैसे काम करता है?",
-    "a_hi": "Inbox में तीन पैनल हैं: चैट सूची, बातचीत के बुलबुले और संपर्क विवरण। आपके भेजे गए उत्तर कतार में लगते हैं और चैनल जुड़ने पर पहुँचाए जाते हैं। अपना उत्तर वॉइस से लिखने के लिए 🎙️ माइक बटन दबाएँ।",
-    "q_bn": "Inbox কীভাবে কাজ করে?",
-    "a_bn": "Inbox-এ তিনটি প্যানেল রয়েছে: চ্যাট তালিকা, কথোপকথনের বুদবুদ এবং যোগাযোগের বিবরণ। আপনার পাঠানো উত্তরগুলি সারিতে যায় এবং চ্যানেল সংযুক্ত হলে পৌঁছে দেওয়া হয়। ভয়েসে আপনার উত্তর লিখতে 🎙️ মাইক বোতাম চাপুন।",
-    "q_es": "¿Cómo funciona el Inbox?",
-    "a_es": "El Inbox tiene tres paneles: lista de chats, burbujas de conversación y detalles del contacto. Las respuestas que envía entran en cola y se entregan una vez conectado el canal. Toque el botón de micrófono 🎙️ para dictar su respuesta por voz.",
-    "q_fr": "Comment fonctionne l'Inbox ?",
-    "a_fr": "L'Inbox comporte trois panneaux : liste des discussions, bulles de conversation et détails du contact. Les réponses que vous envoyez sont mises en file d'attente et livrées une fois le canal connecté. Appuyez sur le bouton micro 🎙️ pour dicter votre réponse à voix haute.",
-    "q_pt": "Como funciona o Inbox?",
-    "a_pt": "O Inbox tem três painéis: lista de conversas, bolhas de conversa e detalhes do contato. As respostas que você envia entram na fila e são entregues quando o canal é conectado. Toque no botão de microfone 🎙️ para ditar sua resposta por voz.",
-    "q_tr": "Inbox nasıl çalışır?",
-    "a_tr": "Inbox'un üç paneli vardır: sohbet listesi, konuşma baloncukları ve kişi ayrıntıları. Gönderdiğiniz yanıtlar sıraya girer ve kanal bağlandığında teslim edilir. Yanıtınızı sesle yazdırmak için 🎙️ mikrofon düğmesine dokunun.",
-    "q_id": "Bagaimana cara kerja Inbox?",
-    "a_id": "Inbox memiliki tiga panel: daftar obrolan, gelembung percakapan, dan detail kontak. Balasan yang Anda kirim mengantre dan dikirim setelah saluran terhubung. Ketuk tombol mikrofon 🎙️ untuk mendikte balasan Anda dengan suara.",
-    "q_zh": "Inbox如何工作？",
-    "a_zh": "Inbox有三个面板：聊天列表、对话气泡和联系人详情。您发送的回复会排队，待渠道连接后送达。点击🎙️麦克风按钮可通过语音口述回复。",
-    "q_ru": "Как работает Inbox?",
-    "a_ru": "В Inbox три панели: список чатов, облачка беседы и данные контакта. Отправленные вами ответы встают в очередь и доставляются после подключения канала. Нажмите кнопку микрофона 🎙️, чтобы надиктовать ответ голосом.",
-    "q_de": "Wie funktioniert der Inbox?",
-    "a_de": "Der Inbox hat drei Bereiche: Chatliste, Gesprächsblasen und Kontaktdetails. Antworten, die Sie senden, werden in die Warteschlange gestellt und nach der Kanalverbindung zugestellt. Tippen Sie auf die Mikrofontaste 🎙️, um Ihre Antwort per Sprache zu diktieren.",
-    "q_ja": "Inboxはどのように機能しますか？",
-    "a_ja": "Inboxには3つのパネルがあります。チャットリスト、会話バブル、連絡先詳細です。送信した返信はキューに入り、チャネルが接続されると配信されます。🎙️マイクボタンをタップすると、返信を音声で入力できます。"
+    "a": "The Inbox keeps customer conversations on one timeline with assignment and internal notes. Live replies start after your channel is connected — Coming Soon until then; sending is done from SCMS after calculation and your approval.",
+    "q_ur": "ان باکس کیسے کام کرتا ہے؟",
+    "a_ur": "ان باکس کسٹمر کی گفتگو ایک ٹائم لائن پر اسائنمنٹ اور اندرونی نوٹس کے ساتھ رکھتا ہے۔ لائیو جوابات آپ کے چینل کے جڑنے کے بعد شروع ہوتے ہیں — تب تک جلد آ رہا ہے؛ بھیجنا SCMS سے حساب اور آپ کی منظوری کے بعد ہوتا ہے۔"
   },
-{
+  {
     "id": "reports",
-    "cat": "Campaigns",
     "kw": [
       "report",
       "reports",
@@ -635,38 +452,13 @@ window.SUPPORT_KB = [
       "results",
       "stats"
     ],
+    "cat": "Customers",
     "q": "What do Reports show?",
-    "a": "Reports is the analysis home for all 13 channels. The All tab shows messaging totals and social totals together. Pick a channel tab — WhatsApp, Email, SMS or any social platform — to see only that channel's analysis: spend, replies and ROI for messaging; posts, views, likes, comments, top posts and best post for social.",
-    "q_ur": "Reports میں کیا دکھتا ہے؟",
-    "a_ur": "Reports 13 چینلز کا تجزیہ گھر ہے۔ All ٹیب پیغامات اور سوشل کے کل نتائج ایک ساتھ دکھاتا ہے۔ کسی چینل کا ٹیب منتخب کریں — WhatsApp, Email, SMS یا کوئی سوشل پلیٹفارم — صرف اس چینل کا تجزیہ دیکھیں: پیغامات کے لیے خرچ، جوابات اور ROI؛ سوشل کے لیے پوسٹس، Views, Likes, Comments, بہترین پوسٹس اور بہترین پوسٹ۔",
-    "q_ar": "ماذا تعرض Reports؟",
-    "a_ar": "Reports هي موطن التحليل لجميع 13 channels. يعرض تبويب All إجماليات الرسائل وإجماليات التواصل الاجتماعي معاً. اختر تبويب قناة — WhatsApp أو Email أو SMS أو أي منصة اجتماعية — لترى تحليل تلك القناة فقط: الإنفاق والردود وROI للرسائل؛ والمنشورات والمشاهدات والإعجابات والتعليقات وأفضل المنشورات وأفضل منشور للتواصل الاجتماعي.",
-    "q_fa": "Reports چه چیزی نشان می‌دهد؟",
-    "a_fa": "Reports خانه تحلیل برای هر 13 channels است. تب All مجموع پیام‌ها و مجموع شبکه‌های اجتماعی را با هم نشان می‌دهد. یک تب کانال را انتخاب کنید — WhatsApp یا Email یا SMS یا هر پلتفرم اجتماعی — تا فقط تحلیل همان کانال را ببینید: هزینه، پاسخ‌ها و ROI برای پیام‌ها؛ پست‌ها، بازدیدها، لایک‌ها، کامنت‌ها، پست‌های برتر و بهترین پست برای شبکه‌های اجتماعی.",
-    "q_hi": "Reports क्या दिखाते हैं?",
-    "a_hi": "Reports सभी 13 channels के विश्लेषण का घर है। All टैब संदेश कुल और सोशल कुल एक साथ दिखाता है। किसी चैनल का टैब चुनें — WhatsApp, Email, SMS या कोई सोशल प्लेटफ़ॉर्म — ताकि केवल उस चैनल का विश्लेषण देखें: संदेशों के लिए खर्च, उत्तर और ROI; सोशल के लिए पोस्ट, व्यू, लाइक, कमेंट, टॉप पोस्ट और सर्वश्रेष्ठ पोस्ट।",
-    "q_bn": "Reports কী দেখায়?",
-    "a_bn": "Reports হল সমস্ত 13 channels-এর বিশ্লেষণের আবাস। All ট্যাব বার্তার মোট এবং সামাজিক মোট একসাথে দেখায়। একটি চ্যানেল ট্যাব বেছে নিন — WhatsApp, Email, SMS বা যেকোনো সামাজিক প্ল্যাটফর্ম — শুধুমাত্র সেই চ্যানেলের বিশ্লেষণ দেখতে: বার্তার জন্য খরচ, উত্তর এবং ROI; সামাজিকের জন্য পোস্ট, ভিউ, লাইক, মন্তব্য, শীর্ষ পোস্ট এবং সেরা পোস্ট।",
-    "q_es": "¿Qué muestran los Reports?",
-    "a_es": "Reports es el hogar del análisis de los 13 channels. La pestaña All muestra los totales de mensajes y los totales sociales juntos. Elija una pestaña de canal — WhatsApp, Email, SMS o cualquier plataforma social — para ver solo el análisis de ese canal: gasto, respuestas y ROI para mensajes; publicaciones, vistas, me gusta, comentarios, publicaciones destacadas y mejor publicación para lo social.",
-    "q_fr": "Que montrent les Reports ?",
-    "a_fr": "Reports est le centre d'analyse des 13 channels. L'onglet All montre les totaux de messages et les totaux sociaux ensemble. Choisissez un onglet de canal — WhatsApp, Email, SMS ou toute plateforme sociale — pour voir uniquement l'analyse de ce canal : dépenses, réponses et ROI pour les messages ; publications, vues, mentions J'aime, commentaires, meilleures publications et meilleure publication pour le social.",
-    "q_pt": "O que os Reports mostram?",
-    "a_pt": "Reports é o lar da análise de todos os 13 channels. A aba All mostra os totais de mensagens e os totais sociais juntos. Escolha uma aba de canal — WhatsApp, Email, SMS ou qualquer plataforma social — para ver apenas a análise desse canal: gastos, respostas e ROI para mensagens; publicações, visualizações, curtidas, comentários, principais publicações e melhor publicação para social.",
-    "q_tr": "Reports ne gösterir?",
-    "a_tr": "Reports, 13 channels kanalının tamamı için analiz merkezidir. All sekmesi mesaj toplamlarını ve sosyal toplamları birlikte gösterir. Yalnızca o kanalın analizini görmek için bir kanal sekmesi seçin — WhatsApp, Email, SMS veya herhangi bir sosyal platform: mesajlar için harcama, yanıtlar ve ROI; sosyal için gönderiler, görüntülemeler, beğeniler, yorumlar, en iyi gönderiler ve en iyi gönderi.",
-    "q_id": "Apa yang ditampilkan Reports?",
-    "a_id": "Reports adalah rumah analisis untuk semua 13 channels. Tab All menampilkan total pesan dan total sosial bersama-sama. Pilih tab saluran — WhatsApp, Email, SMS, atau platform sosial apa pun — untuk melihat hanya analisis saluran itu: pengeluaran, balasan, dan ROI untuk pesan; postingan, tampilan, suka, komentar, postingan teratas, dan postingan terbaik untuk sosial.",
-    "q_zh": "Reports显示什么？",
-    "a_zh": "Reports是所有13 channels的分析中心。All选项卡同时显示消息总数和社交总数。选择一个渠道选项卡——WhatsApp、Email、SMS或任何社交平台——仅查看该渠道的分析：消息的支出、回复和ROI；社交的帖子、浏览量、点赞、评论、热门帖子和最佳帖子。",
-    "q_ru": "Что показывают Reports?",
-    "a_ru": "Reports — это центр аналитики по всем 13 channels. Вкладка All показывает вместе итоги сообщений и итоги соцсетей. Выберите вкладку канала — WhatsApp, Email, SMS или любую соцплатформу — чтобы увидеть аналитику только этого канала: расходы, ответы и ROI для сообщений; посты, просмотры, лайки, комментарии, лучшие посты и лучший пост для соцсетей.",
-    "q_de": "Was zeigen die Reports?",
-    "a_de": "Reports ist das Analysezentrum für alle 13 channels. Die Registerkarte All zeigt Nachrichten- und Social-Gesamtwerte zusammen. Wählen Sie eine Kanalregisterkarte — WhatsApp, Email, SMS oder eine beliebige soziale Plattform — um nur die Analyse dieses Kanals zu sehen: Ausgaben, Antworten und ROI für Nachrichten; Beiträge, Aufrufe, Likes, Kommentare, Top-Beiträge und bester Beitrag für Social.",
-    "q_ja": "Reportsには何が表示されますか？",
-    "a_ja": "Reportsはすべての13 channelsの分析の中心です。Allタブにはメッセージ合計とソーシャル合計が一緒に表示されます。チャネルタブ（WhatsApp、Email、SMS、または任意のソーシャルプラットフォーム）を選択すると、そのチャネルのみの分析が表示されます。メッセージは支出、返信、ROI。ソーシャルは投稿、閲覧、いいね、コメント、トップ投稿、ベスト投稿です。"
+    "a": "Pipeline forecast by stage, win rate, opt-in count, open tasks and tickets, with CSV export. Sending results come back from SCMS to the customer timeline.",
+    "q_ur": "رپورٹس کیا دکھاتی ہیں؟",
+    "a_ur": "مرحلہ وار پائپ لائن پیش گوئی، جیت کی شرح، آپٹ اِن تعداد، کھلے ٹاسک اور ٹکٹ، CSV ایکسپورٹ کے ساتھ۔ بھیجنے کے نتائج SCMS سے کسٹمر ٹائم لائن پر واپس آتے ہیں۔"
   },
-{
+  {
     "id": "reviews",
     "cat": "Plans & Billing",
     "kw": [
@@ -706,48 +498,21 @@ window.SUPPORT_KB = [
     "q_ja": "レビューはどのように機能しますか？",
     "a_ja": "お客様は1〜5つ星のレビューを残すことができます。事業所有者が設定で承認すると、サイトに公開表示されます。"
   },
-{
+  {
     "id": "templates",
-    "cat": "Campaigns",
     "kw": [
       "template",
       "templates",
       "saved message"
     ],
+    "cat": "Customers",
     "q": "What are templates?",
-    "a": "Templates are saved messages for WhatsApp, Email or SMS with variables like {name}, {city}, {phone} and {business}. They live inside the AI Composer page under Saved Templates — create, edit or delete them there, then use them in your campaigns. WhatsApp templates need Meta approval after connection.",
-    "q_ur": "Templates کیا ہیں؟",
-    "a_ur": "Templates WhatsApp, Email یا SMS کے محفوظ شدہ پیغامات ہیں، {name}، {city}، {phone} اور {business} جیسے variables کے ساتھ۔ یہ AI Composer پیج میں Saved Templates کے نیچے ہیں — وہیں بنائیں، ایڈٹ کریں یا ڈیلیٹ کریں، پھر مہمات میں استعمال کریں۔ WhatsApp ٹیمپلیٹس کو کنکشن کے بعد Meta کی منظوری چاہیے۔",
-    "q_ar": "ما هي Templates؟",
-    "a_ar": "Templates هي رسائل محفوظة لـ WhatsApp وEmail وSMS مع متغيرات مثل {name} و{city} و{phone} و{business}. توجد داخل صفحة AI Composer ضمن Saved Templates — أنشئها أو عدّلها أو احذفها هناك، ثم استخدمها في حملاتك. تحتاج templates الخاصة بـ WhatsApp إلى موافقة Meta بعد الاتصال.",
-    "q_fa": "Templates چیست؟",
-    "a_fa": "Templates پیام‌های ذخیره‌شده برای WhatsApp وEmail وSMS با متغیرهایی مثل {name} و{city} و{phone} و{business} هستند. آن‌ها داخل صفحه AI Composer زیر Saved Templates قرار دارند — همان‌جا بسازید، ویرایش یا حذف کنید، سپس در کمپین‌های خود استفاده کنید. Templateهای WhatsApp پس از اتصال به تأیید Meta نیاز دارند.",
-    "q_hi": "Templates क्या हैं?",
-    "a_hi": "Templates {name}, {city}, {phone} और {business} जैसे वेरिएबल के साथ WhatsApp, Email या SMS के लिए सहेजे गए संदेश हैं। वे AI Composer पेज में Saved Templates के अंतर्गत हैं — वहीं बनाएँ, संपादित करें या हटाएँ, फिर अपने अभियानों में उपयोग करें। WhatsApp template को कनेक्शन के बाद Meta की स्वीकृति चाहिए।",
-    "q_bn": "Templates কী?",
-    "a_bn": "Templates হল {name}, {city}, {phone} এবং {business}-এর মতো ভেরিয়েবল সহ WhatsApp, Email বা SMS-এর জন্য সংরক্ষিত বার্তা। এগুলি AI Composer পেজে Saved Templates-এর অধীনে রয়েছে — সেখানেই তৈরি, সম্পাদনা বা মুছুন, তারপর আপনার ক্যাম্পেইনে ব্যবহার করুন। WhatsApp template-এর সংযোগের পর Meta-এর অনুমোদন প্রয়োজন।",
-    "q_es": "¿Qué son los Templates?",
-    "a_es": "Los Templates son mensajes guardados para WhatsApp, Email o SMS con variables como {name}, {city}, {phone} y {business}. Están dentro de la página AI Composer, en Saved Templates — créelos, edítelos o elimínelos allí, y luego úselos en sus campañas. Los templates de WhatsApp necesitan aprobación de Meta después de la conexión.",
-    "q_fr": "Que sont les Templates ?",
-    "a_fr": "Les Templates sont des messages enregistrés pour WhatsApp, Email ou SMS avec des variables comme {name}, {city}, {phone} et {business}. Ils se trouvent dans la page AI Composer, sous Saved Templates — créez-les, modifiez-les ou supprimez-les là-bas, puis utilisez-les dans vos campagnes. Les templates WhatsApp nécessitent l'approbation de Meta après la connexion.",
-    "q_pt": "O que são Templates?",
-    "a_pt": "Templates são mensagens salvas para WhatsApp, Email ou SMS com variáveis como {name}, {city}, {phone} e {business}. Eles ficam dentro da página AI Composer, em Saved Templates — crie, edite ou exclua-os lá e depois use-os em suas campanhas. Os templates de WhatsApp precisam da aprovação da Meta após a conexão.",
-    "q_tr": "Templates nedir?",
-    "a_tr": "Templates, {name}, {city}, {phone} ve {business} gibi değişkenlerle WhatsApp, Email veya SMS için kaydedilmiş mesajlardır. AI Composer sayfasında Saved Templates altında bulunurlar — orada oluşturun, düzenleyin veya silin, ardından kampanyalarınızda kullanın. WhatsApp template'leri bağlantıdan sonra Meta onayı gerektirir.",
-    "q_id": "Apa itu Templates?",
-    "a_id": "Templates adalah pesan tersimpan untuk WhatsApp, Email, atau SMS dengan variabel seperti {name}, {city}, {phone}, dan {business}. Mereka berada di dalam halaman AI Composer di bawah Saved Templates — buat, edit, atau hapus di sana, lalu gunakan dalam kampanye Anda. Template WhatsApp memerlukan persetujuan Meta setelah koneksi.",
-    "q_zh": "什么是Templates？",
-    "a_zh": "Templates是为WhatsApp、Email或SMS保存的消息，带有{name}、{city}、{phone}和{business}等变量。它们位于AI Composer页面内的Saved Templates下——在那里创建、编辑或删除，然后在营销活动中使用。WhatsApp template在连接后需要Meta批准。",
-    "q_ru": "Что такое Templates?",
-    "a_ru": "Templates — это сохранённые сообщения для WhatsApp, Email или SMS с переменными вроде {name}, {city}, {phone} и {business}. Они находятся на странице AI Composer в разделе Saved Templates — создавайте, редактируйте или удаляйте их там, затем используйте в кампаниях. Template для WhatsApp требуют одобрения Meta после подключения.",
-    "q_de": "Was sind Templates?",
-    "a_de": "Templates sind gespeicherte Nachrichten für WhatsApp, Email oder SMS mit Variablen wie {name}, {city}, {phone} und {business}. Sie befinden sich auf der Seite AI Composer unter Saved Templates — erstellen, bearbeiten oder löschen Sie sie dort und verwenden Sie sie dann in Ihren Kampagnen. WhatsApp-Templates benötigen nach der Verbindung die Genehmigung von Meta.",
-    "q_ja": "Templatesとは何ですか？",
-    "a_ja": "Templatesは、{name}、{city}、{phone}、{business}などの変数を含む、WhatsApp、Email、SMS用の保存済みメッセージです。AI ComposerページのSaved Templates内にあります。そこで作成、編集、削除してから、キャンペーンで使用してください。WhatsAppのtemplateは接続後にMetaの承認が必要です。"
+    "a": "Templates are ready-made follow-up messages with name preview, kept in CMS for your team. Nothing is sent from CMS; sending is done from SCMS after calculation and your approval, to opted-in customers only.",
+    "q_ur": "ٹیمپلیٹ کیا ہیں؟",
+    "a_ur": "ٹیمپلیٹ نام کی جھلک کے ساتھ تیار فالو اپ پیغامات ہیں، آپ کی ٹیم کے لیے CMS میں رکھے جاتے ہیں۔ CMS سے کچھ نہیں بھیجا جاتا؛ بھیجنا SCMS سے حساب اور آپ کی منظوری کے بعد صرف آپٹ اِن کسٹمر کو ہوتا ہے۔"
   },
-{
+  {
     "id": "channels",
-    "cat": "Campaigns",
     "kw": [
       "channel",
       "channels",
@@ -755,160 +520,56 @@ window.SUPPORT_KB = [
       "email",
       "sms"
     ],
+    "cat": "Customers",
     "q": "What is the Channels page?",
-    "a": "Channels is the home of all 13 channels — WhatsApp, Email, SMS and all 10 social platforms — as tabs. Click a tab to see that channel's dashboard: accounts, messages or posts, views, likes, comments and best post. For the full analysis, tap Open Full Report — it takes you to Reports for that channel.",
-    "q_ur": "Channels پیج کیا ہے؟",
-    "a_ur": "Channels 13 چینلز کا گھر ہے — WhatsApp, Email, SMS اور 10 سوشل پلیٹفارمز — ٹیبز کی صورت میں۔ کسی ٹیب پر کلک کریں تو اس چینل کا ڈیش بورڈ دکھے گا: اکاؤنٹس، پیغامات یا پوسٹس، Views, Likes, Comments اور بہترین پوسٹ۔ مکمل تجزیے کے لیے Open Full Report دبائیں — وہ آپ کو اس چینل کی Reports پر لے جائے گا۔",
-    "q_ar": "ما هي صفحة Channels؟",
-    "a_ar": "Channels هي موطن جميع 13 channels — WhatsApp وEmail وSMS وجميع منصات التواصل الاجتماعي العشر — كتبويبات. اضغط تبويباً لترى لوحة معلومات تلك القناة: الحسابات، والرسائل أو المنشورات، والمشاهدات، والإعجابات، والتعليقات، وأفضل منشور. للتحليل الكامل، اضغط Open Full Report — سينقلك إلى Reports الخاصة بتلك القناة.",
-    "q_fa": "صفحه Channels چیست؟",
-    "a_fa": "Channels خانه همه 13 channels است — WhatsApp وEmail وSMS و هر 10 پلتفرم اجتماعی — به‌صورت تب. روی یک تب کلیک کنید تا داشبورد آن کانال را ببینید: حساب‌ها، پیام‌ها یا پست‌ها، بازدیدها، لایک‌ها، کامنت‌ها و بهترین پست. برای تحلیل کامل، روی Open Full Report بزنید — شما را به Reports همان کانال می‌برد.",
-    "q_hi": "Channels पेज क्या है?",
-    "a_hi": "Channels सभी 13 channels का घर है — WhatsApp, Email, SMS और सभी 10 सोशल प्लेटफ़ॉर्म — टैब के रूप में। किसी टैब पर क्लिक करें तो उस चैनल का डैशबोर्ड देखें: खाते, संदेश या पोस्ट, व्यू, लाइक, कमेंट और सर्वश्रेष्ठ पोस्ट। पूरे विश्लेषण के लिए Open Full Report दबाएँ — यह आपको उस चैनल की Reports पर ले जाएगा।",
-    "q_bn": "Channels পেজটি কী?",
-    "a_bn": "Channels হল সমস্ত 13 channels-এর আবাস — WhatsApp, Email, SMS এবং 10টি সামাজিক প্ল্যাটফর্ম — ট্যাব হিসাবে। একটি ট্যাবে ক্লিক করুন সেই চ্যানেলের ড্যাশবোর্ড দেখতে: অ্যাকাউন্ট, বার্তা বা পোস্ট, ভিউ, লাইক, মন্তব্য এবং সেরা পোস্ট। সম্পূর্ণ বিশ্লেষণের জন্য Open Full Report চাপুন — এটি আপনাকে সেই চ্যানেলের Reports-এ নিয়ে যাবে।",
-    "q_es": "¿Qué es la página Channels?",
-    "a_es": "Channels es el hogar de los 13 channels — WhatsApp, Email, SMS y las 10 plataformas sociales — como pestañas. Haga clic en una pestaña para ver el panel de ese canal: cuentas, mensajes o publicaciones, vistas, me gusta, comentarios y mejor publicación. Para el análisis completo, toque Open Full Report — le llevará a los Reports de ese canal.",
-    "q_fr": "Qu'est-ce que la page Channels ?",
-    "a_fr": "Channels est le centre des 13 channels — WhatsApp, Email, SMS et les 10 plateformes sociales — sous forme d'onglets. Cliquez sur un onglet pour voir le tableau de bord de ce canal : comptes, messages ou publications, vues, mentions J'aime, commentaires et meilleure publication. Pour l'analyse complète, appuyez sur Open Full Report — cela vous mènera aux Reports de ce canal.",
-    "q_pt": "O que é a página Channels?",
-    "a_pt": "Channels é o lar de todos os 13 channels — WhatsApp, Email, SMS e as 10 plataformas sociais — como abas. Clique em uma aba para ver o painel desse canal: contas, mensagens ou publicações, visualizações, curtidas, comentários e melhor publicação. Para a análise completa, toque em Open Full Report — isso levará você aos Reports desse canal.",
-    "q_tr": "Channels sayfası nedir?",
-    "a_tr": "Channels, 13 channels kanalının tamamının merkezidir — WhatsApp, Email, SMS ve 10 sosyal platform — sekme olarak. Bir sekmeye tıklayarak o kanalın panosunu görün: hesaplar, mesajlar veya gönderiler, görüntülemeler, beğeniler, yorumlar ve en iyi gönderi. Tam analiz için Open Full Report'a dokunun — sizi o kanalın Reports'una götürür.",
-    "q_id": "Apa itu halaman Channels?",
-    "a_id": "Channels adalah rumah bagi semua 13 channels — WhatsApp, Email, SMS, dan 10 platform sosial — sebagai tab. Klik tab untuk melihat dasbor saluran itu: akun, pesan atau postingan, tampilan, suka, komentar, dan postingan terbaik. Untuk analisis lengkap, ketuk Open Full Report — itu akan membawa Anda ke Reports saluran itu.",
-    "q_zh": "Channels页面是什么？",
-    "a_zh": "Channels是所有13 channels的中心——WhatsApp、Email、SMS和10个社交平台——以选项卡形式呈现。点击一个选项卡可查看该渠道的仪表板：账号、消息或帖子、浏览量、点赞、评论和最佳帖子。如需完整分析，请点击Open Full Report——它会带您进入该渠道的Reports。",
-    "q_ru": "Что такое страница Channels?",
-    "a_ru": "Channels — это дом всех 13 channels — WhatsApp, Email, SMS и 10 социальных платформ — в виде вкладок. Нажмите вкладку, чтобы увидеть панель этого канала: аккаунты, сообщения или посты, просмотры, лайки, комментарии и лучший пост. Для полного анализа нажмите Open Full Report — вы попадёте в Reports этого канала.",
-    "q_de": "Was ist die Seite Channels?",
-    "a_de": "Channels ist das Zuhause aller 13 channels — WhatsApp, Email, SMS und alle 10 sozialen Plattformen — als Registerkarten. Klicken Sie auf eine Registerkarte, um das Dashboard dieses Kanals zu sehen: Konten, Nachrichten oder Beiträge, Aufrufe, Likes, Kommentare und bester Beitrag. Für die vollständige Analyse tippen Sie auf Open Full Report — Sie gelangen zu den Reports dieses Kanals.",
-    "q_ja": "Channelsページとは何ですか？",
-    "a_ja": "Channelsはすべての13 channels（WhatsApp、Email、SMS、10のソーシャルプラットフォーム）の中心で、タブ形式です。タブをクリックすると、そのチャネルのダッシュボードが表示されます。アカウント、メッセージまたは投稿、閲覧、いいね、コメント、ベスト投稿です。完全な分析にはOpen Full Reportをタップしてください。そのチャネルのReportsに移動します。"
+    "a": "Channels shows each customer's agreed channel (WhatsApp, email, SMS) and opt-in status in CMS. Connecting live sending channels happens in SCMS and is Coming Soon until business verification is complete.",
+    "q_ur": "چینلز پیج کیا ہے؟",
+    "a_ur": "چینلز CMS میں ہر کسٹمر کا طے شدہ چینل (WhatsApp، ای میل، SMS) اور آپٹ اِن حالت دکھاتا ہے۔ لائیو بھیجنے والے چینل جوڑنا SCMS میں ہوتا ہے اور کاروباری تصدیق مکمل ہونے تک جلد آ رہا ہے۔"
   },
-{
+  {
     "id": "approvals",
-    "cat": "Manager & CRM",
     "kw": [
       "approval",
       "approve",
       "pending",
       "reject"
     ],
+    "cat": "Customers",
     "q": "How do approvals work?",
-    "a": "Posts made by team members wait in the Approvals page. The business owner taps Approve or Reject. Only approved posts get scheduled.",
-    "q_ur": "Approvals کیسے کام کرتے ہیں؟",
-    "a_ur": "ٹیم ممبرز کی پوسٹس Approvals پیج پر انتظار کرتی ہیں۔ کاروبار کا مالک Approve یا Reject دباتا ہے۔ صرف منظور شدہ پوسٹس شیڈول ہوتی ہیں۔",
-    "q_ar": "كيف تعمل الموافقات؟",
-    "a_ar": "المنشورات التي ينشئها أعضاء الفريق تنتظر في صفحة Approvals. يضغط مالك النشاط التجاري Approve أو Reject. فقط المنشورات المعتمدة تُجدول.",
-    "q_fa": "تأییدها چگونه کار می‌کنند؟",
-    "a_fa": "پست‌هایی که اعضای تیم می‌سازند در صفحه Approvals منتظر می‌مانند. مالک کسب‌وکار روی Approve یا Reject می‌زند. فقط پست‌های تأییدشده زمان‌بندی می‌شوند.",
-    "q_hi": "स्वीकृतियाँ कैसे काम करती हैं?",
-    "a_hi": "टीम सदस्यों द्वारा बनाई गई पोस्ट Approvals पेज पर प्रतीक्षा करती हैं। व्यवसाय का मालिक Approve या Reject दबाता है। केवल स्वीकृत पोस्ट शेड्यूल होती हैं।",
-    "q_bn": "অনুমোদনগুলি কীভাবে কাজ করে?",
-    "a_bn": "টিম সদস্যদের তৈরি পোস্টগুলি Approvals পেজে অপেক্ষা করে। ব্যবসার মালিক Approve বা Reject চাপেন। শুধুমাত্র অনুমোদিত পোস্টগুলি সময়সূচী করা হয়।",
-    "q_es": "¿Cómo funcionan las aprobaciones?",
-    "a_es": "Las publicaciones creadas por miembros del equipo esperan en la página Approvals. El propietario del negocio toca Approve o Reject. Solo las publicaciones aprobadas se programan.",
-    "q_fr": "Comment fonctionnent les approbations ?",
-    "a_fr": "Les publications créées par les membres de l'équipe attendent sur la page Approvals. Le propriétaire de l'entreprise appuie sur Approve ou Reject. Seules les publications approuvées sont programmées.",
-    "q_pt": "Como funcionam as aprovações?",
-    "a_pt": "As publicações feitas por membros da equipe aguardam na página Approvals. O proprietário da empresa toca em Approve ou Reject. Somente as publicações aprovadas são agendadas.",
-    "q_tr": "Onaylar nasıl çalışır?",
-    "a_tr": "Ekip üyelerinin oluşturduğu gönderiler Approvals sayfasında bekler. İşletme sahibi Approve veya Reject'e dokunur. Yalnızca onaylanan gönderiler zamanlanır.",
-    "q_id": "Bagaimana cara kerja persetujuan?",
-    "a_id": "Postingan yang dibuat anggota tim menunggu di halaman Approvals. Pemilik bisnis mengetuk Approve atau Reject. Hanya postingan yang disetujui yang dijadwalkan.",
-    "q_zh": "审批如何工作？",
-    "a_zh": "团队成员创建的帖子会在Approvals页面等待。企业所有者点击Approve或Reject。只有获得批准的帖子才会被安排。",
-    "q_ru": "Как работают одобрения?",
-    "a_ru": "Посты, созданные участниками команды, ждут на странице Approvals. Владелец бизнеса нажимает Approve или Reject. Планируются только одобренные посты.",
-    "q_de": "Wie funktionieren Genehmigungen?",
-    "a_de": "Beiträge, die von Teammitgliedern erstellt wurden, warten auf der Seite Approvals. Der Geschäftsinhaber tippt auf Approve oder Reject. Nur genehmigte Beiträge werden geplant.",
-    "q_ja": "承認はどのように機能しますか？",
-    "a_ja": "チームメンバーが作成した投稿はApprovalsページで待機します。事業所有者がApproveまたはRejectをタップします。承認された投稿のみがスケジュールされます。"
+    "a": "Anything that would send or spend waits in Approvals with the full calculation first. Nothing is sent and no money is spent until you approve.",
+    "q_ur": "منظوریاں کیسے کام کرتی ہیں؟",
+    "a_ur": "جو کچھ بھی بھیجے گا یا خرچ کرے گا وہ پہلے مکمل حساب کے ساتھ منظوریوں میں انتظار کرتا ہے۔ جب تک آپ منظوری نہ دیں کچھ نہیں بھیجا جاتا اور کوئی رقم خرچ نہیں ہوتی۔"
   },
-{
+  {
     "id": "social_inbox",
-    "cat": "Manager & CRM",
     "kw": [
       "social inbox",
       "comments",
       "dm",
       "direct message"
     ],
+    "cat": "Customers",
     "q": "What is the Social Inbox?",
-    "a": "The Social Inbox collects comments and DMs from your connected social accounts in one place. You can reply from here once the accounts are connected through the platform APIs.",
-    "q_ur": "Social Inbox کیا ہے؟",
-    "a_ur": "Social Inbox آپ کے کنیکٹڈ سوشل اکاؤنٹس کے کمنٹس اور DMs ایک جگہ جمع کرتا ہے۔ اکاؤنٹس کنیکٹ ہونے کے بعد آپ یہیں سے جواب دے سکتے ہیں۔",
-    "q_ar": "ما هو Social Inbox؟",
-    "a_ar": "يجمع Social Inbox التعليقات والرسائل المباشرة من حساباتك الاجتماعية المتصلة في مكان واحد. يمكنك الرد من هنا بمجرد اتصال الحسابات عبر واجهات برمجة المنصات.",
-    "q_fa": "Social Inbox چیست؟",
-    "a_fa": "Social Inbox کامنت‌ها و پیام‌های مستقیم حساب‌های اجتماعی متصل شما را در یک جا جمع می‌کند. پس از اتصال حساب‌ها از طریق APIهای پلتفرم، می‌توانید از همین‌جا پاسخ دهید.",
-    "q_hi": "Social Inbox क्या है?",
-    "a_hi": "Social Inbox आपके जुड़े सोशल खातों की टिप्पणियाँ और DM एक जगह इकट्ठा करता है। प्लेटफ़ॉर्म API के माध्यम से खाते जुड़ने के बाद आप यहीं से उत्तर दे सकते हैं।",
-    "q_bn": "Social Inbox কী?",
-    "a_bn": "Social Inbox আপনার সংযুক্ত সামাজিক অ্যাকাউন্টগুলি থেকে মন্তব্য এবং DM এক জায়গায় সংগ্রহ করে। প্ল্যাটফর্ম API-এর মাধ্যমে অ্যাকাউন্টগুলি সংযুক্ত হলে আপনি এখান থেকে উত্তর দিতে পারেন।",
-    "q_es": "¿Qué es el Social Inbox?",
-    "a_es": "El Social Inbox reúne los comentarios y DM de sus cuentas sociales conectadas en un solo lugar. Puede responder desde aquí una vez que las cuentas estén conectadas a través de las API de las plataformas.",
-    "q_fr": "Qu'est-ce que le Social Inbox ?",
-    "a_fr": "Le Social Inbox rassemble les commentaires et DM de vos comptes sociaux connectés en un seul endroit. Vous pouvez répondre depuis ici une fois les comptes connectés via les API des plateformes.",
-    "q_pt": "O que é o Social Inbox?",
-    "a_pt": "O Social Inbox reúne comentários e DM de suas contas sociais conectadas em um só lugar. Você pode responder daqui quando as contas estiverem conectadas por meio das APIs das plataformas.",
-    "q_tr": "Social Inbox nedir?",
-    "a_tr": "Social Inbox, bağlı sosyal hesaplarınızdan gelen yorumları ve DM'leri tek bir yerde toplar. Hesaplar platform API'leri aracılığıyla bağlandıktan sonra buradan yanıt verebilirsiniz.",
-    "q_id": "Apa itu Social Inbox?",
-    "a_id": "Social Inbox mengumpulkan komentar dan DM dari akun sosial terhubung Anda di satu tempat. Anda dapat membalas dari sini setelah akun terhubung melalui API platform.",
-    "q_zh": "什么是Social Inbox？",
-    "a_zh": "Social Inbox将您已连接社交账号的评论和私信汇集到一处。账号通过平台API连接后，您可以在此回复。",
-    "q_ru": "Что такое Social Inbox?",
-    "a_ru": "Social Inbox собирает комментарии и личные сообщения из ваших подключённых социальных аккаунтов в одном месте. Вы можете отвечать отсюда после подключения аккаунтов через API платформ.",
-    "q_de": "Was ist der Social Inbox?",
-    "a_de": "Der Social Inbox sammelt Kommentare und DMs Ihrer verbundenen sozialen Konten an einem Ort. Sie können von hier aus antworten, sobald die Konten über die Plattform-APIs verbunden sind.",
-    "q_ja": "Social Inboxとは何ですか？",
-    "a_ja": "Social Inboxは、接続したソーシャルアカウントからのコメントとDMを1か所に集めます。プラットフォームAPI経由でアカウントが接続されれば、ここから返信できます。"
+    "a": "Social leads who message you first become CMS customer records with consent proof and a 24-hour reply window. Bulk DM is prohibited; replies go through SCMS after calculation and your approval.",
+    "q_ur": "سوشل ان باکس کیا ہے؟",
+    "a_ur": "جو سوشل لیڈز پہلے آپ کو پیغام بھیجتی ہیں وہ اجازت کے ثبوت اور 24 گھنٹے جواب کی مدت کے ساتھ CMS کسٹمر ریکارڈ بن جاتی ہیں۔ بلک DM ممنوع ہے؛ جوابات حساب اور آپ کی منظوری کے بعد SCMS سے جاتے ہیں۔"
   },
-{
+  {
     "id": "bio",
-    "cat": "Manager & CRM",
     "kw": [
       "bio",
       "link",
       "links",
       "bio links"
     ],
+    "cat": "Customers",
     "q": "What are Bio Links?",
-    "a": "Bio Links is your public links page. Add links in the Planner under Bio Links and share your public page link anywhere — for example in your Instagram bio.",
-    "q_ur": "Bio Links کیا ہیں؟",
-    "a_ur": "Bio Links آپ کا عوامی لنکس پیج ہے۔ Planner میں Bio Links کے نیچے لنکس شامل کریں اور اپنا عوامی پیج لنک کہیں بھی شیئر کریں — مثلاً اپنی Instagram bio میں۔",
-    "q_ar": "ما هي Bio Links؟",
-    "a_ar": "Bio Links هي صفحة الروابط العامة الخاصة بك. أضف الروابط في Planner ضمن Bio Links وشارك رابط صفحتك العامة في أي مكان — مثلاً في سيرتك على Instagram.",
-    "q_fa": "Bio Links چیست؟",
-    "a_fa": "Bio Links صفحه پیوندهای عمومی شماست. در Planner زیر Bio Links پیوند اضافه کنید و پیوند صفحه عمومی خود را هرجا که می‌خواهید به اشتراک بگذارید — مثلاً در بیوی Instagram.",
-    "q_hi": "Bio Links क्या हैं?",
-    "a_hi": "Bio Links आपका सार्वजनिक लिंक पेज है। Planner में Bio Links के नीचे लिंक जोड़ें और अपना सार्वजनिक पेज लिंक कहीं भी शेयर करें — जैसे अपनी Instagram bio में।",
-    "q_bn": "Bio Links কী?",
-    "a_bn": "Bio Links হলো আপনার পাবলিক লিঙ্ক পেজ। Planner-এ Bio Links-এর নিচে লিঙ্ক যোগ করুন এবং আপনার পাবলিক পেজের লিঙ্ক যেকোনো জায়গায় শেয়ার করুন — যেমন আপনার Instagram bio-তে।",
-    "q_es": "¿Qué son los Bio Links?",
-    "a_es": "Bio Links es tu página pública de enlaces. Añade enlaces en el Planner, en Bio Links, y comparte el enlace de tu página pública donde quieras — por ejemplo, en tu biografía de Instagram.",
-    "q_fr": "Que sont les Bio Links ?",
-    "a_fr": "Bio Links est votre page publique de liens. Ajoutez des liens dans le Planner, sous Bio Links, et partagez le lien de votre page publique partout — par exemple dans votre bio Instagram.",
-    "q_pt": "O que são Bio Links?",
-    "a_pt": "Bio Links é a sua página pública de links. Adicione links no Planner, em Bio Links, e compartilhe o link da sua página pública em qualquer lugar — por exemplo, na sua bio do Instagram.",
-    "q_tr": "Bio Links nedir?",
-    "a_tr": "Bio Links, herkese açık bağlantı sayfanızdır. Planner'da Bio Links altında bağlantı ekleyin ve herkese açık sayfanızın bağlantısını istediğiniz yerde paylaşın — örneğin Instagram biyografinizde.",
-    "q_id": "Apa itu Bio Links?",
-    "a_id": "Bio Links adalah halaman tautan publik Anda. Tambahkan tautan di Planner pada bagian Bio Links dan bagikan tautan halaman publik Anda di mana saja — misalnya di bio Instagram Anda.",
-    "q_zh": "什么是Bio Links？",
-    "a_zh": "Bio Links 是您的公开链接页面。在 Planner 的 Bio Links 下添加链接，并随时随地分享您的公开页面链接——例如放在 Instagram 个人简介中。",
-    "q_ru": "Что такое Bio Links?",
-    "a_ru": "Bio Links — это ваша публичная страница ссылок. Добавляйте ссылки в Planner в разделе Bio Links и делитесь ссылкой на вашу публичную страницу где угодно — например, в био Instagram.",
-    "q_de": "Was sind Bio Links?",
-    "a_de": "Bio Links ist deine öffentliche Link-Seite. Füge Links im Planner unter Bio Links hinzu und teile den Link zu deiner öffentlichen Seite überall — zum Beispiel in deiner Instagram-Bio.",
-    "q_ja": "Bio Linksとは何ですか？",
-    "a_ja": "Bio Linksは公開リンクページです。PlannerのBio Linksからリンクを追加し、公開ページのリンクをどこでも共有できます。たとえばInstagramのプロフィール欄などです。"
+    "a": "Bio Links is your public links page. Add links in CMS and share the page anywhere — for example in your Instagram bio. Public form links: Coming Soon.",
+    "q_ur": "بائیو لنکس کیا ہیں؟",
+    "a_ur": "بائیو لنکس آپ کا عوامی لنکس پیج ہے۔ CMS میں لنک شامل کریں اور پیج کہیں بھی شیئر کریں — مثلاً اپنے Instagram بائیو میں۔ عوامی فارم لنک: جلد آ رہے ہیں۔"
   },
-{
+  {
     "id": "services",
-    "cat": "Plans & Billing",
     "kw": [
       "service",
       "services",
@@ -916,38 +577,13 @@ window.SUPPORT_KB = [
       "bundle",
       "plan"
     ],
+    "cat": "Plans & Billing",
     "q": "What is the Services page?",
-    "a": "Services shows the three bundles (Base $72, Advance $149, Pro $199) and single services you can add — like WhatsApp, AI Chatbot or Social Planner. Add what you need to the cart. Plus free services: data cleaning, 14-day trial, user guide, Support AI + FAQs, partner program and 15 languages — all free. Agency plans (Starter / Growth / Pro) with included client accounts are also shown; team users are unlimited in every plan.",
-    "q_ur": "Services پیج کیا ہے؟",
-    "a_ur": "Services تین بنڈلز (Base $72, Advance $149, Pro $199) اور الگ سروسز دکھاتا ہے — جیسے WhatsApp, AI Chatbot یا Social Planner۔ جو چاہیے کارٹ میں شامل کریں۔ اس کے علاوہ مفت سروسز: ڈیٹا کلیننگ، 14 دن کا ٹرائل، یوزر گائیڈ، Support AI + FAQs، پارٹنر پروگرام اور 15 زبانیں — سب مفت۔ ایجنسی پلانز (Starter / Growth / Pro) شامل کلائنٹ اکاؤنٹس کے ساتھ بھی دکھائے جاتے ہیں؛ ہر پلان میں ٹیم صارفین لامحدود ہیں۔",
-    "q_ar": "ما هي صفحة Services؟",
-    "a_ar": "تعرض Services الحزم الثلاث (Base $72 وAdvance $149 وPro $199) والخدمات الفردية التي يمكنك إضافتها — مثل WhatsApp أو AI Chatbot أو Social Planner. أضف ما تحتاجه إلى السلة. بالإضافة إلى خدمات مجانية: تنظيف البيانات، تجربة 14 يومًا، دليل المستخدم، Support AI + FAQs، برنامج الشركاء و15 لغة — كلها مجانية. تظهر أيضاً خطط الوكالات (Starter / Growth / Pro) مع حسابات عملاء مشمولة؛ مستخدمو الفريق غير محدودين في كل خطة.",
-    "q_fa": "صفحه Services چیست؟",
-    "a_fa": "Services سه بسته (Base $72 وAdvance $149 وPro $199) و خدمات تکی که می‌توانید اضافه کنید — مثل WhatsApp یا AI Chatbot یا Social Planner — را نشان می‌دهد. آنچه نیاز دارید به سبد اضافه کنید. به‌علاوه خدمات رایگان: پاک‌سازی داده‌ها، آزمایش ۱۴ روزه، راهنمای کاربر، Support AI + FAQs، برنامه شریک و ۱۵ زبان — همه رایگان. پلن‌های آژانس (Starter / Growth / Pro) با حساب‌های مشتری شامل نیز نشان داده می‌شود؛ کاربران تیم در هر پلن نامحدود است.",
-    "q_hi": "Services पेज क्या है?",
-    "a_hi": "Services तीन बंडल (Base $72, Advance $149, Pro $199) और एकल सेवाएँ दिखाता है जिन्हें आप जोड़ सकते हैं — जैसे WhatsApp, AI Chatbot या Social Planner। जो चाहिए उसे कार्ट में जोड़ें। साथ ही मुफ़्त सेवाएँ: डेटा क्लीनिंग, 14-दिन का ट्रायल, यूज़र गाइड, Support AI + FAQs, पार्टनर प्रोग्राम और 15 भाषाएँ — सब मुफ़्त। एजेंसी प्लान (Starter / Growth / Pro) शामिल क्लाइंट खातों के साथ भी दिखाए जाते हैं; हर प्लान में टीम उपयोगकर्ता असीमित हैं।",
-    "q_bn": "Services পেজটি কী?",
-    "a_bn": "Services তিনটি বান্ডেল (Base $72, Advance $149, Pro $199) এবং একক পরিষেবা দেখায় যা আপনি যোগ করতে পারেন — যেমন WhatsApp, AI Chatbot বা Social Planner। আপনার যা প্রয়োজন তা কার্টে যোগ করুন। এছাড়াও বিনামূল্যের পরিষেবা: ডেটা ক্লিনিং, 14 দিনের ট্রায়াল, ইউজার গাইড, Support AI + FAQs, পার্টনার প্রোগ্রাম এবং 15টি ভাষা — সবই ফ্রি। এজেন্সি প্ল্যান (Starter / Growth / Pro) অন্তর্ভুক্ত ক্লায়েন্ট অ্যাকাউন্টসহও দেখানো হয়; প্রতিটি প্ল্যানে টিম ব্যবহারকারী সীমাহীন।",
-    "q_es": "¿Qué es la página Services?",
-    "a_es": "Services muestra los tres paquetes (Base $72, Advance $149, Pro $199) y servicios individuales que puede añadir — como WhatsApp, AI Chatbot o Social Planner. Añada lo que necesite al carrito. Además, servicios gratuitos: limpieza de datos, prueba de 14 días, guía de usuario, Support AI + FAQs, programa de partners y 15 idiomas — todo gratis. También se muestran los planes Agency (Starter / Growth / Pro) con cuentas de cliente incluidas; los usuarios de equipo son ilimitados en cada plan.",
-    "q_fr": "Qu'est-ce que la page Services ?",
-    "a_fr": "Services affiche les trois offres (Base $72, Advance $149, Pro $199) et les services individuels que vous pouvez ajouter — comme WhatsApp, AI Chatbot ou Social Planner. Ajoutez ce dont vous avez besoin au panier. En plus, des services gratuits : nettoyage des données, essai de 14 jours, guide d'utilisation, Support AI + FAQs, programme partenaire et 15 langues — tout est gratuit. Les forfaits Agency (Starter / Growth / Pro) avec comptes clients inclus sont aussi affichés ; les utilisateurs d'équipe sont illimités dans chaque forfait.",
-    "q_pt": "O que é a página Services?",
-    "a_pt": "Services mostra os três pacotes (Base $72, Advance $149, Pro $199) e serviços individuais que você pode adicionar — como WhatsApp, AI Chatbot ou Social Planner. Adicione o que precisar ao carrinho. Além disso, serviços gratuitos: limpeza de dados, teste de 14 dias, guia do usuário, Support AI + FAQs, programa de parceiros e 15 idiomas — tudo grátis. Os planos Agency (Starter / Growth / Pro) com contas de clientes incluídas também são mostrados; os usuários de equipe são ilimitados em cada plano.",
-    "q_tr": "Services sayfası nedir?",
-    "a_tr": "Services, üç paketi (Base $72, Advance $149, Pro $199) ve ekleyebileceğiniz tek hizmetleri gösterir — WhatsApp, AI Chatbot veya Social Planner gibi. İhtiyacınız olanı sepete ekleyin. Ayrıca ücretsiz hizmetler: veri temizleme, 14 günlük deneme, kullanıcı kılavuzu, Support AI + FAQs, iş ortağı programı ve 15 dil — hepsi ücretsiz. Müşteri hesapları dahil Agency planları (Starter / Growth / Pro) da gösterilir; ekip kullanıcıları her planda sınırsızdır.",
-    "q_id": "Apa itu halaman Services?",
-    "a_id": "Services menampilkan tiga paket (Base $72, Advance $149, Pro $199) dan layanan tunggal yang dapat Anda tambahkan — seperti WhatsApp, AI Chatbot, atau Social Planner. Tambahkan yang Anda butuhkan ke keranjang. Plus layanan gratis: pembersihan data, uji coba 14 hari, panduan pengguna, Support AI + FAQs, program partner, dan 15 bahasa — semuanya gratis. Paket Agency (Starter / Growth / Pro) dengan akun klien termasuk juga ditampilkan; pengguna tim tanpa batas di setiap paket.",
-    "q_zh": "Services页面是什么？",
-    "a_zh": "Services显示三个套餐（Base $72、Advance $149、Pro $199）以及您可以添加的单项服务——如WhatsApp、AI Chatbot或Social Planner。将所需内容加入购物车。 另外还有免费服务：数据清洗、14天试用、用户指南、Support AI + FAQs、合作伙伴计划和15种语言——全部免费。 还显示包含客户账户的 Agency 套餐（Starter / Growth / Pro）；每个套餐团队用户无限。",
-    "q_ru": "Что такое страница Services?",
-    "a_ru": "Services показывает три пакета (Base $72, Advance $149, Pro $199) и отдельные услуги, которые можно добавить — например, WhatsApp, AI Chatbot или Social Planner. Добавьте нужное в корзину. Плюс бесплатные услуги: очистка данных, 14-дневная пробная версия, руководство пользователя, Support AI + FAQs, партнёрская программа и 15 языков — всё бесплатно. Также показываются тарифы Agency (Starter / Growth / Pro) с включёнными клиентскими аккаунтами; пользователи команды неограниченны в каждом тарифе.",
-    "q_de": "Was ist die Seite Services?",
-    "a_de": "Services zeigt die drei Pakete (Base $72, Advance $149, Pro $199) und Einzeldienste, die Sie hinzufügen können — wie WhatsApp, AI Chatbot oder Social Planner. Fügen Sie hinzu, was Sie brauchen, zum Warenkorb. Dazu kostenlose Dienste: Datenbereinigung, 14-tägige Testversion, Benutzerhandbuch, Support AI + FAQs, Partnerprogramm und 15 Sprachen — alles kostenlos. Agency-Tarife (Starter / Growth / Pro) mit inklusive Kundenkonten werden ebenfalls gezeigt; Teamnutzer sind in jedem Tarif unbegrenzt.",
-    "q_ja": "Servicesページとは何ですか？",
-    "a_ja": "Servicesには3つのパッケージ（Base $72、Advance $149、Pro $199）と、追加できる個別サービス（WhatsApp、AI Chatbot、Social Plannerなど）が表示されます。必要なものをカートに追加してください。 さらに無料サービスもあります：データクリーニング、14日間トライアル、ユーザーガイド、Support AI + FAQs、パートナープログラム、15言語——すべて無料です。 クライアントアカウントを含むAgencyプラン（Starter / Growth / Pro）も表示されます。チームユーザーは各プランで無制限です。"
+    "a": "Services shows the CMS plans (Base $72, Advance $149, Pro $199 per month by default) and single CMS services you can add. Unlimited team users are included on every plan. Sending is SCMS, charged separately there.",
+    "q_ur": "سروسز پیج کیا ہے؟",
+    "a_ur": "سروسز CMS پلان دکھاتی ہے (بنیادی $72، ایڈوانس $149، پرو $199 ماہانہ بطور ڈیفالٹ) اور وہ انفرادی CMS سروسز جو آپ شامل کر سکتے ہیں۔ ہر پلان میں لامحدود ٹیم صارفین شامل ہیں۔ بھیجنا SCMS ہے، وہاں الگ چارج ہوتا ہے۔"
   },
-{
+  {
     "id": "cart",
     "cat": "Plans & Billing",
     "kw": [
@@ -987,9 +623,8 @@ window.SUPPORT_KB = [
     "q_ja": "Cartはどのように機能しますか？",
     "a_ja": "Cartには、月額または年額請求とプロモクーポンボックス付きの注文概要が表示されます。Place Orderで保留中の注文が作成されます。カード決済は、決済プロセッサ接続後に有効になります。"
   },
-{
+  {
     "id": "subscription",
-    "cat": "Plans & Billing",
     "kw": [
       "plan",
       "plans",
@@ -999,38 +634,13 @@ window.SUPPORT_KB = [
       "advance",
       "pro"
     ],
+    "cat": "Plans & Billing",
     "q": "What are the plans?",
-    "a": "Base $72, Advance $149 and Pro $199 per month, with a yearly discount and a 14-day trial. Higher plans add segmentation, team accounts, AI Campaign Designer and the full AI segment. Every business plan includes unlimited team users. Agencies choose Agency Starter $199, Agency Growth $349 or Agency Pro $499 with included client accounts (10 / 25 / 100 by default) and unlimited users per client. White-label, SaaS reselling / rebilling and snapshots are Coming Soon.",
-    "q_ur": "Plans کیا ہیں؟",
-    "a_ur": "Base $72, Advance $149 اور Pro $199 ماہانہ، سالانہ رعایت اور 14 دن کے ٹرائل کے ساتھ۔ اونچے پلانز میں segmentation, team accounts, AI Campaign Designer اور مکمل AI سیگمنٹ شامل ہیں۔ ہر کاروباری پلان میں لامحدود ٹیم صارفین شامل ہیں۔ ایجنسیاں Agency Starter $199، Agency Growth $349 یا Agency Pro $499 منتخب کرتی ہیں جن میں کلائنٹ اکاؤنٹس شامل ہیں (بطور ڈیفالٹ 10 / 25 / 100) اور فی کلائنٹ لامحدود صارفین۔ وائٹ لیبل، SaaS ری سیلنگ / ری بلنگ اور اسنیپ شاٹس جلد آ رہے ہیں۔",
-    "q_ar": "ما هي الخطط؟",
-    "a_ar": "Base $72 وAdvance $149 وPro $199 شهرياً، مع خصم سنوي وتجربة 14-day. تضيف الخطط الأعلى segmentation وحسابات الفريق وAI Campaign Designer والقطاع الكامل للذكاء الاصطناعي. تشمل كل خطة أعمال مستخدمي فريق غير محدودين. تختار الوكالات Agency Starter بسعر $199 أو Agency Growth بسعر $349 أو Agency Pro بسعر $499 مع حسابات عملاء مشمولة (10 / 25 / 100 افتراضياً) ومستخدمين غير محدودين لكل عميل. العلامة البيضاء وإعادة بيع SaaS / إعادة الفوترة واللقطات قريباً.",
-    "q_fa": "پلن‌ها چیست؟",
-    "a_fa": "Base $72 وAdvance $149 وPro $199 در ماه، با تخفیف سالانه و دوره آزمایشی 14-day. پلن‌های بالاتر segmentation و حساب‌های تیم و AI Campaign Designer و بخش کامل هوش مصنوعی را اضافه می‌کنند. هر پلن کسب‌وکار شامل کاربران تیم نامحدود است. آژانس‌ها Agency Starter با $199، Agency Growth با $349 یا Agency Pro با $499 را با حساب‌های مشتری شامل (به‌طور پیش‌فرض 10 / 25 / 100) و کاربران نامحدود برای هر مشتری انتخاب می‌کنند. وایت‌لیبل، فروش مجدد SaaS / صورتحساب مجدد و اسنپ‌شات به‌زودی.",
-    "q_hi": "प्लान क्या हैं?",
-    "a_hi": "Base $72, Advance $149 और Pro $199 प्रति माह, वार्षिक छूट और 14-day ट्रायल के साथ। ऊँचे प्लान segmentation, टीम खाते, AI Campaign Designer और पूरा AI सेगमेंट जोड़ते हैं। हर बिज़नेस प्लान में असीमित टीम उपयोगकर्ता शामिल हैं। एजेंसियाँ Agency Starter $199, Agency Growth $349 या Agency Pro $499 चुनती हैं जिनमें क्लाइंट खाते शामिल हैं (डिफ़ॉल्ट 10 / 25 / 100) और प्रति क्लाइंट असीमित उपयोगकर्ता। व्हाइट-लेबल, SaaS रीसेलिंग / रीबिलिंग और स्नैपशॉट जल्द आ रहे हैं।",
-    "q_bn": "প্ল্যানগুলি কী?",
-    "a_bn": "Base $72, Advance $149 এবং Pro $199 প্রতি মাসে, বার্ষিক ছাড় এবং 14-day ট্রায়াল সহ। উচ্চতর প্ল্যানগুলি segmentation, টিম অ্যাকাউন্ট, AI Campaign Designer এবং সম্পূর্ণ AI বিভাগ যোগ করে। প্রতিটি বিজনেস প্ল্যানে সীমাহীন টিম ব্যবহারকারী অন্তর্ভুক্ত। এজেন্সিরা Agency Starter $199, Agency Growth $349 বা Agency Pro $499 বেছে নেয়, যেখানে ক্লায়েন্ট অ্যাকাউন্ট অন্তর্ভুক্ত (ডিফল্ট 10 / 25 / 100) এবং প্রতি ক্লায়েন্টে সীমাহীন ব্যবহারকারী। হোয়াইট-লেবেল, SaaS রিসেলিং / রিবিলিং এবং স্ন্যাপশট শীঘ্রই আসছে।",
-    "q_es": "¿Cuáles son los planes?",
-    "a_es": "Base $72, Advance $149 y Pro $199 al mes, con descuento anual y una prueba de 14-day. Los planes superiores añaden segmentation, cuentas de equipo, AI Campaign Designer y el segmento completo de AI. Cada plan Business incluye usuarios de equipo ilimitados. Las agencias eligen Agency Starter $199, Agency Growth $349 o Agency Pro $499 con cuentas de cliente incluidas (10 / 25 / 100 por defecto) y usuarios ilimitados por cliente. Marca blanca, reventa SaaS / refacturación y snapshots próximamente.",
-    "q_fr": "Quels sont les forfaits ?",
-    "a_fr": "Base $72, Advance $149 et Pro $199 par mois, avec une remise annuelle et un essai de 14-day. Les forfaits supérieurs ajoutent la segmentation, les comptes d'équipe, AI Campaign Designer et le segment complet d'AI. Chaque forfait Business inclut des utilisateurs d'équipe illimités. Les agences choisissent Agency Starter 199 $, Agency Growth 349 $ ou Agency Pro 499 $ avec comptes clients inclus (10 / 25 / 100 par défaut) et utilisateurs illimités par client. Marque blanche, revente SaaS / refacturation et snapshots bientôt disponibles.",
-    "q_pt": "Quais são os planos?",
-    "a_pt": "Base $72, Advance $149 e Pro $199 por mês, com desconto anual e um teste de 14-day. Os planos superiores adicionam segmentation, contas de equipe, AI Campaign Designer e o segmento completo de AI. Cada plano Business inclui usuários de equipe ilimitados. Agências escolhem Agency Starter $199, Agency Growth $349 ou Agency Pro $499 com contas de clientes incluídas (10 / 25 / 100 por padrão) e usuários ilimitados por cliente. White-label, revenda SaaS / refaturamento e snapshots em breve.",
-    "q_tr": "Planlar nelerdir?",
-    "a_tr": "Aylık Base $72, Advance $149 ve Pro $199; yıllık indirim ve 14-day deneme ile. Üst planlar segmentation, ekip hesapları, AI Campaign Designer ve tam AI segmenti ekler. Her Business planı sınırsız ekip kullanıcısı içerir. Ajanslar, müşteri hesapları dahil (varsayılan 10 / 25 / 100) ve müşteri başına sınırsız kullanıcıyla Agency Starter $199, Agency Growth $349 veya Agency Pro $499'u seçer. White-label, SaaS yeniden satış / yeniden faturalandırma ve snapshot'lar yakında.",
-    "q_id": "Apa saja paketnya?",
-    "a_id": "Base $72, Advance $149, dan Pro $199 per bulan, dengan diskon tahunan dan uji coba 14-day. Paket yang lebih tinggi menambahkan segmentation, akun tim, AI Campaign Designer, dan segmen AI lengkap. Setiap paket Business mencakup pengguna tim tanpa batas. Agensi memilih Agency Starter $199, Agency Growth $349, atau Agency Pro $499 dengan akun klien termasuk (default 10 / 25 / 100) dan pengguna tanpa batas per klien. White-label, penjualan ulang SaaS / penagihan ulang, dan snapshot segera hadir.",
-    "q_zh": "有哪些套餐？",
-    "a_zh": "Base $72、Advance $149和Pro $199每月，享有年度折扣和14-day试用。更高套餐增加了segmentation、团队账号、AI Campaign Designer和完整的AI功能。 每个商业套餐包含无限团队用户。机构选择 Agency Starter $199、Agency Growth $349 或 Agency Pro $499，包含客户账户（默认 10 / 25 / 100），每客户用户无限。白标、SaaS 转售/再计费和快照即将推出。",
-    "q_ru": "Какие есть тарифы?",
-    "a_ru": "Base $72, Advance $149 и Pro $199 в месяц, со скидкой за год и пробным периодом 14-day. Более высокие тарифы добавляют segmentation, командные аккаунты, AI Campaign Designer и полный AI-сегмент. Каждый тариф Business включает неограниченных пользователей команды. Агентства выбирают Agency Starter $199, Agency Growth $349 или Agency Pro $499 с включёнными клиентскими аккаунтами (по умолчанию 10 / 25 / 100) и неограниченными пользователями на клиента. White-label, перепродажа SaaS / ребиллинг и снапшоты скоро.",
-    "q_de": "Was sind die Tarife?",
-    "a_de": "Base $72, Advance $149 und Pro $199 pro Monat, mit Jahresrabatt und einer 14-day-Testphase. Höhere Tarife fügen Segmentation, Teamkonten, AI Campaign Designer und das vollständige AI-Segment hinzu. Jeder Business-Tarif enthält unbegrenzte Teamnutzer. Agenturen wählen Agency Starter $199, Agency Growth $349 oder Agency Pro $499 mit inklusive Kundenkonten (standardmäßig 10 / 25 / 100) und unbegrenzten Nutzern pro Kunde. White-Label, SaaS-Weiterverkauf / Rebilling und Snapshots demnächst.",
-    "q_ja": "プランは何ですか？",
-    "a_ja": "Base $72、Advance $149、Pro $199（月額）で、年間割引と14-dayトライアルがあります。上位プランにはsegmentation、チームアカウント、AI Campaign Designer、完全なAIセグメントが追加されます。 各Businessプランにはチームユーザー無制限が含まれます。代理店は、クライアントアカウント（初期値10 / 25 / 100）を含みクライアントごとにユーザー無制限のAgency Starter $199、Agency Growth $349、Agency Pro $499を選びます。ホワイトラベル、SaaS再販／再請求、スナップショットは近日公開。"
+    "a": "Base $72, Advance $149 and Pro $199 per month by default, with a 20% yearly discount by default ($691 / $1,430 / $1,910 per year) and a 14-day trial. Every plan includes unlimited customers, pipeline, follow-ups, tickets and unlimited team users; higher plans add segments, scoring, automation and Connect Your AI. Prices are set by the owner and can change.",
+    "q_ur": "پلان کیا ہیں؟",
+    "a_ur": "بنیادی $72، ایڈوانس $149 اور پرو $199 ماہانہ بطور ڈیفالٹ، بطور ڈیفالٹ 20٪ سالانہ رعایت کے ساتھ ($691 / $1,430 / $1,910 سالانہ) اور 14 دن کا ٹرائل۔ ہر پلان میں لامحدود کسٹمر، پائپ لائن، فالو اپ، ٹکٹ اور لامحدود ٹیم صارفین شامل ہیں؛ اعلیٰ پلان میں سیگمنٹ، اسکورنگ، آٹومیشن اور اپنی AI جوڑنا شامل ہے۔ قیمتیں مالک طے کرتا ہے اور بدل سکتی ہیں۔"
   },
-{
+  {
     "id": "checkout",
     "cat": "Plans & Billing",
     "kw": [
@@ -1070,7 +680,7 @@ window.SUPPORT_KB = [
     "q_ja": "支払い方法を教えてください。",
     "a_ja": "プランを選択し、Checkoutに進んでください。トライアル期間中、本日のお支払い合計は$0です。カード情報は決済プロセッサの安全なページでのみ入力され、当社のページでは決して入力されません。"
   },
-{
+  {
     "id": "team",
     "cat": "Team",
     "kw": [
@@ -1112,55 +722,55 @@ window.SUPPORT_KB = [
     "q_ja": "Team Accountsはどのように機能しますか？",
     "a_ja": "Teamページで、所有者がメールでメンバーを招待します。メンバーは同じメールでサインアップし、自動的に参加します。役割はOwner、Manager、Agent、Viewerです。チームユーザーは各プランで無制限 — 席ごとの料金なし。"
   },
-{
-        "id": "agency",
-        "cat": "Plans & Billing",
-        "kw": [
-            "agency",
-            "agencies",
-            "client",
-            "clients",
-            "sub-account",
-            "sub account",
-            "white-label",
-            "white label",
-            "snapshot",
-            "rebilling",
-            "resell",
-            "saas"
-        ],
-        "q": "How do Agency plans work?",
-        "a": "Agency Starter, Growth and Pro include client accounts (10 / 25 / 100 by default) with unlimited users in every client account. Prices are $199 / $349 / $499 per month by default and can be changed by the owner. Beyond your tier, upgrade or add an Agency Extra Client. White-label, SaaS reselling / rebilling and snapshots are Coming Soon.",
-        "q_ur": "Agency پلانز کیسے کام کرتے ہیں؟",
-        "a_ur": "Agency Starter، Growth اور Pro میں کلائنٹ اکاؤنٹس شامل ہیں (بطور ڈیفالٹ 10 / 25 / 100) اور ہر کلائنٹ اکاؤنٹ میں لامحدود صارفین۔ قیمتیں بطور ڈیفالٹ $199 / $349 / $499 ماہانہ ہیں اور مالک تبدیل کر سکتا ہے۔ ٹیئر سے زیادہ کے لیے اپ گریڈ کریں یا Agency Extra Client شامل کریں۔ وائٹ لیبل، SaaS ری سیلنگ / ری بلنگ اور اسنیپ شاٹس جلد آ رہے ہیں۔",
-        "q_ar": "كيف تعمل خطط Agency؟",
-        "a_ar": "تشمل Agency Starter وGrowth وPro حسابات عملاء (10 / 25 / 100 افتراضياً) مع مستخدمين غير محدودين في كل حساب عميل. الأسعار $199 / $349 / $499 شهرياً افتراضياً ويمكن للمالك تغييرها. أكثر من مستواك، رقِّ أو أضف Agency Extra Client. العلامة البيضاء وإعادة بيع SaaS / إعادة الفوترة واللقطات قريباً.",
-        "q_fa": "پلن‌های Agency چگونه کار می‌کنند؟",
-        "a_fa": "Agency Starter، Growth و Pro شامل حساب‌های مشتری است (به‌طور پیش‌فرض 10 / 25 / 100) با کاربران نامحدود در هر حساب مشتری. قیمت‌ها به‌طور پیش‌فرض $199 / $349 / $499 در ماه است و مالک می‌تواند تغییر دهد. فراتر از سطح خود، ارتقا دهید یا Agency Extra Client اضافه کنید. وایت‌لیبل، فروش مجدد SaaS / صورتحساب مجدد و اسنپ‌شات به‌زودی.",
-        "q_hi": "Agency प्लान कैसे काम करते हैं?",
-        "a_hi": "Agency Starter, Growth और Pro में क्लाइंट खाते शामिल हैं (डिफ़ॉल्ट 10 / 25 / 100) और हर क्लाइंट खाते में असीमित उपयोगकर्ता। कीमतें डिफ़ॉल्ट $199 / $349 / $499 प्रति माह हैं और मालिक बदल सकता है। टियर से अधिक के लिए अपग्रेड करें या Agency Extra Client जोड़ें। व्हाइट-लेबल, SaaS रीसेलिंग / रीबिलिंग और स्नैपशॉट जल्द आ रहे हैं।",
-        "q_bn": "Agency প্ল্যান কীভাবে কাজ করে?",
-        "a_bn": "Agency Starter, Growth এবং Pro-তে ক্লায়েন্ট অ্যাকাউন্ট অন্তর্ভুক্ত (ডিফল্ট 10 / 25 / 100) এবং প্রতিটি ক্লায়েন্ট অ্যাকাউন্টে সীমাহীন ব্যবহারকারী। দাম ডিফল্ট $199 / $349 / $499 প্রতি মাসে এবং মালিক বদলাতে পারেন। টিয়ারের বাইরে গেলে আপগ্রেড করুন বা Agency Extra Client যোগ করুন। হোয়াইট-লেবেল, SaaS রিসেলিং / রিবিলিং এবং স্ন্যাপশট শীঘ্রই আসছে।",
-        "q_es": "¿Cómo funcionan los planes Agency?",
-        "a_es": "Agency Starter, Growth y Pro incluyen cuentas de cliente (10 / 25 / 100 por defecto) con usuarios ilimitados en cada cuenta de cliente. Los precios son $199 / $349 / $499 al mes por defecto y el propietario puede cambiarlos. Más allá de tu nivel, mejora o añade un Agency Extra Client. Marca blanca, reventa SaaS / refacturación y snapshots próximamente.",
-        "q_fr": "Comment fonctionnent les forfaits Agency ?",
-        "a_fr": "Agency Starter, Growth et Pro incluent des comptes clients (10 / 25 / 100 par défaut) avec utilisateurs illimités dans chaque compte client. Les prix sont de 199 $ / 349 $ / 499 $ par mois par défaut et le propriétaire peut les changer. Au-delà de votre niveau, montez de niveau ou ajoutez un Agency Extra Client. Marque blanche, revente SaaS / refacturation et snapshots bientôt disponibles.",
-        "q_pt": "Como funcionam os planos Agency?",
-        "a_pt": "Agency Starter, Growth e Pro incluem contas de clientes (10 / 25 / 100 por padrão) com usuários ilimitados em cada conta de cliente. Os preços são $199 / $349 / $499 por mês por padrão e o proprietário pode alterá-los. Além do seu nível, faça upgrade ou adicione um Agency Extra Client. White-label, revenda SaaS / refaturamento e snapshots em breve.",
-        "q_tr": "Agency planları nasıl çalışır?",
-        "a_tr": "Agency Starter, Growth ve Pro, her müşteri hesabında sınırsız kullanıcıyla müşteri hesapları içerir (varsayılan 10 / 25 / 100). Fiyatlar varsayılan olarak aylık $199 / $349 / $499'dur ve sahip değiştirebilir. Seviyenizin ötesinde yükseltin veya Agency Extra Client ekleyin. White-label, SaaS yeniden satış / yeniden faturalandırma ve snapshot'lar yakında.",
-        "q_id": "Bagaimana cara kerja paket Agency?",
-        "a_id": "Agency Starter, Growth, dan Pro mencakup akun klien (default 10 / 25 / 100) dengan pengguna tanpa batas di setiap akun klien. Harga default $199 / $349 / $499 per bulan dan dapat diubah pemilik. Di luar tingkatan Anda, tingkatkan atau tambahkan Agency Extra Client. White-label, penjualan ulang SaaS / penagihan ulang, dan snapshot segera hadir.",
-        "q_zh": "Agency 套餐如何运作？",
-        "a_zh": "Agency Starter、Growth 和 Pro 包含客户账户（默认 10 / 25 / 100），每个客户账户用户无限。价格默认每月 $199 / $349 / $499，所有者可更改。超出套餐时，升级或添加 Agency Extra Client。白标、SaaS 转售/再计费和快照即将推出。",
-        "q_ru": "Как работают тарифы Agency?",
-        "a_ru": "Agency Starter, Growth и Pro включают клиентские аккаунты (по умолчанию 10 / 25 / 100) с неограниченными пользователями в каждом. Цены по умолчанию $199 / $349 / $499 в месяц, владелец может их менять. Сверх тарифа — апгрейд или Agency Extra Client. White-label, перепродажа SaaS / ребиллинг и снапшоты скоро.",
-        "q_de": "Wie funktionieren die Agency-Tarife?",
-        "a_de": "Agency Starter, Growth und Pro enthalten Kundenkonten (standardmäßig 10 / 25 / 100) mit unbegrenzten Nutzern in jedem Kundenkonto. Die Preise sind standardmäßig $199 / $349 / $499 pro Monat und der Inhaber kann sie ändern. Über Ihre Stufe hinaus: Upgrade oder Agency Extra Client hinzufügen. White-Label, SaaS-Weiterverkauf / Rebilling und Snapshots demnächst.",
-        "q_ja": "Agencyプランはどのように機能しますか？",
-        "a_ja": "Agency Starter、Growth、Proにはクライアントアカウント（初期値10 / 25 / 100）が含まれ、各クライアントアカウントでユーザー無制限です。価格は初期値で月額$199 / $349 / $499で、オーナーが変更できます。ランクを超える場合はアップグレードするかAgency Extra Clientを追加してください。ホワイトラベル、SaaS再販／再請求、スナップショットは近日公開。"
+  {
+    "id": "agency",
+    "cat": "Plans & Billing",
+    "kw": [
+      "agency",
+      "agencies",
+      "client",
+      "clients",
+      "sub-account",
+      "sub account",
+      "white-label",
+      "white label",
+      "snapshot",
+      "rebilling",
+      "resell",
+      "saas"
+    ],
+    "q": "How do Agency plans work?",
+    "a": "Agency Starter, Growth and Pro include client accounts (10 / 25 / 100 by default) with unlimited users in every client account. Prices are $199 / $349 / $499 per month by default and can be changed by the owner. Beyond your tier, upgrade or add an Agency Extra Client. White-label, SaaS reselling / rebilling and snapshots are Coming Soon.",
+    "q_ur": "Agency پلانز کیسے کام کرتے ہیں؟",
+    "a_ur": "Agency Starter، Growth اور Pro میں کلائنٹ اکاؤنٹس شامل ہیں (بطور ڈیفالٹ 10 / 25 / 100) اور ہر کلائنٹ اکاؤنٹ میں لامحدود صارفین۔ قیمتیں بطور ڈیفالٹ $199 / $349 / $499 ماہانہ ہیں اور مالک تبدیل کر سکتا ہے۔ ٹیئر سے زیادہ کے لیے اپ گریڈ کریں یا Agency Extra Client شامل کریں۔ وائٹ لیبل، SaaS ری سیلنگ / ری بلنگ اور اسنیپ شاٹس جلد آ رہے ہیں۔",
+    "q_ar": "كيف تعمل خطط Agency؟",
+    "a_ar": "تشمل Agency Starter وGrowth وPro حسابات عملاء (10 / 25 / 100 افتراضياً) مع مستخدمين غير محدودين في كل حساب عميل. الأسعار $199 / $349 / $499 شهرياً افتراضياً ويمكن للمالك تغييرها. أكثر من مستواك، رقِّ أو أضف Agency Extra Client. العلامة البيضاء وإعادة بيع SaaS / إعادة الفوترة واللقطات قريباً.",
+    "q_fa": "پلن‌های Agency چگونه کار می‌کنند؟",
+    "a_fa": "Agency Starter، Growth و Pro شامل حساب‌های مشتری است (به‌طور پیش‌فرض 10 / 25 / 100) با کاربران نامحدود در هر حساب مشتری. قیمت‌ها به‌طور پیش‌فرض $199 / $349 / $499 در ماه است و مالک می‌تواند تغییر دهد. فراتر از سطح خود، ارتقا دهید یا Agency Extra Client اضافه کنید. وایت‌لیبل، فروش مجدد SaaS / صورتحساب مجدد و اسنپ‌شات به‌زودی.",
+    "q_hi": "Agency प्लान कैसे काम करते हैं?",
+    "a_hi": "Agency Starter, Growth और Pro में क्लाइंट खाते शामिल हैं (डिफ़ॉल्ट 10 / 25 / 100) और हर क्लाइंट खाते में असीमित उपयोगकर्ता। कीमतें डिफ़ॉल्ट $199 / $349 / $499 प्रति माह हैं और मालिक बदल सकता है। टियर से अधिक के लिए अपग्रेड करें या Agency Extra Client जोड़ें। व्हाइट-लेबल, SaaS रीसेलिंग / रीबिलिंग और स्नैपशॉट जल्द आ रहे हैं।",
+    "q_bn": "Agency প্ল্যান কীভাবে কাজ করে?",
+    "a_bn": "Agency Starter, Growth এবং Pro-তে ক্লায়েন্ট অ্যাকাউন্ট অন্তর্ভুক্ত (ডিফল্ট 10 / 25 / 100) এবং প্রতিটি ক্লায়েন্ট অ্যাকাউন্টে সীমাহীন ব্যবহারকারী। দাম ডিফল্ট $199 / $349 / $499 প্রতি মাসে এবং মালিক বদলাতে পারেন। টিয়ারের বাইরে গেলে আপগ্রেড করুন বা Agency Extra Client যোগ করুন। হোয়াইট-লেবেল, SaaS রিসেলিং / রিবিলিং এবং স্ন্যাপশট শীঘ্রই আসছে।",
+    "q_es": "¿Cómo funcionan los planes Agency?",
+    "a_es": "Agency Starter, Growth y Pro incluyen cuentas de cliente (10 / 25 / 100 por defecto) con usuarios ilimitados en cada cuenta de cliente. Los precios son $199 / $349 / $499 al mes por defecto y el propietario puede cambiarlos. Más allá de tu nivel, mejora o añade un Agency Extra Client. Marca blanca, reventa SaaS / refacturación y snapshots próximamente.",
+    "q_fr": "Comment fonctionnent les forfaits Agency ?",
+    "a_fr": "Agency Starter, Growth et Pro incluent des comptes clients (10 / 25 / 100 par défaut) avec utilisateurs illimités dans chaque compte client. Les prix sont de 199 $ / 349 $ / 499 $ par mois par défaut et le propriétaire peut les changer. Au-delà de votre niveau, montez de niveau ou ajoutez un Agency Extra Client. Marque blanche, revente SaaS / refacturation et snapshots bientôt disponibles.",
+    "q_pt": "Como funcionam os planos Agency?",
+    "a_pt": "Agency Starter, Growth e Pro incluem contas de clientes (10 / 25 / 100 por padrão) com usuários ilimitados em cada conta de cliente. Os preços são $199 / $349 / $499 por mês por padrão e o proprietário pode alterá-los. Além do seu nível, faça upgrade ou adicione um Agency Extra Client. White-label, revenda SaaS / refaturamento e snapshots em breve.",
+    "q_tr": "Agency planları nasıl çalışır?",
+    "a_tr": "Agency Starter, Growth ve Pro, her müşteri hesabında sınırsız kullanıcıyla müşteri hesapları içerir (varsayılan 10 / 25 / 100). Fiyatlar varsayılan olarak aylık $199 / $349 / $499'dur ve sahip değiştirebilir. Seviyenizin ötesinde yükseltin veya Agency Extra Client ekleyin. White-label, SaaS yeniden satış / yeniden faturalandırma ve snapshot'lar yakında.",
+    "q_id": "Bagaimana cara kerja paket Agency?",
+    "a_id": "Agency Starter, Growth, dan Pro mencakup akun klien (default 10 / 25 / 100) dengan pengguna tanpa batas di setiap akun klien. Harga default $199 / $349 / $499 per bulan dan dapat diubah pemilik. Di luar tingkatan Anda, tingkatkan atau tambahkan Agency Extra Client. White-label, penjualan ulang SaaS / penagihan ulang, dan snapshot segera hadir.",
+    "q_zh": "Agency 套餐如何运作？",
+    "a_zh": "Agency Starter、Growth 和 Pro 包含客户账户（默认 10 / 25 / 100），每个客户账户用户无限。价格默认每月 $199 / $349 / $499，所有者可更改。超出套餐时，升级或添加 Agency Extra Client。白标、SaaS 转售/再计费和快照即将推出。",
+    "q_ru": "Как работают тарифы Agency?",
+    "a_ru": "Agency Starter, Growth и Pro включают клиентские аккаунты (по умолчанию 10 / 25 / 100) с неограниченными пользователями в каждом. Цены по умолчанию $199 / $349 / $499 в месяц, владелец может их менять. Сверх тарифа — апгрейд или Agency Extra Client. White-label, перепродажа SaaS / ребиллинг и снапшоты скоро.",
+    "q_de": "Wie funktionieren die Agency-Tarife?",
+    "a_de": "Agency Starter, Growth und Pro enthalten Kundenkonten (standardmäßig 10 / 25 / 100) mit unbegrenzten Nutzern in jedem Kundenkonto. Die Preise sind standardmäßig $199 / $349 / $499 pro Monat und der Inhaber kann sie ändern. Über Ihre Stufe hinaus: Upgrade oder Agency Extra Client hinzufügen. White-Label, SaaS-Weiterverkauf / Rebilling und Snapshots demnächst.",
+    "q_ja": "Agencyプランはどのように機能しますか？",
+    "a_ja": "Agency Starter、Growth、Proにはクライアントアカウント（初期値10 / 25 / 100）が含まれ、各クライアントアカウントでユーザー無制限です。価格は初期値で月額$199 / $349 / $499で、オーナーが変更できます。ランクを超える場合はアップグレードするかAgency Extra Clientを追加してください。ホワイトラベル、SaaS再販／再請求、スナップショットは近日公開。"
   },
-{
+  {
     "id": "partner",
     "cat": "Partner",
     "kw": [
@@ -1201,7 +811,7 @@ window.SUPPORT_KB = [
     "q_ja": "Partnerプログラムとは何ですか？",
     "a_ja": "Partnerは、紹介した事業の有料売上に対してコミッションを得ます。Partnerページで登録し、紹介リンクを共有して、CSVエクスポート付きのパートナーダッシュボードで顧客、売上、収益を追跡してください。"
   },
-{
+  {
     "id": "theme",
     "cat": "Settings",
     "kw": [
@@ -1242,7 +852,7 @@ window.SUPPORT_KB = [
     "q_ja": "色を変更できますか？",
     "a_ja": "はい。事業所有者は設定でテーマを変更できます。6つのプリセット、スタイルオプション、サイドバー、ボタン、見出し、背景のカスタムカラーがあります。"
   },
-{
+  {
     "id": "promo",
     "cat": "Plans & Billing",
     "kw": [
@@ -1283,7 +893,7 @@ window.SUPPORT_KB = [
     "q_ja": "Promoオファーはどのように機能しますか？",
     "a_ja": "所有者が設定でオファーとクーポンコードを設定します。お客様はCheckoutまたはCartでクーポンを適用し、割引率分の割引を受けます。"
   },
-{
+  {
     "id": "password_change",
     "cat": "Login & Account",
     "kw": [
@@ -1321,49 +931,22 @@ window.SUPPORT_KB = [
     "q_ja": "パスワードを変更するにはどうすればよいですか？",
     "a_ja": "ログインページのForgot Passwordを使用して、メールでリセットリンクを受け取るか、サインイン後にChange Passwordを使用してください。"
   },
-{
+  {
     "id": "whatsapp",
-    "cat": "Campaigns",
     "kw": [
       "whatsapp",
       "meta",
       "connect whatsapp",
       "sending"
     ],
-    "q": "When will WhatsApp sending work?",
-    "a": "WhatsApp sending starts after the Meta WhatsApp connection. Each customer connects their own verified business WhatsApp number. Until then, campaigns queue and the inbox, reports and planner are ready.",
-    "q_ur": "WhatsApp بھیجنا کب کام کرے گا؟",
-    "a_ur": "WhatsApp بھیجنا Meta WhatsApp کنکشن کے بعد شروع ہوگا۔ ہر گاہک اپنا verified business WhatsApp نمبر کنیکٹ کرتا ہے۔ اس وقت تک مہمات قطار میں لگتی ہیں۔",
-    "q_ar": "متى سيعمل إرسال WhatsApp؟",
-    "a_ar": "يبدأ إرسال WhatsApp بعد اتصال Meta WhatsApp. يربط كل عميل رقم WhatsApp التجاري الموثّق الخاص به. حتى ذلك الحين، تدخل الحملات قائمة الانتظار، ويكون Inbox وReports وPlanner جاهزة.",
-    "q_fa": "ارسال WhatsApp کی کار می‌کند؟",
-    "a_fa": "ارسال WhatsApp پس از اتصال Meta WhatsApp شروع می‌شود. هر مشتری شماره WhatsApp تجاری تأییدشده خود را متصل می‌کند. تا آن زمان، کمپین‌ها در صف قرار می‌گیرند و Inbox وReports وPlanner آماده هستند.",
-    "q_hi": "WhatsApp भेजना कब काम करेगा?",
-    "a_hi": "WhatsApp भेजना Meta WhatsApp कनेक्शन के बाद शुरू होता है। हर ग्राहक अपना सत्यापित व्यवसाय WhatsApp नंबर जोड़ता है। तब तक, अभियान कतार में लगते हैं और Inbox, Reports और Planner तैयार हैं।",
-    "q_bn": "WhatsApp পাঠানো কখন কাজ করবে?",
-    "a_bn": "WhatsApp পাঠানো Meta WhatsApp সংযোগের পর শুরু হয়। প্রতিটি গ্রাহক তাদের নিজস্ব যাচাইকৃত ব্যবসায়িক WhatsApp নম্বর সংযুক্ত করেন। ততক্ষণ পর্যন্ত, ক্যাম্পেইনগুলি সারিতে থাকে এবং Inbox, Reports এবং Planner প্রস্তুত থাকে।",
-    "q_es": "¿Cuándo funcionará el envío de WhatsApp?",
-    "a_es": "El envío de WhatsApp comienza después de la conexión de Meta WhatsApp. Cada cliente conecta su propio número verificado de WhatsApp Business. Hasta entonces, las campañas entran en cola y el Inbox, los Reports y el Planner están listos.",
-    "q_fr": "Quand l'envoi WhatsApp fonctionnera-t-il ?",
-    "a_fr": "L'envoi WhatsApp commence après la connexion Meta WhatsApp. Chaque client connecte son propre numéro WhatsApp Business vérifié. En attendant, les campagnes entrent en file d'attente et l'Inbox, les Reports et le Planner sont prêts.",
-    "q_pt": "Quando o envio de WhatsApp funcionará?",
-    "a_pt": "O envio de WhatsApp começa após a conexão do Meta WhatsApp. Cada cliente conecta seu próprio número verificado de WhatsApp Business. Até lá, as campanhas entram na fila e o Inbox, os Reports e o Planner estão prontos.",
-    "q_tr": "WhatsApp gönderimi ne zaman çalışacak?",
-    "a_tr": "WhatsApp gönderimi, Meta WhatsApp bağlantısından sonra başlar. Her müşteri kendi doğrulanmış işletme WhatsApp numarasını bağlar. O zamana kadar kampanyalar sıraya girer; Inbox, Reports ve Planner hazırdır.",
-    "q_id": "Kapan pengiriman WhatsApp akan berfungsi?",
-    "a_id": "Pengiriman WhatsApp dimulai setelah koneksi Meta WhatsApp. Setiap pelanggan menghubungkan nomor bisnis WhatsApp terverifikasi mereka sendiri. Sampai saat itu, kampanye mengantre dan Inbox, Reports, serta Planner sudah siap.",
-    "q_zh": "WhatsApp发送何时可用？",
-    "a_zh": "WhatsApp发送在连接Meta WhatsApp后开始。每位客户连接自己经过验证的企业WhatsApp号码。在此之前，营销活动会排队，Inbox、Reports和Planner均已就绪。",
-    "q_ru": "Когда заработает отправка WhatsApp?",
-    "a_ru": "Отправка WhatsApp начнётся после подключения Meta WhatsApp. Каждый клиент подключает свой проверенный бизнес-номер WhatsApp. До этого кампании встают в очередь, а Inbox, Reports и Planner готовы.",
-    "q_de": "Wann funktioniert der WhatsApp-Versand?",
-    "a_de": "Der WhatsApp-Versand beginnt nach der Meta-WhatsApp-Verbindung. Jeder Kunde verbindet seine eigene verifizierte WhatsApp-Business-Nummer. Bis dahin werden Kampagnen in die Warteschlange gestellt, und Inbox, Reports und Planner sind bereit.",
-    "q_ja": "WhatsApp送信はいつ使えるようになりますか？",
-    "a_ja": "WhatsApp送信はMeta WhatsApp接続後に開始されます。各お客様は自分の認証済みビジネスWhatsApp番号を接続します。それまではキャンペーンはキューに入り、Inbox、Reports、Plannerは準備できています。"
+    "cat": "Customers",
+    "q": "Does CMS send WhatsApp campaigns?",
+    "a": "No. CMS keeps the customer record, consent, pipeline and follow-ups. Sending is done from SCMS after full calculation and your approval, to opted-in customers only. Live WhatsApp sending: Coming Soon until Meta business verification and number connection are complete.",
+    "q_ur": "کیا CMS WhatsApp مہمات بھیجتا ہے؟",
+    "a_ur": "نہیں۔ CMS کسٹمر ریکارڈ، اجازت، پائپ لائن اور فالو اپ رکھتا ہے۔ بھیجنا SCMS سے مکمل حساب اور آپ کی منظوری کے بعد صرف آپٹ اِن کسٹمر کو ہوتا ہے۔ لائیو WhatsApp بھیجنا: Meta کاروباری تصدیق اور نمبر کنکشن مکمل ہونے تک جلد آ رہا ہے۔"
   },
-{
+  {
     "id": "anti_block",
-    "cat": "Campaigns",
     "kw": [
       "block",
       "blocked",
@@ -1372,40 +955,14 @@ window.SUPPORT_KB = [
       "safe",
       "policy"
     ],
-    "q": "How do I avoid getting blocked?",
-    "a": "Send only to contacts who opted in. Warm up slowly from low volumes, keep a daily cap below the limits, and watch quality. Never blast thousands of messages in one day.",
-    "q_ur": "بلاک ہونے سے کیسے بچوں؟",
-    "a_ur": "صرف ان رابطوں کو بھیجیں جنہوں نے اجازت دی ہو۔ کم تعداد سے آہستہ شروع کریں، روزانہ حد سے نیچے رہیں۔ ایک دن میں ہزاروں پیغامات کبھی نہ بھیجیں۔",
-    "q_ar": "كيف أتجنب الحظر؟",
-    "a_ar": "أرسل فقط إلى جهات الاتصال التي اختارت الاشتراك. ابدأ ببطء من أحجام منخفضة، وحافظ على حد يومي أقل من الحدود، وراقب الجودة. لا ترسل آلاف الرسائل دفعة واحدة في يوم واحد أبداً.",
-    "q_fa": "چگونه از مسدود شدن جلوگیری کنم؟",
-    "a_fa": "فقط به مخاطبانی پیام بدهید که opt-in کرده‌اند. از حجم کم به‌آرامی شروع کنید، سقف روزانه را زیر حدها نگه دارید و کیفیت را زیر نظر بگیرید. هرگز در یک روز هزاران پیام یکجا نفرستید.",
-    "q_hi": "मैं ब्लॉक होने से कैसे बचूँ?",
-    "a_hi": "केवल उन संपर्कों को भेजें जिन्होंने opt-in किया है। कम मात्रा से धीरे-धीरे शुरू करें, दैनिक सीमा को सीमा से नीचे रखें, और गुणवत्ता देखें। एक दिन में हज़ारों संदेश एक साथ कभी न भेजें।",
-    "q_bn": "আমি কীভাবে ব্লক হওয়া এড়াব?",
-    "a_bn": "শুধুমাত্র সেই যোগাযোগগুলিতে পাঠান যারা opt-in করেছেন। কম পরিমাণ থেকে ধীরে ধীরে শুরু করুন, দৈনিক সীমা সীমার নিচে রাখুন, এবং গুণমান দেখুন। একদিনে হাজার হাজার বার্তা একসাথে কখনও পাঠাবেন না।",
-    "q_es": "¿Cómo evito que me bloqueen?",
-    "a_es": "Envíe solo a contactos que dieron opt-in. Empiece despacio desde volúmenes bajos, mantenga un límite diario por debajo de los límites, y vigile la calidad. Nunca envíe miles de mensajes de una vez en un solo día.",
-    "q_fr": "Comment éviter d'être bloqué ?",
-    "a_fr": "Envoyez uniquement aux contacts qui ont donné leur opt-in. Commencez lentement avec de faibles volumes, gardez un plafond quotidien sous les limites, et surveillez la qualité. N'envoyez jamais des milliers de messages d'un coup en un seul jour.",
-    "q_pt": "Como evito ser bloqueado?",
-    "a_pt": "Envie apenas para contatos que deram opt-in. Comece devagar com volumes baixos, mantenha um limite diário abaixo dos limites e observe a qualidade. Nunca envie milhares de mensagens de uma vez em um único dia.",
-    "q_tr": "Engellenmekten nasıl kaçınırım?",
-    "a_tr": "Yalnızca opt-in veren kişilere gönderin. Düşük hacimlerden yavaşça başlayın, günlük sınırı sınırların altında tutun ve kaliteyi izleyin. Bir günde binlerce mesajı birden asla göndermeyin.",
-    "q_id": "Bagaimana cara menghindari pemblokiran?",
-    "a_id": "Kirim hanya ke kontak yang memberikan opt-in. Mulailah perlahan dari volume rendah, jaga batas harian di bawah batas, dan pantau kualitas. Jangan pernah mengirim ribuan pesan sekaligus dalam satu hari.",
-    "q_zh": "如何避免被封禁？",
-    "a_zh": "仅向已选择接收的联系人发送消息。从低量开始缓慢预热，保持每日上限低于限制，并关注质量。切勿在一天内一次性发送数千条消息。",
-    "q_ru": "Как избежать блокировки?",
-    "a_ru": "Отправляйте только контактам, давшим opt-in. Начинайте медленно с малых объёмов, держите дневной лимит ниже пределов и следите за качеством. Никогда не отправляйте тысячи сообщений разом за один день.",
-    "q_de": "Wie vermeide ich eine Sperrung?",
-    "a_de": "Senden Sie nur an Kontakte, die opt-in gegeben haben. Beginnen Sie langsam mit geringen Volumen, halten Sie ein Tageslimit unter den Grenzen und beobachten Sie die Qualität. Senden Sie niemals Tausende von Nachrichten auf einmal an einem Tag.",
-    "q_ja": "ブロックを避けるにはどうすればよいですか？",
-    "a_ja": "opt-inした連絡先にのみ送信してください。少量からゆっくりと開始し、1日の上限を制限以下に保ち、品質を監視してください。1日に何千ものメッセージを一度に送信しないでください。"
+    "cat": "Customers",
+    "q": "How is consent kept safe?",
+    "a": "Keep opt-in proof on every customer record; imported customers start with no opt-in. Only opted-in customers are ever counted for sending in SCMS, warmed up slowly with a daily cap and quality watch — never a blast. Bulk DM is prohibited.",
+    "q_ur": "اجازت محفوظ کیسے رکھی جاتی ہے؟",
+    "a_ur": "ہر کسٹمر ریکارڈ پر آپٹ اِن ثبوت رکھیں؛ درآمد شدہ کسٹمر بغیر آپٹ اِن کے شروع ہوتے ہیں۔ SCMS میں بھیجنے کے لیے صرف آپٹ اِن کسٹمر گنے جاتے ہیں، روزانہ حد اور کوالٹی نگرانی کے ساتھ آہستہ بڑھایا جاتا ہے — کبھی بلاسٹ نہیں۔ بلک DM ممنوع ہے۔"
   },
-{
+  {
     "id": "support",
-    "cat": "Getting Started",
     "kw": [
       "help",
       "support",
@@ -1413,38 +970,13 @@ window.SUPPORT_KB = [
       "contact",
       "faq"
     ],
+    "cat": "Getting Started",
     "q": "Where can I get help?",
-    "a": "Tap the green chat icon on any page to ask this Support AI bot, open the FAQs page, or read the User Guide page for step-by-step help on every tab.",
-    "q_ur": "مدد کہاں سے ملے گی؟",
-    "a_ur": "کسی بھی پیج پر سبز چیٹ آئیکن دبائیں اور اس Support AI bot سے پوچھیں، FAQs پیج کھولیں، یا ہر ٹیب کی step-by-step مدد کے لیے User Guide پیج پڑھیں۔",
-    "q_ar": "أين يمكنني الحصول على المساعدة؟",
-    "a_ar": "اضغط أيقونة الدردشة الخضراء في أي صفحة لسؤال بوت Support AI، أو افتح صفحة FAQs، أو اقرأ صفحة User Guide للحصول على مساعدة خطوة بخطوة لكل تبويب.",
-    "q_fa": "از کجا می‌توانم کمک بگیرم؟",
-    "a_fa": "روی آیکون چت سبز در هر صفحه بزنید تا از ربات Support AI بپرسید، صفحه FAQs را باز کنید، یا صفحه User Guide را برای راهنمای قدم‌به‌قدم هر تب بخوانید.",
-    "q_hi": "मुझे मदद कहाँ मिल सकती है?",
-    "a_hi": "इस Support AI बॉट से पूछने के लिए किसी भी पेज पर हरे चैट आइकन को दबाएँ, FAQs पेज खोलें, या हर टैब पर चरण-दर-चरण मदद के लिए User Guide पेज पढ़ें।",
-    "q_bn": "আমি কোথায় সাহায্য পেতে পারি?",
-    "a_bn": "এই Support AI বটকে জিজ্ঞাসা করতে যেকোনো পেজে সবুজ চ্যাট আইকনটি চাপুন, FAQs পেজ খুলুন, অথবা প্রতিটি ট্যাবে ধাপে ধাপে সাহায্যের জন্য User Guide পেজ পড়ুন।",
-    "q_es": "¿Dónde puedo obtener ayuda?",
-    "a_es": "Toque el icono verde de chat en cualquier página para preguntar a este bot Support AI, abra la página FAQs, o lea la página User Guide para obtener ayuda paso a paso en cada pestaña.",
-    "q_fr": "Où puis-je obtenir de l'aide ?",
-    "a_fr": "Appuyez sur l'icône de discussion verte sur n'importe quelle page pour demander à ce bot Support AI, ouvrez la page FAQs, ou lisez la page User Guide pour une aide étape par étape sur chaque onglet.",
-    "q_pt": "Onde posso obter ajuda?",
-    "a_pt": "Toque no ícone verde de chat em qualquer página para perguntar a este bot Support AI, abra a página FAQs ou leia a página User Guide para obter ajuda passo a passo em cada aba.",
-    "q_tr": "Yardımı nereden alabilirim?",
-    "a_tr": "Bu Support AI botuna sormak için herhangi bir sayfadaki yeşil sohbet simgesine dokunun, FAQs sayfasını açın veya her sekme için adım adım yardım almak üzere User Guide sayfasını okuyun.",
-    "q_id": "Di mana saya bisa mendapatkan bantuan?",
-    "a_id": "Ketuk ikon obrolan hijau di halaman mana pun untuk bertanya kepada bot Support AI ini, buka halaman FAQs, atau baca halaman User Guide untuk bantuan langkah demi langkah di setiap tab.",
-    "q_zh": "我可以在哪里获得帮助？",
-    "a_zh": "点击任何页面上的绿色聊天图标向Support AI机器人提问，打开FAQs页面，或阅读User Guide页面以获取每个选项卡的逐步帮助。",
-    "q_ru": "Где можно получить помощь?",
-    "a_ru": "Нажмите зелёный значок чата на любой странице, чтобы спросить этого бота Support AI, откройте страницу FAQs или прочитайте страницу User Guide для пошаговой помощи по каждой вкладке.",
-    "q_de": "Wo kann ich Hilfe bekommen?",
-    "a_de": "Tippen Sie auf einer beliebigen Seite auf das grüne Chat-Symbol, um diesen Support AI-Bot zu fragen, öffnen Sie die Seite FAQs oder lesen Sie die Seite User Guide für Schritt-für-Schritt-Hilfe zu jeder Registerkarte.",
-    "q_ja": "どこでヘルプを受けられますか？",
-    "a_ja": "任意のページの緑色のチャットアイコンをタップしてこのSupport AIボットに質問するか、FAQsページを開くか、User Guideページを読んで各タブのステップごとのヘルプを確認してください。"
+    "a": "Tap the chat icon on any page to ask this Support AI bot, open the FAQs page, or read the User Guide page for step-by-step help on every tab.",
+    "q_ur": "مجھے مدد کہاں سے مل سکتی ہے؟",
+    "a_ur": "اس سپورٹ AI بوٹ سے پوچھنے کے لیے کسی بھی پیج پر چیٹ آئیکن دبائیں، FAQs پیج کھولیں، یا ہر ٹیب کی مرحلہ وار مدد کے لیے یوزر گائیڈ پیج پڑھیں۔"
   },
-{
+  {
     "id": "logout",
     "cat": "Login & Account",
     "kw": [
@@ -1484,49 +1016,22 @@ window.SUPPORT_KB = [
     "q_ja": "ログアウトするにはどうすればよいですか？",
     "a_ja": "サイドバーの下部にあるLogoutボタンをタップしてください。メインページに戻ります。"
   },
-{
+  {
     "id": "contacts_why",
-    "cat": "Contacts",
     "kw": [
       "what is contacts",
       "contacts for",
       "why contacts",
       "audience"
     ],
-    "q": "What is the Contacts page for?",
-    "a": "Contacts is your audience — everyone you can message. Add people one by one or import them from Excel/CSV, clean duplicates and invalid numbers for free, and group them into Segments (by tag or city) so each campaign reaches the right people. Without contacts, no campaign can send.",
-    "q_ur": "Contacts پیج کس لیے ہے؟",
-    "a_ur": "Contacts آپ کے سامعین ہیں — وہ سب جنہیں آپ پیغام بھیج سکتے ہیں۔ لوگوں کو ایک ایک کر کے شامل کریں یا Excel/CSV سے امپورٹ کریں، ڈپلیکیٹ اور غلط نمبر مفت صاف کریں، اور Segments (ٹیگ یا شہر کے لحاظ سے) بنائیں تاکہ ہر مہم صحیح لوگوں تک پہنچے۔ رابطوں کے بغیر کوئی مہم نہیں بھیجی جا سکتی۔",
-    "q_ar": "ما هي صفحة Contacts؟",
-    "a_ar": "Contacts هي جمهورك — كل من يمكنك مراسلتهم. أضف الأشخاص واحداً تلو الآخر أو استوردهم من Excel/CSV، ونظّف الأرقام المكررة وغير الصالحة مجاناً، وجمّعهم في Segments (حسب العلامة أو المدينة) ليصل كل حملة إلى الأشخاص المناسبين. بدون جهات اتصال، لا يمكن إرسال أي حملة.",
-    "q_fa": "صفحه Contacts چیست؟",
-    "a_fa": "Contacts مخاطبان شما هستند — همه کسانی که می‌توانید به آن‌ها پیام بدهید. افراد را یکی‌یکی اضافه کنید یا از Excel/CSV وارد کنید، شماره‌های تکراری و نامعتبر را رایگان پاک کنید، و آن‌ها را در Segments (بر اساس برچسب یا شهر) گروه‌بندی کنید تا هر کمپین به افراد درست برسد. بدون مخاطب، هیچ کمپینی ارسال نمی‌شود.",
-    "q_hi": "Contacts पेज किस लिए है?",
-    "a_hi": "Contacts आपकी ऑडियंस हैं — हर कोई जिसे आप संदेश भेज सकते हैं। लोगों को एक-एक करके जोड़ें या Excel/CSV से आयात करें, डुप्लिकेट और अमान्य नंबर मुफ़्त में साफ़ करें, और उन्हें Segments (टैग या शहर के अनुसार) में समूहित करें ताकि हर अभियान सही लोगों तक पहुँचे। संपर्कों के बिना कोई अभियान नहीं भेजा जा सकता।",
-    "q_bn": "Contacts পেজটি কীসের জন্য?",
-    "a_bn": "Contacts হল আপনার দর্শক — প্রত্যেকে যাদের আপনি বার্তা পাঠাতে পারেন। লোকদের একে একে যোগ করুন বা Excel/CSV থেকে আমদানি করুন, ডুপ্লিকেট এবং অবৈধ নম্বর বিনামূল্যে পরিষ্কার করুন, এবং তাদের Segments-এ (ট্যাগ বা শহর অনুযায়ী) গোষ্ঠীবদ্ধ করুন যাতে প্রতিটি ক্যাম্পেইন সঠিক লোকদের কাছে পৌঁছায়। যোগাযোগ ছাড়া কোনো ক্যাম্পেইন পাঠানো যায় না।",
-    "q_es": "¿Para qué es la página Contacts?",
-    "a_es": "Contacts es su audiencia — todas las personas a las que puede enviar mensajes. Añada personas una por una o impórtelas desde Excel/CSV, limpie los números duplicados e inválidos gratis, y agrúpelas en Segments (por etiqueta o ciudad) para que cada campaña llegue a las personas adecuadas. Sin contactos, ninguna campaña puede enviarse.",
-    "q_fr": "À quoi sert la page Contacts ?",
-    "a_fr": "Contacts est votre audience — toutes les personnes à qui vous pouvez envoyer des messages. Ajoutez des personnes une par une ou importez-les depuis Excel/CSV, nettoyez gratuitement les numéros en double et invalides, et regroupez-les en Segments (par étiquette ou par ville) pour que chaque campagne atteigne les bonnes personnes. Sans contacts, aucune campagne ne peut être envoyée.",
-    "q_pt": "Para que serve a página Contacts?",
-    "a_pt": "Contacts é sua audiência — todas as pessoas para quem você pode enviar mensagens. Adicione pessoas uma por uma ou importe-as de Excel/CSV, limpe números duplicados e inválidos gratuitamente e agrupe-as em Segments (por etiqueta ou cidade) para que cada campanha alcance as pessoas certas. Sem contatos, nenhuma campanha pode ser enviada.",
-    "q_tr": "Contacts sayfası ne içindir?",
-    "a_tr": "Contacts hedef kitlenizdir — mesaj gönderebileceğiniz herkes. Kişileri tek tek ekleyin veya Excel/CSV'den içe aktarın, yinelenen ve geçersiz numaraları ücretsiz temizleyin ve her kampanyanın doğru kişilere ulaşması için onları Segments (etiket veya şehre göre) halinde gruplandırın. Kişi olmadan kampanya gönderilemez.",
-    "q_id": "Untuk apa halaman Contacts?",
-    "a_id": "Contacts adalah audiens Anda — semua orang yang dapat Anda kirimi pesan. Tambahkan orang satu per satu atau impor dari Excel/CSV, bersihkan nomor duplikat dan tidak valid secara gratis, dan kelompokkan mereka ke dalam Segments (berdasarkan tag atau kota) sehingga setiap kampanye menjangkau orang yang tepat. Tanpa kontak, tidak ada kampanye yang dapat dikirim.",
-    "q_zh": "Contacts页面是做什么用的？",
-    "a_zh": "Contacts是您的受众——所有您可以发送消息的人。逐个添加人员或从Excel/CSV导入，免费清理重复和无效号码，并将他们分组到Segments（按标签或城市），以便每个营销活动触达正确的人。没有联系人，就无法发送任何营销活动。",
-    "q_ru": "Для чего нужна страница Contacts?",
-    "a_ru": "Contacts — это ваша аудитория: все, кому вы можете писать. Добавляйте людей по одному или импортируйте из Excel/CSV, бесплатно очищайте повторяющиеся и недействительные номера и группируйте их в Segments (по тегу или городу), чтобы каждая кампания доходила до нужных людей. Без контактов ни одна кампания не отправится.",
-    "q_de": "Wozu dient die Seite Contacts?",
-    "a_de": "Contacts ist Ihre Zielgruppe — alle Personen, denen Sie Nachrichten senden können. Fügen Sie Personen einzeln hinzu oder importieren Sie sie aus Excel/CSV, bereinigen Sie doppelte und ungültige Nummern kostenlos und gruppieren Sie sie in Segments (nach Tag oder Stadt), damit jede Kampagne die richtigen Personen erreicht. Ohne Kontakte kann keine Kampagne gesendet werden.",
-    "q_ja": "Contactsページは何のためですか？",
-    "a_ja": "Contactsはあなたのオーディエンスです。メッセージを送信できるすべての人です。1人ずつ追加するか、Excel/CSVからインポートし、重複番号と無効な番号を無料でクリーニングし、Segments（タグまたは都市別）にグループ化することで、各キャンペーンが適切な人々に届きます。連絡先がなければ、キャンペーンを送信できません。"
+    "cat": "Customers",
+    "q": "What is the Customers page for?",
+    "a": "Customers is your one record per customer — phone, city, tag, source, consent, deals, tasks, tickets and timeline together. Import from Excel/CSV with a preview first; imported customers start with no opt-in.",
+    "q_ur": "کسٹمر پیج کس لیے ہے؟",
+    "a_ur": "کسٹمر ہر کسٹمر کا ایک ریکارڈ ہے — فون، شہر، ٹیگ، ذریعہ، اجازت، ڈیل، ٹاسک، ٹکٹ اور ٹائم لائن اکٹھے۔ پہلے جھلک کے ساتھ Excel/CSV سے درآمد کریں؛ درآمد شدہ کسٹمر بغیر آپٹ اِن کے شروع ہوتے ہیں۔"
   },
-{
+  {
     "id": "one_roof",
-    "cat": "Planner",
     "kw": [
       "one roof",
       "one-roof",
@@ -1537,71 +1042,30 @@ window.SUPPORT_KB = [
       "calendar",
       "ek chhat"
     ],
-    "q": "What is the one-roof mechanism?",
-    "q_ur": "ون روف میکانزم کیا ہے؟",
-    "q_ar": "ما هي آلية السقف الواحد؟",
-    "q_fa": "مکانیزم یک سقف چیست؟",
-    "q_hi": "वन-रूफ मैकेनिज़्म क्या है?",
-    "q_bn": "ওয়ান-রুফ মেকানিজম কী?",
-    "q_es": "¿Qué es el mecanismo de un solo techo?",
-    "q_fr": "Qu'est-ce que le mécanisme tout-en-un ?",
-    "q_pt": "O que é o mecanismo tudo-em-um?",
-    "q_tr": "Tek çatı mekanizması nedir?",
-    "q_id": "Apa itu mekanisme satu atap?",
-    "q_zh": "什么是一站式机制？",
-    "q_ru": "Что такое механизм «всё под одной крышей»?",
-    "q_de": "Was ist der One-Roof-Mechanismus?",
-    "q_ja": "ワンルーフ・メカニズムとは何ですか？",
-    "a": "One roof means everything in one place: one calendar shows your campaigns and social posts together, Growth in Reports compares the last 7 days with the previous 7 days for every channel, and Reply Rules in the Social Inbox suggest a reply when a customer message contains your keyword. Stories are the one exception: no platform API auto-posts stories, so a story is a manual reminder — you post it yourself in the app at the scheduled time.",
-    "a_ur": "ون روف کا مطلب ہے سب کچھ ایک جگہ: ایک کیلنڈر آپ کی کیمپینز اور سوشل پوسٹس ایک ساتھ دکھاتا ہے، Reports میں Growth ہر چینل کے لیے پچھلے 7 دن کا موازنہ اس سے پچھلے 7 دن سے کرتا ہے، اور Social Inbox میں Reply Rules اس وقت جواب تجویز کرتے ہیں جب کسٹمر کے پیغام میں آپ کا کلیدی لفظ ہو۔ اسٹوریز واحد استثنا ہیں: کوئی پلیٹفارم API اسٹوری خود بخود پوسٹ نہیں کرتا، اس لیے اسٹوری دستی یاد دہانی ہے — آپ اسے مقررہ وقت پر ایپ میں خود پوسٹ کریں۔",
-    "a_ar": "السقف الواحد يعني كل شيء في مكان واحد: تقويم واحد يعرض حملاتك ومنشوراتك الاجتماعية معًا، ويقارن النمو في التقارير الأيام السبعة الأخيرة بالأيام السبعة السابقة لكل قناة، وتقترح قواعد الرد في البريد الاجتماعي ردًا عندما تحتوي رسالة العميل على كلمتك المفتاحية. القصص هي الاستثناء الوحيد: لا توجد واجهة برمجية تنشر القصص تلقائيًا، لذا فالقصة تذكير يدوي — تنشرها بنفسك في التطبيق في الوقت المحدد.",
-    "a_fa": "یک سقف یعنی همه‌چیز در یک جا: یک تقویم کمپین‌ها و پست‌های اجتماعی شما را با هم نشان می‌دهد، رشد در گزارش‌ها ۷ روز گذشته را با ۷ روز قبل از آن برای هر کانال مقایسه می‌کند، و قوانین پاسخ در اینباکس اجتماعی وقتی پیام مشتری حاوی کلیدواژه شماست پاسخی پیشنهاد می‌دهند. استوری‌ها تنها استثنا هستند: هیچ API پلتفرمی استوری را خودکار پست نمی‌کند، پس استوری یک یادآوری دستی است — شما خودتان در زمان تعیین‌شده در برنامه پست می‌کنید.",
-    "a_hi": "वन रूफ का मतलब है सब कुछ एक जगह: एक कैलेंडर आपके कैंपेन और सोशल पोस्ट एक साथ दिखाता है, Reports में Growth हर चैनल के लिए पिछले 7 दिनों की तुलना उससे पिछले 7 दिनों से करता है, और Social Inbox में Reply Rules तब जवाब सुझाते हैं जब ग्राहक के मैसेज में आपका कीवर्ड हो। स्टोरीज़ एकमात्र अपवाद हैं: कोई प्लेटफ़ॉर्म API स्टोरी ऑटो-पोस्ट नहीं करता, इसलिए स्टोरी एक मैनुअल रिमाइंडर है — आप उसे तय समय पर ऐप में खुद पोस्ट करें।",
-    "a_bn": "ওয়ান রুফ মানে সবকিছু এক জায়গায়: একটি ক্যালেন্ডার আপনার ক্যাম্পেইন ও সোশ্যাল পোস্ট একসাথে দেখায়, Reports-এ Growth প্রতিটি চ্যানেলের জন্য শেষ ৭ দিনের সাথে তার আগের ৭ দিনের তুলনা করে, এবং Social Inbox-এ Reply Rules তখন উত্তর প্রস্তাব করে যখন গ্রাহকের বার্তায় আপনার কীওয়ার্ড থাকে। স্টোরি একমাত্র ব্যতিক্রম: কোনো প্ল্যাটফর্ম API স্টোরি স্বয়ংক্রিয়ভাবে পোস্ট করে না, তাই স্টোরি একটি ম্যানুয়াল রিমাইন্ডার — আপনি নির্ধারিত সময়ে অ্যাপে নিজে পোস্ট করবেন।",
-    "a_es": "Un solo techo significa todo en un lugar: un calendario muestra tus campañas y publicaciones sociales juntas, el Crecimiento en Informes compara los últimos 7 días con los 7 días anteriores para cada canal, y las Reglas de respuesta en la Bandeja social sugieren una respuesta cuando el mensaje del cliente contiene tu palabra clave. Las historias son la única excepción: ninguna API de plataforma publica historias automáticamente, así que una historia es un recordatorio manual: la publicas tú mismo en la app a la hora programada.",
-    "a_fr": "Tout-en-un signifie tout au même endroit : un seul calendrier affiche vos campagnes et vos publications sociales ensemble, la Croissance dans les Rapports compare les 7 derniers jours aux 7 jours précédents pour chaque canal, et les Règles de réponse dans la Boîte sociale suggèrent une réponse quand le message du client contient votre mot-clé. Les stories sont la seule exception : aucune API de plateforme ne publie les stories automatiquement, donc une story est un rappel manuel — vous la publiez vous-même dans l'application à l'heure prévue.",
-    "a_pt": "Um só teto significa tudo num só lugar: um calendário mostra suas campanhas e postagens sociais juntas, o Crescimento nos Relatórios compara os últimos 7 dias com os 7 dias anteriores para cada canal, e as Regras de resposta na Caixa social sugerem uma resposta quando a mensagem do cliente contém sua palavra-chave. Os stories são a única exceção: nenhuma API de plataforma publica stories automaticamente, então um story é um lembrete manual — você mesmo publica no app no horário agendado.",
-    "a_tr": "Tek çatı, her şeyin tek yerde olması demek: bir takvim kampanyalarınızı ve sosyal gönderilerinizi birlikte gösterir, Raporlardaki Büyüme her kanal için son 7 günü önceki 7 günle karşılaştırır ve Sosyal Gelen Kutusundaki Yanıt Kuralları, müşteri mesajı anahtar kelimenizi içerdiğinde bir yanıt önerir. Hikâyeler tek istisnadır: hiçbir platform API'si hikâyeleri otomatik paylaşmaz, bu yüzden hikâye manuel bir hatırlatmadır — belirlenen saatte uygulamadan kendiniz paylaşırsınız.",
-    "a_id": "Satu atap berarti semuanya di satu tempat: satu kalender menampilkan kampanye dan postingan sosial Anda bersama, Pertumbuhan di Laporan membandingkan 7 hari terakhir dengan 7 hari sebelumnya untuk setiap channel, dan Aturan Balasan di Kotak Masuk Sosial menyarankan balasan saat pesan pelanggan mengandung kata kunci Anda. Story adalah satu-satunya pengecualian: tidak ada API platform yang memposting story otomatis, jadi story adalah pengingat manual — Anda mempostingnya sendiri di aplikasi pada waktu yang dijadwalkan.",
-    "a_zh": "一站式意味着一切尽在一处：一个日历同时显示您的营销活动和社交帖子，报告中的增长会比较每个渠道最近 7 天与前 7 天的数据，社交收件箱中的回复规则会在客户消息包含您的关键词时建议回复。快拍是唯一的例外：没有任何平台 API 会自动发布快拍，因此快拍是手动提醒——您需要在预定时间在应用中自行发布。",
-    "a_ru": "«Всё под одной крышей» означает всё в одном месте: один календарь показывает ваши кампании и соцпосты вместе, Рост в Отчётах сравнивает последние 7 дней с предыдущими 7 днями для каждого канала, а Правила ответов в Социальном входящем предлагают ответ, когда сообщение клиента содержит ваше ключевое слово. Истории — единственное исключение: ни один API платформы не публикует истории автоматически, поэтому история — это ручное напоминание: вы публикуете её сами в приложении в запланированное время.",
-    "a_de": "One Roof bedeutet alles an einem Ort: Ein Kalender zeigt deine Kampagnen und Social Posts gemeinsam, Wachstum in den Berichten vergleicht die letzten 7 Tage mit den vorherigen 7 Tagen für jeden Kanal, und Antwortregeln im Social-Posteingang schlagen eine Antwort vor, wenn die Nachricht eines Kunden dein Schlüsselwort enthält. Stories sind die einzige Ausnahme: Keine Plattform-API postet Stories automatisch, also ist eine Story eine manuelle Erinnerung — du postest sie selbst in der App zur geplanten Zeit.",
-    "a_ja": "ワンルーフとは、すべてが一か所にあることです。1つのカレンダーにキャンペーンとソーシャル投稿が一緒に表示され、レポートの成長では各チャンネルの直近7日間とその前の7日間を比較し、ソーシャル受信箱の返信ルールは、顧客のメッセージにキーワードが含まれている場合に返信を提案します。ストーリーだけが例外です。どのプラットフォームAPIもストーリーを自動投稿しないため、ストーリーは手動リマインダーであり、予定時刻にアプリで自分で投稿します。"
+    "cat": "Customers",
+    "q": "What is the one-window mechanism?",
+    "a": "One window means your customers live in one record: deals, follow-ups, tickets, consent and timeline together in CMS, linked through the Branleash Hub to SCMS for sending, SCCMS for content and BMS for orders and accounts.",
+    "q_ur": "ون ونڈو نظام کیا ہے؟",
+    "a_ur": "ون ونڈو کا مطلب ہے آپ کے کسٹمر ایک ریکارڈ میں رہتے ہیں: ڈیل، فالو اپ، ٹکٹ، اجازت اور ٹائم لائن CMS میں اکٹھے، Branleash Hub کے ذریعے بھیجنے کے لیے SCMS، مواد کے لیے SCCMS اور آرڈر و کھاتوں کے لیے BMS سے جڑے ہوئے۔"
   },
-{
+  {
     "id": "integrations",
+    "kw": [
+      "integrations",
+      "connect",
+      "chatgpt",
+      "claude",
+      "ai connect",
+      "connect ai",
+      "whatsapp connect",
+      "api",
+      "gemini"
+    ],
     "cat": "Settings",
-    "kw": ["integrations", "connect", "chatgpt", "claude", "ai connect", "connect ai", "whatsapp connect", "api", "gemini"],
-    "q": "Where do I connect WhatsApp, Email, SMS and my own AI?",
-    "a": "Open the Integrations page from the sidebar. WhatsApp, Email and SMS connections are set up there. Connect Your AI (ChatGPT, Claude, Gemini, Z.ai) is a Pro feature on the same page: your AI drafts campaigns and reports, and you approve before anything sends or spends wallet balance.",
-    "q_ur": "WhatsApp، Email، SMS اور اپنی AI کہاں سے جوڑوں؟",
-    "a_ur": "سائیڈبار سے Integrations پیج کھولیں۔ WhatsApp، Email اور SMS کی کنکشن وہیں سیٹ ہوتی ہیں۔ Connect Your AI (ChatGPT، Claude، Gemini، Z.ai) اسی پیج پر Pro فیچر ہے: آپ کی AI کیمپین اور رپورٹ کا ڈرافٹ بنائے گی، اور بھیجنے یا والیٹ سے کٹوتی سے پہلے آپ کی منظوری لازم ہوگی۔",
-    "q_ar": "أين أربط واتساب والبريد والرسائل وذكائي الاصطناعي؟",
-    "a_ar": "افتح صفحة التكاملات من الشريط الجانبي. هناك تُضبط اتصالات واتساب والبريد والرسائل النصية. ربط ذكائك الاصطناعي (ChatGPT وClaude وGemini وZ.ai) ميزة Pro في نفس الصفحة: يعدّ الذكاء المسودات والتقارير، وتوافق أنت قبل أي إرسال أو خصم من المحفظة.",
-    "q_fa": "واتساپ، ایمیل، پیامک و هوش مصنوعی خود را کجا وصل کنم؟",
-    "a_fa": "صفحه یکپارچه‌سازی را از نوار کناری باز کنید. اتصال‌های واتساپ، ایمیل و پیامک آنجا تنظیم می‌شوند. اتصال هوش مصنوعی شما (ChatGPT، Claude، Gemini، Z.ai) ویژگی Pro در همان صفحه است: هوش مصنوعی پیش‌نویس و گزارش می‌سازد و پیش از ارسال یا کسر از کیف پول، تأیید شما لازم است.",
-    "q_hi": "WhatsApp, Email, SMS और अपना AI कहाँ जोड़ूँ?",
-    "a_hi": "साइडबार से Integrations पेज खोलें। WhatsApp, Email और SMS कनेक्शन वहीं सेट होते हैं। Connect Your AI (ChatGPT, Claude, Gemini, Z.ai) उसी पेज पर Pro फीचर है: आपका AI ड्राफ्ट और रिपोर्ट बनाएगा, और भेजने या वॉलेट से कटौती से पहले आपकी मंज़ूरी ज़रूरी होगी।",
-    "q_bn": "WhatsApp, Email, SMS এবং আমার AI কোথায় সংযোগ করব?",
-    "a_bn": "সাইডবার থেকে Integrations পেজ খুলুন। WhatsApp, Email ও SMS সংযোগ সেখানেই সেট হয়। Connect Your AI (ChatGPT, Claude, Gemini, Z.ai) একই পেজে Pro ফিচার: আপনার AI ড্রাফ্ট ও রিপোর্ট বানাবে, আর পাঠানো বা ওয়ালেট থেকে কাটার আগে আপনার অনুমোদন লাগবে।",
-    "q_es": "¿Dónde conecto WhatsApp, Email, SMS y mi propia IA?",
-    "a_es": "Abre la página Integraciones desde la barra lateral. Allí se configuran WhatsApp, Email y SMS. Conecta tu IA (ChatGPT, Claude, Gemini, Z.ai) es una función Pro en la misma página: tu IA prepara borradores e informes, y tú apruebas antes de enviar o gastar saldo.",
-    "q_fr": "Où connecter WhatsApp, Email, SMS et ma propre IA ?",
-    "a_fr": "Ouvrez la page Intégrations depuis la barre latérale. WhatsApp, Email et SMS s'y configurent. Connectez votre IA (ChatGPT, Claude, Gemini, Z.ai) est une fonction Pro sur la même page : votre IA prépare brouillons et rapports, et vous approuvez avant tout envoi ou débit du portefeuille.",
-    "q_pt": "Onde conecto WhatsApp, Email, SMS e minha própria IA?",
-    "a_pt": "Abra a página Integrações na barra lateral. WhatsApp, Email e SMS são configurados lá. Conecte sua IA (ChatGPT, Claude, Gemini, Z.ai) é um recurso Pro na mesma página: sua IA prepara rascunhos e relatórios, e você aprova antes de enviar ou debitar a carteira.",
-    "q_tr": "WhatsApp, E-posta, SMS ve kendi AI'mı nereden bağlarım?",
-    "a_tr": "Kenar çubuğundan Entegrasyonlar sayfasını açın. WhatsApp, E-posta ve SMS bağlantıları orada kurulur. AI'nızı Bağlayın (ChatGPT, Claude, Gemini, Z.ai) aynı sayfada bir Pro özelliğidir: AI'nız taslak ve rapor hazırlar, gönderim veya cüzdan kesintisinden önce onayınız gerekir.",
-    "q_id": "Di mana saya menghubungkan WhatsApp, Email, SMS, dan AI saya?",
-    "a_id": "Buka halaman Integrasi dari sidebar. Koneksi WhatsApp, Email, dan SMS diatur di sana. Hubungkan AI Anda (ChatGPT, Claude, Gemini, Z.ai) adalah fitur Pro di halaman yang sama: AI Anda membuat draf dan laporan, dan Anda menyetujui sebelum pengiriman atau pemotongan saldo.",
-    "q_zh": "在哪里连接 WhatsApp、Email、SMS 和我自己的 AI？",
-    "a_zh": "从侧边栏打开“集成”页面。WhatsApp、Email 和 SMS 连接在那里设置。“连接您的 AI”（ChatGPT、Claude、Gemini、Z.ai）是同一页面上的 Pro 功能：您的 AI 准备草稿和报告，发送或扣款前需要您的批准。",
-    "q_ru": "Где подключить WhatsApp, Email, SMS и свой ИИ?",
-    "a_ru": "Откройте страницу «Интеграции» в боковом меню. Там настраиваются WhatsApp, Email и SMS. «Подключите свой ИИ» (ChatGPT, Claude, Gemini, Z.ai) — функция Pro на той же странице: ИИ готовит черновики и отчёты, а вы одобряете перед отправкой или списанием с кошелька.",
-    "q_de": "Wo verbinde ich WhatsApp, E-Mail, SMS und meine eigene KI?",
-    "a_de": "Öffnen Sie die Seite Integrationen in der Seitenleiste. Dort werden WhatsApp, E-Mail und SMS eingerichtet. Verbinden Sie Ihre KI (ChatGPT, Claude, Gemini, Z.ai) ist eine Pro-Funktion auf derselben Seite: Ihre KI erstellt Entwürfe und Berichte, und Sie genehmigen vor jedem Versand oder jeder Abbuchung.",
-    "q_ja": "WhatsApp、Email、SMS、自分のAIはどこで接続しますか？",
-    "a_ja": "サイドバーから「連携」ページを開いてください。WhatsApp、Email、SMSの接続はそこで設定します。「AIを接続」（ChatGPT、Claude、Gemini、Z.ai）は同じページのPro機能です。AIが下書きとレポートを作成し、送信やウォレット引き落としの前にあなたの承認が必要です。"
+    "q": "Where do I connect my channels and my own AI?",
+    "a": "Open Integrations in CMS. Connect Your AI (ChatGPT, Claude, Gemini, Z.ai and more) is a Pro feature: your AI drafts and reports, and you approve before anything sends or spends. Live channel sending connects in SCMS — Coming Soon until business verification.",
+    "q_ur": "میں اپنے چینل اور اپنی AI کہاں سے جوڑوں؟",
+    "a_ur": "CMS میں انٹیگریشنز کھولیں۔ اپنی AI جوڑنا (ChatGPT، Claude، Gemini، Z.ai اور مزید) پرو فیچر ہے: آپ کی AI ڈرافٹ اور رپورٹ بناتی ہے، اور کچھ بھی بھیجنے یا خرچ ہونے سے پہلے آپ منظوری دیتے ہیں۔ لائیو چینل بھیجنا SCMS میں جڑتا ہے — کاروباری تصدیق تک جلد آ رہا ہے۔"
   }
 ];
 
@@ -1680,7 +1144,7 @@ window.SUPPORT_KB = [
   + 'html[dir="rtl"] .sb-btn{right:auto;left:18px}'
   + 'html[dir="rtl"] .sb-panel{right:auto;left:18px}';
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
-  var btn = document.createElement("button"); btn.id = "sbBtn"; btn.className = "sb-btn"; btn.textContent = "💬"; btn.title = "Support AI";
+  var btn = document.createElement("button"); btn.id = "sbBtn"; btn.className = "sb-btn"; btn.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>'; btn.title = "Support AI";
   var panel = document.createElement("div"); panel.id = "sbPanel"; panel.className = "sb-panel"; panel.style.display = "none";
   panel.innerHTML = '<div class="sb-head"><span>🤖 <span id="sbTitle"></span></span><span><a href="/faq.html">FAQs</a><button id="sbSpeak" title="Voice on/off">🔊</button><button id="sbClose">✕</button></span></div><div id="sbMsgs" class="sb-msgs"></div><div id="sbChips" class="sb-chips"></div><div class="sb-input"><input id="sbText" type="text"><button id="sbMic" title="Speak">🎙️</button><button id="sbSend">➤</button></div>';
   document.body.appendChild(btn); document.body.appendChild(panel);
@@ -2167,6 +1631,10 @@ window.SUPPORT_KB = [
     bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
     save:'<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/>',
     message:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+    target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
+    ticket:'<path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M13 5v2M13 11v2M13 17v2"/>',
+    funnel:'<path d="M3 4h18l-7 8v6l-4 2v-8L3 4z"/>',
+    layers:'<path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/>',
     thumbs:'<path d="M7 10v12H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h3zm0 0 4.5-7c1.5 0 2.5 1 2.5 2.5L13 10h6a2 2 0 0 1 2 2.4l-1.2 7A2 2 0 0 1 17.8 21H7"/>'
   };
   function svg(name, cls){
@@ -2192,7 +1660,7 @@ window.SUPPORT_KB = [
       (document.head || document.documentElement).appendChild(_ic);
     }
   } catch(e){}
-  var NAV = {'/dashboard.html':'home','/command.html':'chat','/customers.html':'users','/sources.html':'upload','/deals.html':'chart','/tasks.html':'checksquare','/timeline.html':'clock','/tickets.html':'message','/segments.html':'filter','/automation.html':'zap','/folder.html':'folder','/assistant.html':'sparkles','/inbox.html':'inbox','/templates.html':'file','/approvals.html':'checksquare','/forms.html':'file','/reports.html':'chart','/reviews.html':'star','/services.html':'bag','/subscription.html':'card','/checkout.html':'receipt','/team.html':'users','/agency.html':'building','/licence.html':'lock','/integrations.html':'grid','/guide.html':'book','/faq.html':'help','/cart.html':'bag','/bio.html':'share','/esign.html':'file','/hub.html':'grid','/channels.html':'rss','/contacts.html':'users','/social_inbox.html':'share','/partner.html':'users','/status.html':'checksquare','/terms.html':'file'};
+  var NAV = {'/dashboard.html':'grid','/command.html':'target','/customers.html':'users','/sources.html':'upload','/deals.html':'funnel','/tasks.html':'checksquare','/timeline.html':'clock','/tickets.html':'ticket','/segments.html':'layers','/automation.html':'zap','/folder.html':'folder','/assistant.html':'sparkles','/inbox.html':'inbox','/templates.html':'file','/approvals.html':'shield','/forms.html':'pencil','/reports.html':'chart','/reviews.html':'star','/services.html':'bag','/subscription.html':'card','/checkout.html':'receipt','/team.html':'userplus','/agency.html':'building','/licence.html':'lock','/integrations.html':'plug','/guide.html':'book','/faq.html':'help','/cart.html':'dollar','/bio.html':'link','/esign.html':'pencil','/channels.html':'rss','/contacts.html':'mail','/social_inbox.html':'share','/partner.html':'heart','/status.html':'bell','/terms.html':'shield'};
   function stripEmoji(t){ return String(t||'').replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D]/gu,'').replace(/\s+/g,' ').trim(); }
 
   /* ---- rail: dynamic links + tooltip + translated title/aria sync ---- */

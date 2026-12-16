@@ -1,0 +1,69 @@
+/* CMS by Branleash — audit v23. One maroon identity: banner, sidebar, topbar,
+   hero and buttons share the same deep maroon; white text on it is 10.2:1,
+   maroon headings on white 11.4:1, body text 15+:1. No hue animation. */
+:root{--cms-primary:#7a1f2b;--cms-sidebar:#571423;--cms-btn:#7a1f2b;--cms-heading:#641726;
+--cms-bg1:#faf3f4;--cms-bg2:#ffffff;--cms-card:#ffffff;--cms-soft:#f7e8eb;--cms-input:#ffffff;
+--cms-text:#24161a;--cms-body-text:#24161a;--cms-muted:#5a454b;--cms-border:#e3ccd1;
+--cms-on-primary:#ffffff;--cms-on-sidebar:#ffffff;--cms-on-btn:#ffffff}
+html{scroll-behavior:smooth}
+#pricing,#features,#services,#how,#reviews,#faq{scroll-margin-top:96px}
+*,*::before,*::after{animation:none!important}
+.hero,.cta{background:linear-gradient(135deg,var(--cms-sidebar),var(--cms-primary))!important;color:var(--cms-on-primary)!important}
+.hero h1,.hero h2,.hero h3,.hero p,.hero li,.cta h1,.cta h2,.cta h3,.cta p{color:var(--cms-on-primary)!important}
+.hero .btn.white,.cta .btn.white{background:#fff!important;color:var(--cms-heading)!important;border:2px solid #fff!important}
+.hero .btn.outline,.cta .btn.outline{background:transparent!important;color:var(--cms-on-primary)!important;border:2px solid var(--cms-on-primary)!important}
+.hero .btn.green,.cta .btn.green{background:#fff!important;color:var(--cms-heading)!important}
+[data-identity-banner]{background:var(--cms-sidebar)!important;color:var(--cms-on-sidebar)!important}
+.topbar{background:var(--cms-sidebar)!important;color:var(--cms-on-sidebar)!important}
+.topbar a,.topbar h1,.topbar h2,.topbar .logo{color:var(--cms-on-sidebar)!important}
+h1,h2,h3,h4,summary{color:var(--cms-heading)!important}
+.hero h1,.hero h2,.cta h2,.topbar h1,.sidebar h1,.sidebar h2,.sidebar h3{color:var(--cms-on-sidebar)!important}
+.meta,.sub,.desc,.note,.empty,.time,.per{color:var(--cms-muted)!important}
+.stars{color:#9a5b00!important}
+.card li.no{color:var(--cms-muted)!important}.card li.no:before{color:#8a4b00!important}
+button:disabled,.btn:disabled,input:disabled,select:disabled{opacity:1!important;background:#e8dde0!important;color:#4a343b!important;border:2px solid #b99aa2!important;cursor:not-allowed!important}
+.main,#loginBtn,#createBtn,#resetBtn,#contBtn,#kycBtn{background:var(--cms-btn)!important;color:var(--cms-on-btn)!important;border:2px solid var(--cms-sidebar)!important;opacity:1!important;visibility:visible!important}
+.main:disabled,#loginBtn:disabled,#createBtn:disabled{background:#e8dde0!important;color:#4a343b!important;border-color:#b99aa2!important}
+.gbtn{background:#fff!important;color:#24161a!important;border:2px solid #b99aa2!important}
+.tabs button{background:#fff!important;color:var(--cms-heading)!important;border:2px solid var(--cms-btn)!important}
+.tabs button.active,.toggle button.on{background:var(--cms-btn)!important;color:var(--cms-on-btn)!important}
+.toggle button{background:#fff!important;color:var(--cms-heading)!important;border-color:var(--cms-btn)!important}
+.sidebar{background:var(--cms-sidebar)!important;color:var(--cms-on-sidebar)!important}
+.sidebar a,.sidebar .brand,.sidebar label{color:var(--cms-on-sidebar)!important}
+.sidebar a:hover{background:rgba(255,255,255,.16)!important}
+.sidebar a.active{background:var(--cms-card)!important;color:var(--cms-heading)!important}
+.sidebar .brandsub{color:var(--cms-on-sidebar)!important;opacity:.92!important}
+.logout{background:transparent!important;color:var(--cms-on-sidebar)!important;border:2px solid var(--cms-on-sidebar)!important}
+footer{background:var(--cms-sidebar)!important;color:var(--cms-on-sidebar)!important}
+footer a,footer p,footer h2,footer h3{color:var(--cms-on-sidebar)!important}
+.bh-ic,.cms-ic{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;width:20px;height:20px;vertical-align:-4px}
+.bh-ic svg,.cms-ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.icon .cms-ic{width:34px;height:34px;color:var(--cms-primary)}.icon .cms-ic svg{width:34px;height:34px}
+#sbBtn{color:#fff!important}
+@media(min-width:761px){
+ .layout{align-items:stretch}
+ .sidebar{position:sticky;top:0;height:100dvh;width:292px;flex:0 0 292px;padding:12px 10px;overflow:hidden;
+  display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:2px 6px}
+ .sidebar .brand,.sidebar .brandsub,.sidebar .sb-group,.sidebar .logout{grid-column:1/-1}
+ .sidebar .brand{font-size:18px;margin:0;text-align:center}
+ .sidebar .brandsub{font-size:11.5px;margin:0 0 6px;text-align:center;line-height:1.45}
+ .sidebar .sb-group{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#f3cdd4;margin:7px 4px 1px}
+ .sidebar a{display:flex;align-items:center;gap:7px;padding:5px 7px;margin:0;font-size:12.5px;line-height:1.3;border-radius:8px;min-height:30px}
+ .sidebar a .cms-ic{width:17px;height:17px}.sidebar a .cms-ic svg{width:17px;height:17px}
+ .sidebar .spacer{display:none}
+ .sidebar .logout{padding:7px;margin-top:8px;font-size:13px}
+}
+@media(max-width:760px){
+ .sidebar a{display:inline-flex;align-items:center;gap:6px}
+ .hero h1{font-size:28px}
+}
+/* Urdu: proper Nastaliq, generous leading, no clipping, RTL punctuation */
+html[lang="ur"] body,html[lang="ur"] button,html[lang="ur"] input,html[lang="ur"] select,html[lang="ur"] textarea{
+ font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",serif!important;line-height:1.9!important}
+html[lang="ur"] h1,html[lang="ur"] h2,html[lang="ur"] h3,html[lang="ur"] p,html[lang="ur"] li,
+html[lang="ur"] .sidebar a,html[lang="ur"] .card,html[lang="ur"] summary{line-height:1.9!important;overflow:visible!important}
+html[lang="ur"] .sidebar a{padding-top:3px;padding-bottom:3px}
+html[lang="ur"] .price,html[lang="ur"] .bigprice{direction:ltr;unicode-bidi:isolate}
+[dir="rtl"] .sidebar a,[dir="rtl"] .card,[dir="rtl"] li{text-align:right}
+[dir="rtl"] .pricebox ul{text-align:right}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

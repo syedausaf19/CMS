@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="en"><head><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://knobvpnvbvdgogkmldby.supabase.co" crossorigin><meta name="description" content="Branleash Hub — SCMS, SCCMS, GADMS, BMS, CMS and Branleash AI linked in one window."><meta name="theme-color" content="#0a7d4f"><link rel="manifest" href="/manifest.json?v=cmsv22"><link rel="icon" href="/favicon.ico?v=cmsv22" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v22"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v22"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v22"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Branleash Hub — All Softwares Linked</title>
+<html lang="en"><head><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://knobvpnvbvdgogkmldby.supabase.co" crossorigin><meta name="description" content="Branleash Hub — SCMS, SCCMS, GADMS, BMS, CMS and Branleash AI linked in one window."><meta name="theme-color" content="#571423"><link rel="manifest" href="/manifest.json?v=cmsv23"><link rel="icon" href="/favicon.ico?v=cmsv23" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v23"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v23"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v23"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Branleash Hub — All Products Linked</title>
 <style>body{font-family:system-ui;margin:0;background:#f3f7f4;color:var(--cms-text)}main{max-width:980px;margin:auto;padding:22px}
 .hero{background:linear-gradient(135deg,var(--cms-primary),#0b4f3a);color:#fff;border-radius:20px;padding:26px} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin:16px 0}
 .card{background:var(--cms-card);border:1px solid var(--cms-border);border-radius:16px;padding:16px;text-decoration:none;color:var(--cms-text);display:flex;flex-direction:column;gap:5px} .card b{font-size:20px} .card em{color:var(--cms-primary);font-style:normal;font-weight:700}
@@ -129,17 +129,19 @@ body.bl-logged-out .layout{grid-template-columns:1fr!important}
 /* CMS v16 shared theme: same key (lm_theme) + dark key (lm_dark) on 100% pages,
    applied synchronously in <head> before paint; settings sync refreshes it. */
 (function(){
-  var D={color:'#0a7d4f',sidebar:'#0a7d4f',button:'#0a7d4f',heading:'#0a7d4f',bg1:'#e8f5ee',bg2:'#ffffff',card:'#ffffff'};
+  var D={color:'#7a1f2b',sidebar:'#571423',button:'#7a1f2b',heading:'#641726',bg1:'#faf3f4',bg2:'#ffffff',card:'#ffffff'};
   function ok(h){return typeof h==='string'&&/^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(h.trim());}
   function pick(v,f){return ok(v)?v.trim():f;}
   function lum(h){h=h.replace('#','');if(h.length===3)h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
     var c=[0,2,4].map(function(i){var v=parseInt(h.substr(i,2),16)/255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);});
     return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2];}
-  function on(h){return lum(h)>0.25?'#1a1a1a':'#ffffff';}
-  function ink(h,bg){var l=lum(h),b=lum(bg);
-    if(b>0.25&&l>0.25)return '#1a1a1a';
-    if(b<=0.25&&l<0.03)return '#e8ecec';
-    return h;}
+  function cr(a,b){var x=lum(a),y=lum(b);return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05);}
+  function on(h){return cr(h,'#ffffff')>=cr(h,'#1a1a1a')?'#ffffff':'#1a1a1a';}
+  function mix(h,t,f){h=h.replace('#','');if(h.length===3)h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+    var c=[0,2,4].map(function(i){var v=parseInt(h.substr(i,2),16);return Math.round(v+(t-v)*f);});
+    return '#'+c.map(function(v){return ('0'+v.toString(16)).slice(-2);}).join('');}
+  function ink(h,bg){if(cr(h,bg)>=4.5)return h;var t=lum(bg)>0.18?0:255;
+    for(var f=0.1;f<=1;f+=0.1){var m=mix(h,t,f);if(cr(m,bg)>=4.5)return m;}return on(bg);}
   function apply(t){
     t=t||{};var dark=false;try{dark=localStorage.getItem('lm_dark')==='1';}catch(e){}
     var primary=pick(t.color,D.color),sidebar=pick(t.sidebar,primary),btn=pick(t.button,primary),
@@ -192,39 +194,39 @@ body.bl-logged-out .layout{grid-template-columns:1fr!important}
   },250);
 })();
 </script>
-</head>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/cms-audit-v23.css?v=cms23"></head>
 <body><main><p style="text-align:right;margin:0 0 10px"><label>🌐 <select id="hubLang" aria-label="Language" onchange="localStorage.setItem('lang',this.value);location.reload()" style="width:auto;padding:9px;border-radius:8px"><option value="en">English</option><option value="ur">اردو (Urdu)</option><option value="ar">العربية (Arabic)</option><option value="fa">فارسی (Persian)</option><option value="hi">हिन्दी (Hindi)</option><option value="bn">বাংলা (Bengali)</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="id">Bahasa Indonesia</option><option value="zh">中文 (Mandarin)</option><option value="ru">Русский</option><option value="de">Deutsch</option><option value="ja">日本語</option></select></label></p><script>try{document.getElementById("hubLang").value=localStorage.getItem("lang")||"en"}catch(e){}</script>
-<section class="hero"><h1>⬢ Branleash Hub</h1><p><b>One account. One business. Five softwares linked.</b> Business, On Your Command.</p>
-<p>Use the same email / Google sign-in in every software — your business, wallet and data stay the same. For your security the browser asks you to sign in once in each app the first time; no password or token is ever sent in a link.</p><p><b>Lock rule:</b> only the software in your subscription opens. The rest show 🔒 Locked here — tap Subscribe on a card to subscribe to that software.</p><p id="bhGateNote" role="status"></p></section>
-<div class="grid"><a class="card" href="https://marketing-outreach-lac.vercel.app/hub.html" target=_blank rel=noopener data-bh-app="SCMS"><b>SCMS</b><span>Social & Marketing</span><em>Open ↗</em></a>
-<a class="card" href="https://sccms-one.vercel.app/hub.html" target=_blank rel=noopener data-bh-app="SCCMS"><b>SCCMS</b><span>Content Creation</span><em>Open ↗</em></a>
-<a class="card" href="https://gadms.vercel.app/hub.html" target=_blank rel=noopener data-bh-app="GADMS"><b>GADMS</b><span>Game & App</span><em>Open ↗</em></a>
-<a class="card" href="https://bms-one-delta.vercel.app/hub.html" target=_blank rel=noopener data-bh-app="BMS"><b>BMS</b><span>Business Management</span><em>Open ↗</em></a>
-<a class="card" href="hub.html" data-bh-app="CMS"><b>CMS</b><span>Customer Management</span><em>● You are here</em></a>
+<section class="hero"><h1>Branleash Hub</h1><p><b>One account. One business. Five products linked.</b> Business, On Your Command.</p>
+<p>Use the same email / Google sign-in in every software — your business and data stay the same. For your security the browser asks you to sign in once in each app the first time; no password or token is ever sent in a link.</p><p><b>Lock rule:</b> only the software in your subscription opens. The rest show 🔒 Locked here — tap Subscribe on a card to subscribe to that software.</p><p id="bhGateNote" role="status"></p></section>
+<div class="grid"><a class="card" href="https://marketing-outreach-lac.vercel.app" target=_blank rel=noopener data-bh-app="SCMS"><b>SCMS</b><span>Social & Marketing</span><em>Open ↗</em></a>
+<a class="card" href="https://sccms-one.vercel.app" target=_blank rel=noopener data-bh-app="SCCMS"><b>SCCMS</b><span>Content Creation</span><em>Open ↗</em></a>
+<a class="card" href="https://gadms.vercel.app" target=_blank rel=noopener data-bh-app="GADMS"><b>GADMS</b><span>Game & App</span><em>Open ↗</em></a>
+<a class="card" href="https://bms-one-delta.vercel.app" target=_blank rel=noopener data-bh-app="BMS"><b>BMS</b><span>Business Management</span><em>Open ↗</em></a>
+<a class="card" href="https://cms-sigma-indol.vercel.app" data-bh-app="CMS"><b>CMS</b><span>Customer Management</span><em>● You are here</em></a>
 <a class="card" href="https://branleash-ai.vercel.app" target=_blank rel=noopener><b>Branleash AI</b><span>Included with your software</span><em>Open ↗</em></a>
 </div>
 <section class="panel"><h2>How data flows</h2><ul><li><b>SCCMS → SCMS</b> — finished content to publish, approval first</li><li><b>SCCMS → GADMS</b> — graphics / characters / trailer for game & app</li><li><b>GADMS → SCCMS</b> — gameplay & screenshots for trailer and ads</li><li><b>GADMS → SCMS</b> — launch campaign, opt-in only</li><li><b>BMS → CMS</b> — customer / order / invoice follow-up</li><li><b>CMS → BMS</b> — qualified lead / order to invoice & stock</li><li><b>CMS → SCMS</b> — opt-in segment campaign, calculation + approval</li><li><b>SCMS → CMS</b> — replies & leads to timeline</li><li><b>SCMS → BMS</b> — sales results to revenue reports</li><li><b>BMS → SCMS</b> — product / offer to campaign</li><li><b>BMS → SCCMS</b> — product list to catalogue & video</li><li><b>CMS → SCCMS</b> — reviews to testimonial content, consent first</li></ul>
 <p><small>Cycle: BMS → SCCMS (content) → SCMS (publish &amp; sell) → CMS (customers) → BMS (orders &amp; revenue). GADMS joins the same cycle for games &amp; apps. Sending or spending always needs your approval first.</small></p></section>
-<section class="panel"><h2>Send work to another software</h2>
+<section class="panel"><h2>Send work to another product</h2>
 <label for="fromApp">From</label><input id="fromApp" value="CMS" disabled>
 <label for="to">To</label><select id="to"><option selected>SCMS</option><option>SCCMS</option><option>GADMS</option><option>BMS</option><option disabled>CMS</option></select>
 <label for="title">Title</label><input id="title" placeholder="e.g. Eid post ready — publish Friday 7pm">
-<label for="detail">Detail / link / file name</label><textarea id="detail" rows="3" placeholder="What is ready, where it is, and what the next software should do"></textarea>
-<label><input type="checkbox" id="ok" style="width:auto"> I approve this handoff (sending / spending still needs final approval in the receiving software)</label><br><br>
+<label for="detail">Detail / link / file name</label><textarea id="detail" rows="3" placeholder="What is ready, where it is, and what the next product should do"></textarea>
+<label><input type="checkbox" id="ok" style="width:auto"> I approve this handoff (sending / spending still needs final approval in the receiving product)</label><br><br>
 <button type="button" id="send">Send handoff</button> <span id="msg" role="status"></span></section>
 <section class="panel"><h2>Handoffs for my business</h2><button type="button" id="load">Load handoffs</button>
 <div id="list"><p><small>Sign in with your Branleash account, then load your handoffs.</small></p></div></section>
 </main>
-<script src="/lang.js?v=cms22"></script>
-<script src="branleash-hub.js?v=cms22"></script>
+<script src="/lang.js?v=cms23"></script>
+<script src="branleash-hub.js?v=cms23"></script>
 <script>
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
-$("send").onclick=async function(){var btn=this;if(btn.disabled)return;btn.disabled=true;try{if(!$("ok").checked)throw new Error("Tick approval first.");if(!$("title").value.trim())throw new Error("Write a title.");$("msg").textContent="Sending…";await BranleashHub.send($("to").value,$("title").value.trim(),$("detail").value.trim());$("msg").textContent="✅ Handoff sent to "+$("to").value+". Open that software → Hub to see it.";load();}catch(e){$("msg").textContent="⚠ "+e.message;}finally{btn.disabled=false;}};
+$("send").onclick=async function(){var btn=this;if(btn.disabled)return;btn.disabled=true;try{if(!$("ok").checked)throw new Error("Tick approval first.");if(!$("title").value.trim())throw new Error("Write a title.");$("msg").textContent="Sending…";await BranleashHub.send($("to").value,$("title").value.trim(),$("detail").value.trim());$("msg").textContent="✅ Handoff sent to "+$("to").value+". Open that product to see it.";load();}catch(e){$("msg").textContent="⚠ "+e.message;}finally{btn.disabled=false;}};
 async function load(){var lb=$("load");if(lb.disabled)return;lb.disabled=true;try{$("list").textContent="Loading…";var rows=await BranleashHub.inbox();if(!rows.length){$("list").innerHTML="<p>No handoffs yet.</p>";return;}
 $("list").innerHTML=rows.map(function(r){return '<div class="row"><b>'+esc(r.from_app)+' → '+esc(r.to_app)+'</b> · '+esc(r.status)+'<br>'+esc(r.title)+'<br><small>'+esc(r.detail||"")+' · '+esc(new Date(r.created_at).toLocaleString())+'</small><br><button type="button" data-id="'+esc(r.id)+'" data-s="approved">Approve</button> <button type="button" data-id="'+esc(r.id)+'" data-s="done">Mark done</button></div>';}).join("");
 document.querySelectorAll("#list button").forEach(function(b){b.onclick=async function(){if(b.disabled)return;b.disabled=true;try{await BranleashHub.setStatus(b.dataset.id,b.dataset.s);}catch(e){$("msg").textContent="⚠ "+e.message;}lb.disabled=false;load();};});
 }catch(e){$("list").textContent="⚠ "+e.message;}finally{lb.disabled=false;}}
 $("load").onclick=load;
 </script><script>if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js").catch(function(){});}</script>
-<script src="/cms17.js?v=cms22" defer></script><script src="/conn.js?v=cms22"></script><script src="/support.js?v=cms22"></script></body></html>
+<script src="/cms17.js?v=cms23" defer></script><script src="/conn.js?v=cms23"></script><script src="/support.js?v=cms23"></script><script src="/cms-audit-v23.js?v=cms23" defer></script></body></html>

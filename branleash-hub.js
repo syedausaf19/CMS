@@ -1,6 +1,6 @@
 
 /* Branleash One-Window Hub — links SCMS, SCCMS, GADMS, BMS, CMS.
-   Per-software subscription gating: only the subscribed software opens.
+   Per-product subscription gating: only the subscribed software opens.
    One account: same Supabase login + same business in every app.
    Browser security: sign in once per app the first time; no token is ever put in a URL. */
 (function(){
@@ -65,8 +65,8 @@ window.BranleashHub.setStatus=async function(id,status){
  if(r.error) throw new Error(r.error.message); return true;
 };
 
-/* ---- Per-software subscription gating ----
-   Jis software ki subscription, wahi khulega. Hub/panel me baaki softwares
+/* ---- Per-product subscription gating ----
+   Jis software ki subscription, wahi khulega. Hub/panel me baaki products
    lock + Subscribe button dikhenge. Owner account par sab open.
    Legacy: purani businesses.plan/trial wali business ka SCMS open mana jata
    hai jab tak koi software_subscriptions row na ho; baaki chaar lock.
@@ -115,7 +115,7 @@ function subscriptionState(){
  })();
  _subPromise=Promise.race([work,new Promise(function(_,rej){setTimeout(function(){rej(new Error("subscription check timed out"));},8000);})])
   .catch(function(e){
-    console.warn("[Branleash] Subscription check unavailable — leaving softwares open (fail-open).",e);
+    console.warn("[Branleash] Subscription check unavailable — leaving products open (fail-open).",e);
     return{ok:false,signedIn:false,owner:false,business:null,rows:[],subscribed:allApps(true),legacy:false,noBusiness:false,error:String((e&&e.message)||e)};
   });
  return _subPromise;
@@ -127,7 +127,7 @@ function applyGating(state){
   var here=k===cur, open=!!state.subscribed[k];
   var label=a.querySelector("[data-bh-state]")||a.querySelector("em");
   if(open){
-    a.href=here?"/hub.html":appUrl(k)+"/hub.html";
+    a.href=here?"https://cms-sigma-indol.vercel.app":appUrl(k);
     if(label)label.textContent=here?"● Here":"Open ↗";
     a.removeAttribute("title"); a.style.opacity="";
   }else{
@@ -141,9 +141,9 @@ function applyGating(state){
  });
  var note=document.getElementById("bhGateNote");
  if(note){
-  if(!state.ok)note.textContent="Sign in with your Branleash account to see your softwares. Only the software in your subscription opens; the rest show Locked with Subscribe.";
-  else if(state.owner)note.textContent="Owner account — all five softwares are open for you.";
-  else if(!state.signedIn)note.textContent="Sign in with your Branleash account to see your softwares. Only the software in your subscription opens; the rest show Locked with Subscribe.";
+  if(!state.ok)note.textContent="Sign in with your Branleash account to see your products. Only the software in your subscription opens; the rest show Locked with Subscribe.";
+  else if(state.owner)note.textContent="Owner account — all five products are open for you.";
+  else if(!state.signedIn)note.textContent="Sign in with your Branleash account to see your products. Only the software in your subscription opens; the rest show Locked with Subscribe.";
   else if(state.legacy)note.textContent="Your existing SCMS subscription is recognised. Every other software needs its own subscription — tap Subscribe on its Locked card.";
   else note.textContent="Only the software in your subscription opens. The rest are Locked — tap Subscribe on a card to subscribe to that software.";
  }
@@ -157,9 +157,9 @@ function showLockOverlay(){
  o.innerHTML='<div style="background:var(--cms-card,#fff);color:var(--cms-text,#14201a);max-width:460px;width:100%;border-radius:18px;padding:26px;box-shadow:0 24px 60px rgba(0,0,0,.35);text-align:center">'
   +'<div style="font-size:42px">🔒</div>'
   +'<h2 style="margin:8px 0">'+cur+' subscription needed</h2>'
-  +'<p style="color:#5a6b62;line-height:1.55">This software is not in your subscription yet. Only the software in your subscription opens — subscribe to '+cur+' to open it. Your other subscribed softwares stay open from the Hub.</p>'
+  +'<p style="color:#5a6b62;line-height:1.55">This software is not in your subscription yet. Only the software in your subscription opens — subscribe to '+cur+' to open it. Your other subscribed products stay open from the Branleash Hub.</p>'
   +'<a href="/subscription.html" style="display:block;background:var(--cms-btn,#0a7d4f);color:#fff;padding:13px;border-radius:12px;text-decoration:none;font-weight:800;margin:14px 0 10px">Subscribe to '+cur+'</a>'
-  +'<a href="/hub.html" style="display:block;border:1px solid #cbd8d0;color:#14201a;padding:12px;border-radius:12px;text-decoration:none;font-weight:700">Open Hub — my softwares</a>'
+  +'<a href="https://cms-sigma-indol.vercel.app" style="display:block;border:1px solid #cbd8d0;color:#14201a;padding:12px;border-radius:12px;text-decoration:none;font-weight:700">Open Branleash Hub — my products</a>'
   +'</div>';
  document.body.appendChild(o);
 }
@@ -190,17 +190,17 @@ function mount(){
  }catch(e){}
  if(document.getElementById("bhBtn"))return;
  var cur=curApp();
- var b=document.createElement("button"); b.id="bhBtn"; b.type="button"; b.textContent="⬢ Branleash Hub";
- b.setAttribute("aria-label","Open Branleash Hub — all softwares");
+ var b=document.createElement("button"); b.id="bhBtn"; b.type="button"; b.textContent="Branleash Hub";
+ b.setAttribute("aria-label","Open Branleash Hub — all products");
  b.style.cssText="position:fixed;right:14px;bottom:86px;z-index:99998;background:var(--cms-btn,#0a7d4f);color:#fff;border:0;border-radius:999px;padding:11px 16px;font:700 14px system-ui;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer";
  var p=document.createElement("div"); p.id="bhPanel"; p.style.cssText="display:none;position:fixed;right:14px;bottom:198px;z-index:99999;width:min(340px,92vw);max-height:calc(100vh - 220px);overflow:auto;background:var(--cms-card,#fff);color:var(--cms-text,#14201a);border:1px solid #d8e2dc;border-radius:16px;box-shadow:0 16px 44px rgba(0,0,0,.28);padding:14px;font:14px system-ui";
- var html='<div style="font-weight:800;font-size:16px">Branleash — One Window</div><div style="color:#5a6b62;margin:4px 0 10px">One account, same business, all softwares linked. You are in <b>'+cur+'</b>.</div>';
+ var html='<div style="font-weight:800;font-size:16px">Branleash — One Window</div><div style="color:#5a6b62;margin:4px 0 10px">One account, same business, all products linked. You are in <b>'+cur+'</b>.</div>';
  Object.keys(APPS).forEach(function(k){
    var here=k===cur;
-   html+='<a data-bh-app="'+k+'" href="'+(here?"/hub.html":appUrl(k)+"/hub.html")+'" '+(here?'':'target="_blank" rel="noopener"')+' style="display:flex;justify-content:space-between;gap:8px;padding:10px 12px;margin:6px 0;border:1px solid '+(here?'var(--cms-btn,#0a7d4f)':'#e2eae5')+';border-radius:12px;text-decoration:none;color:var(--cms-text,#14201a);background:'+(here?'var(--cms-soft,#eaf6f0)':'var(--cms-card,#fff)')+'"><span><b>'+k+'</b><br><small style="color:#5a6b62">'+APPS[k].name.split("—")[1]+'</small></span><span data-bh-state>'+(here?'● Here':'Open ↗')+'</span></a>';
+   html+='<a data-bh-app="'+k+'" href="'+(here?"https://cms-sigma-indol.vercel.app":appUrl(k))+'" '+(here?'':'target="_blank" rel="noopener"')+' style="display:flex;justify-content:space-between;gap:8px;padding:10px 12px;margin:6px 0;border:1px solid '+(here?'var(--cms-btn,#0a7d4f)':'#e2eae5')+';border-radius:12px;text-decoration:none;color:var(--cms-text,#14201a);background:'+(here?'var(--cms-soft,#eaf6f0)':'var(--cms-card,#fff)')+'"><span><b>'+k+'</b><br><small style="color:#5a6b62">'+APPS[k].name.split("—")[1]+'</small></span><span data-bh-state>'+(here?'● Here':'Open ↗')+'</span></a>';
  });
  html+='<a href="https://branleash-ai.vercel.app" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:10px;border:2px solid var(--cms-btn,#0a7d4f);color:var(--cms-heading,#0a7d4f);padding:11px;border-radius:12px;text-decoration:none;font-weight:700">Branleash AI — included with your software</a>';
- html+='<a href="/hub.html" style="display:block;text-align:center;margin-top:10px;background:var(--cms-btn,#0a7d4f);color:#fff;padding:11px;border-radius:12px;text-decoration:none;font-weight:700">Data flow &amp; handoffs</a>';
+ html+='<a href="https://cms-sigma-indol.vercel.app" style="display:block;text-align:center;margin-top:10px;background:var(--cms-btn,#0a7d4f);color:#fff;padding:11px;border-radius:12px;text-decoration:none;font-weight:700">Branleash Hub — data flow &amp; handoffs</a>';
  p.innerHTML=html;
  b.onclick=function(){p.style.display=p.style.display==="none"?"block":"none";};
  document.body.appendChild(p); document.body.appendChild(b);

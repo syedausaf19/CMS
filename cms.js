@@ -1,5 +1,5 @@
-// Branleash CMS v15 (licence/white-label + social customers + browser gaps; v14 base kept)
-// Branleash CMS v12 (micro audit fix: trial/opt-in/approval/team/identity; v10/v11 kept) —
+// CMS by Branleash v15 (licence/white-label + social customers + browser gaps; v14 base kept)
+// CMS by Branleash v12 (micro audit fix: trial/opt-in/approval/team/identity; v10/v11 kept) —
 // import wizard preview, reminders, weighted forecast — all real in-browser) — Customer Management (customers/results side of the
 // BMS -> Content Creation -> Branleash -> CMS cycle).
 // Every workspace below works right now in this browser (localStorage).
@@ -907,7 +907,7 @@ window.CMS = {
     else fallback();
     function fallback(){try{var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
       document.body.appendChild(ta);ta.select();var ok=document.execCommand("copy");ta.remove();done(!!ok);}catch(e){done(false);}}}
-  function backupData(){var out={app:"Branleash CMS",version:"cms17",exportedAt:new Date().toISOString(),note:"Browser workspace + licence/white-label/views. Signed-in account records stay in your account — export customers from the Customers page too."};
+  function backupData(){var out={app:"CMS by Branleash",version:"cms17",exportedAt:new Date().toISOString(),note:"Browser workspace + licence/white-label/views. Signed-in account records stay in your account — export customers from the Customers page too."};
     try{out.cms4_db=JSON.parse(localStorage.getItem("cms4_db")||"null");}catch(e){out.cms4_db=null;}
     out.cms15_state=load();return out;}
   function exportBackup(){var d=load();d.sync.lastBackup=new Date().toISOString();save(d);

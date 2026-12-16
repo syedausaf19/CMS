@@ -1,5 +1,5 @@
-/* CMS top-5 controls v22 — small / medium / large business parameters plus the
-   professional checks the top-5 (HubSpot / Salesforce / Zoho CRM / Pipedrive /
+/* CMS top-5 controls v23 — small / medium / large business parameters plus the
+   professional checks the professional (HubSpot / Salesforce / Zoho CRM / Pipedrive /
    GoHighLevel) are judged on, calculated live from this device's CMS data:
    pipeline health + stale deals, forecast scenarios, follow-up escalation,
    ticket SLA, consent audit + auto-block list, consent-valid segment audience,
@@ -550,7 +550,7 @@
     if (!service || document.getElementById("cms-top5")) return;
     var sec = document.createElement("section");
     sec.className = "panel"; sec.id = "cms-top5";
-    sec.innerHTML = "<h3>" + esc(T("cms_top5_title", "Top-5 professional controls")) +
+    sec.innerHTML = "<h3>" + esc(T("cms_top5_title", "Professional customer controls")) +
       " · " + esc(T("cms_biz_size", "Business size")) + "</h3>" +
       sizeHtml(service) + extraHtml(page);
     var main = document.querySelector(".main,main,.wrap") || document.body;
