@@ -187,22 +187,23 @@ window.CMS = {
   var page = (location.pathname.split("/").pop() || "index.html").replace(".html", "");
   var PAGES = ["dashboard", "customers", "deals", "segments", "forms", "automation", "tasks", "tickets", "timeline", "templates", "reports", "approvals", "sources"];
   if (PAGES.indexOf(page) < 0) return;
-  var css = "#cms4ws{background:#fff;border:2px solid var(--cms-btn,#0a7d4f);border-radius:14px;padding:18px;margin:0 0 20px;box-shadow:0 4px 18px rgba(10,125,79,.12)}"
-    + "#cms4ws h2{color:var(--cms-heading,#0a7d4f);margin:0 0 4px;font-size:21px}#cms4ws h3{color:var(--cms-heading,#0a7d4f);margin:16px 0 8px}"
+  var css = "#cms4ws{background:#fff;border:2px solid var(--cms-btn,#7a1f2b);border-radius:14px;padding:18px;margin:0 0 20px;box-shadow:0 4px 18px rgba(87,20,35,.12)}"
+    + "#cms4ws h2{color:var(--cms-heading,#641726);margin:0 0 4px;font-size:21px}#cms4ws h3{color:var(--cms-heading,#641726);margin:16px 0 8px}"
     + "#cms4ws .note{color:#555;font-size:13px;margin:0 0 12px;line-height:1.6}"
     + "#cms4ws input,#cms4ws select,#cms4ws textarea{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;margin:4px 0 10px;font-size:15px}"
     + "#cms4ws .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}"
     + "#cms4ws .card{border:1px solid #e0e0e0;border-radius:12px;padding:12px;background:#fafafa;margin:8px 0}"
-    + "#cms4ws .btn{display:inline-block;padding:10px 16px;background:var(--cms-btn,#0a7d4f);color:#fff;border:0;border-radius:10px;font-weight:700;cursor:pointer;margin:2px 4px 2px 0;text-decoration:none}"
-    + "#cms4ws .ghost{background:#fff;color:var(--cms-heading,#0a7d4f);border:2px solid var(--cms-btn,#0a7d4f)}#cms4ws .danger{background:#fff;color:#c62828;border:2px solid #c62828}"
-    + "#cms4ws .badge{display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:700;background:var(--cms-soft,#e8f6ef);color:var(--cms-heading,#0a7d4f);border:1px solid var(--cms-btn,#0a7d4f)}"
+    + "#cms4ws .btn{display:inline-block;padding:10px 16px;background:var(--cms-btn,#7a1f2b);color:#fff;border:0;border-radius:10px;font-weight:700;cursor:pointer;margin:2px 4px 2px 0;text-decoration:none}"
+    + "#cms4ws .ghost{background:#fff;color:var(--cms-heading,#641726);border:2px solid var(--cms-btn,#7a1f2b)}#cms4ws .danger{background:#fff;color:#c62828;border:2px solid #c62828}"
+    + "#cms4ws .badge{display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:700;background:var(--cms-soft,#f7e8eb);color:var(--cms-heading,#641726);border:1px solid var(--cms-btn,#7a1f2b)}"
     + "#cms4ws .badge.warn{background:#fff8e1;color:#8d6e00;border-color:#f57f17}#cms4ws .badge.bad{background:#ffebee;color:#c62828;border-color:#c62828}"
     + "#cms4ws .board{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px}#cms4ws .col{flex:0 0 210px;background:#f2f7f4;border-radius:12px;padding:10px;min-height:120px}"
     + "#cms4ws .deal{background:#fff;border:1px solid #d7e8dd;border-radius:10px;padding:10px;margin:8px 0;cursor:grab}"
     + "#cms4ws table{width:100%;border-collapse:collapse}#cms4ws td,#cms4ws th{border-bottom:1px solid #e0e0e0;padding:8px;text-align:left}"
-    + "#cms4ws .msg{font-weight:700;color:var(--cms-heading,#0a7d4f);min-height:20px}#cms4ws label{font-weight:700;color:#333;font-size:14px}";
+    + "#cms4ws .msg{font-weight:700;color:var(--cms-heading,#641726);min-height:20px}#cms4ws label{font-weight:700;color:#333;font-size:14px}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
   function head(title) {
+    title = String(title || "").replace(/^[\s\uFE0F]*(?:[\u{1F000}-\u{1FAFF}\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D]+)\s*/u, "");
     return "<h2>" + title + "</h2><p class=\"note\"><span class=\"badge\">Working now</span> "
       + "Saved in this browser (localStorage). Sample rows are labelled Sample — delete them anytime. "
       + "Cloud/team sync: Coming Soon — this workspace is saved in this browser only. "
@@ -246,7 +247,7 @@ window.CMS = {
       + "<p class=\"note\">Branleash cycle: BMS → Content Creation → Branleash → <b>CMS (customers &amp; results)</b>. "
       + "Plans: <span class=\"badge\">Base</span> <span class=\"badge\">Advance</span> <span class=\"badge\">Pro</span> — prices are set by the owner and shown on the Subscription page.</p>"
       + "<div class=\"grid\">" + cards.map(function (c) {
-        return "<a class=\"card\" href=\"/" + c[2] + "\" style=\"text-decoration:none;color:#222\"><b style=\"font-size:24px;color:var(--cms-heading,#0a7d4f)\">" + c[1] + "</b><br>" + c[0] + "</a>";
+        return "<a class=\"card\" href=\"/" + c[2] + "\" style=\"text-decoration:none;color:#222\"><b style=\"font-size:24px;color:var(--cms-heading,#641726)\">" + c[1] + "</b><br>" + c[0] + "</a>";
       }).join("") + "</div>"
       + "<h3>Global search</h3><div class=\"grid\"><div><label>Global search</label>"
       + "<input id=\"g9q\" value=\"" + esc(window._cms10q || "") + "\" placeholder=\"Search customers, deals, tasks, tickets, templates\"></div></div>"
@@ -487,7 +488,7 @@ window.CMS = {
          ["Deals won", won.length + " · " + money(won.reduce(function (a, d) { return a + Number(d.value || 0); }, 0))],
          ["Deals lost", lost.length], ["Open tasks", db.tasks.filter(function (t) { return !t.done; }).length],
          ["Open tickets", db.tickets.filter(function (t) { return t.status !== "Resolved"; }).length]]
-        .map(function (c) { return "<div class=\"card\"><b style=\"font-size:22px;color:var(--cms-heading,#0a7d4f)\">" + c[1] + "</b><br>" + c[0] + "</div>"; }).join("")
+        .map(function (c) { return "<div class=\"card\"><b style=\"font-size:22px;color:var(--cms-heading,#641726)\">" + c[1] + "</b><br>" + c[0] + "</div>"; }).join("")
       + "</div><h3>Forecast by stage</h3><p class=\"note\"><span>Weighted forecast</span>: <b>" + money(forecast().total) + "</b> · <span>Closing this month</span>: <b>" + money(forecast().closing) + "</b></p>"
       + "<table><tr><th>Stage</th><th>Deals</th><th>Value</th><th>Probability</th><th>Weighted value</th></tr>"
       + STAGES.filter(function (s) { return s !== "Won" && s !== "Lost"; }).map(function (s) {
@@ -520,9 +521,9 @@ window.CMS = {
     db.customers.forEach(function (c) { if (counts[c.source] != null) counts[c.source]++; });
     return head("📥 Contact sources — kept separate, never mixed")
       + "<div class=\"grid\">"
-      + "<div class=\"card\"><b style=\"font-size:22px;color:var(--cms-heading,#0a7d4f)\">" + counts.consented + "</b><br>Consented (phone / Gmail) — import: Coming Soon</div>"
-      + "<div class=\"card\"><b style=\"font-size:22px;color:var(--cms-heading,#0a7d4f)\">" + counts.uploaded + "</b><br>Uploaded sheets</div>"
-      + "<div class=\"card\"><b style=\"font-size:22px;color:var(--cms-heading,#0a7d4f)\">" + counts.extractor + "</b><br>Public business listings — extractor: Coming Soon</div></div>"
+      + "<div class=\"card\"><b style=\"font-size:22px;color:var(--cms-heading,#641726)\">" + counts.consented + "</b><br>Consented (phone / Gmail) — import: Coming Soon</div>"
+      + "<div class=\"card\"><b style=\"font-size:22px;color:var(--cms-heading,#641726)\">" + counts.uploaded + "</b><br>Uploaded sheets</div>"
+      + "<div class=\"card\"><b style=\"font-size:22px;color:var(--cms-heading,#641726)\">" + counts.extractor + "</b><br>Public business listings — extractor: Coming Soon</div></div>"
       + "<h3>Import wizard — preview first, then approve</h3>"
       + "<p class=\"note\">CSV columns: name, phone, city, tag (header row optional, quoted commas supported). Nothing is imported until you confirm.</p>"
       + "<textarea id=\"src4csv\" rows=\"5\" placeholder=\"Ali Khan,+92 300 1234567,Lahore,VIP\">" + esc(window._cms10csv || "") + "</textarea>"
@@ -861,7 +862,7 @@ window.CMS = {
   function licenceId(){var c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",o="";for(var i=0;i<6;i++)o+=c.charAt(Math.floor(Math.random()*c.length));return "BRL-CMS-"+o;}
   function defaults(){return {
     licence:{id:licenceId(),type:"direct",status:"Not started",start:"",expiry:"",trialUsed:false,periodMonths:1,clientTier:"",ownerPrice:"",history:[]},
-    whiteLabel:{brand:"",initials:"",color:"#0a7d4f",hideBranding:false,clients:[],activeClient:""},
+    whiteLabel:{brand:"",initials:"",color:"#7a1f2b",hideBranding:false,clients:[],activeClient:""},
     savedViews:[],reportPresets:[
       {id:"preset-social",name:"Social leads this week",focus:"social"},
       {id:"preset-pipeline",name:"Pipeline by stage",focus:"pipeline"},

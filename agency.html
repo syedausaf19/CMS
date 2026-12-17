@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><link rel="manifest" href="/manifest.json?v=cmsv23"><link rel="icon" href="/favicon.ico?v=cmsv23" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=v23"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=v23"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=v23">
+<head><link rel="manifest" href="/manifest.json?v=cms28"><link rel="icon" href="/favicon.ico?v=cms28" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=cms28"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=cms28"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=cms28">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Agency — CMS by Branleash — CMS by Branleash by HiFive Matrix. Customers, pipeline, follow-ups, tickets and reports in your own language.">
@@ -9,11 +9,11 @@
   <meta name="theme-color" content="#571423">
   
 <title>Agency — CMS by Branleash</title>
-<script src="/lang.js?v=cms23"></script>
-<script src="/conn.js?v=cms23"></script>
-<script src="/media.js?v=cms23"></script>
-<script src="/world-channels.js?v=cms23"></script>
-<script src="/cms.js?v=cms23"></script>
+<script src="/lang.js?v=cms28"></script>
+<script src="/conn.js?v=cms28"></script>
+<script src="/media.js?v=cms28"></script>
+<script src="/world-channels.js?v=cms28"></script>
+<script src="/cms.js?v=cms28"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   * { box-sizing: border-box; }
@@ -32,10 +32,10 @@
   .topbar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:16px; }
   h1 { color:var(--cms-primary); margin:0; font-size:28px; }
   .topbar select { padding:10px; border:1px solid var(--cms-border); border-radius:8px; font-size:15px; }
-  .panel { background:var(--cms-card); border-radius:14px; padding:20px; box-shadow:0 4px 18px rgba(10,125,79,.12); margin-bottom:20px; }
+  .panel { background:var(--cms-card); border-radius:14px; padding:20px; box-shadow:0 4px 18px rgba(87,20,35,.12); margin-bottom:20px; }
   .panel h3 { color:var(--cms-primary); margin-top:0; }
   .stats { display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:14px; margin-bottom:20px; }
-  .stat { flex:1 1 150px; background:var(--cms-card); border-radius:14px; padding:18px; box-shadow:0 4px 18px rgba(10,125,79,.12); border-top:4px solid var(--cms-primary); text-align:center; }
+  .stat { flex:1 1 150px; background:var(--cms-card); border-radius:14px; padding:18px; box-shadow:0 4px 18px rgba(87,20,35,.12); border-top:4px solid var(--cms-primary); text-align:center; }
   .stat b { display:block; font-size:26px; color:var(--cms-primary); }
   .stat span { font-size:14px; color:var(--cms-muted); }
   .actions { display:flex; flex-wrap:wrap; gap:10px; }
@@ -113,7 +113,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
 .rail-label{min-width:0;overflow-wrap:anywhere}
 button .btn-ic,.btn .btn-ic,a .btn-ic{width:18px!important;height:18px!important;max-width:18px!important;max-height:18px!important;flex:0 0 18px!important;vertical-align:-3px;margin-inline-end:7px}
 button:has(>.btn-ic),.btn:has(>.btn-ic){display:inline-flex!important;align-items:center!important;justify-content:center!important}
-.h-ic{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:36px!important;height:36px!important;border-radius:10px;background:rgba(10,125,79,.12);margin-inline-end:10px;vertical-align:middle;flex:0 0 36px}
+.h-ic{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:36px!important;height:36px!important;border-radius:10px;background:rgba(87,20,35,.12);margin-inline-end:10px;vertical-align:middle;flex:0 0 36px}
 .h-ic svg{width:20px!important;height:20px!important;max-width:20px!important;max-height:20px!important;margin:0!important}
 .stat-ic{display:flex!important;justify-content:center!important;margin-bottom:6px;color:var(--cms-primary)}
 .stat-ic svg{width:24px!important;height:24px!important;max-width:24px!important;max-height:24px!important;margin:0!important}
@@ -127,9 +127,9 @@ button:has(>.btn-ic),.btn:has(>.btn-ic){display:inline-flex!important;align-item
 </style><style id="cms17-theme-css">
 /* CMS v16 shared theme — identical on every page. Owner theme (lm_theme/settings)
    + dark mode (lm_dark) drive every surface; semantic colours stay semantic. */
-:root{--cms-primary:#0a7d4f;--cms-sidebar:#0a7d4f;--cms-btn:#0a7d4f;--cms-heading:#0a7d4f;
---cms-bg1:#e8f5ee;--cms-bg2:#ffffff;--cms-card:#ffffff;--cms-soft:#e8f5ee;--cms-input:#ffffff;
---cms-text:#1c2b24;--cms-body-text:#1c2b24;--cms-muted:#4d5a53;--cms-border:#cfdcd3;
+:root{--cms-primary:#7a1f2b;--cms-sidebar:#571423;--cms-btn:#7a1f2b;--cms-heading:#641726;
+--cms-bg1:#faf3f4;--cms-bg2:#ffffff;--cms-card:#ffffff;--cms-soft:#f7e8eb;--cms-input:#ffffff;
+--cms-text:#24161a;--cms-body-text:#24161a;--cms-muted:#5a454b;--cms-border:#e3ccd1;
 --cms-on-primary:#ffffff;--cms-on-sidebar:#ffffff;--cms-on-btn:#ffffff;
 --cms-danger:#b71c1c;--cms-info:#1565c0;--cms-warn:#9a5b00;--cms-ok:#0a7d4f}
 html,body{overflow-x:hidden}
@@ -223,8 +223,6 @@ select option{background:#ffffff!important;color:#14201a!important}
 .hero .btn.white,.cta .btn.white{background:var(--cms-card)!important;color:var(--cms-heading)!important}
 .sidebar a.active{background:var(--cms-card)!important;color:var(--cms-heading)!important}
 .panel h1,.panel h2,.panel h3,.card h1,.card h2,.card h3{color:var(--cms-heading)!important}
-body.bl-logged-out .sidebar{display:none!important}
-body.bl-logged-out .layout{grid-template-columns:1fr!important}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <script id="cms17-theme">
@@ -258,8 +256,8 @@ body.bl-logged-out .layout{grid-template-columns:1fr!important}
     }else{
       v['--cms-bg1']=bg1;v['--cms-bg2']=bg2;v['--cms-card']=card;v['--cms-soft']=bg1;v['--cms-input']=card;
       v['--cms-text']=on(card);v['--cms-body-text']=on(bg1);
-      v['--cms-muted']=lum(card)>0.25?'#4d5a53':'#b7c4bd';
-      v['--cms-border']=lum(card)>0.25?'#cfdcd3':'#3a4744';
+      v['--cms-muted']=lum(card)>0.25?'#5a454b':'#d8c3c9';
+      v['--cms-border']=lum(card)>0.25?'#e3ccd1':'#4a343b';
       v['--cms-heading']=ink(heading,card);
       v['--cms-danger']='#b71c1c';v['--cms-info']='#1565c0';v['--cms-warn']='#9a5b00';v['--cms-ok']='#0a7d4f';
     }
@@ -296,7 +294,7 @@ body.bl-logged-out .layout{grid-template-columns:1fr!important}
   },250);
 })();
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/cms-audit-v23.css?v=cms23"></head>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/cms-audit-v27.css?v=cms28"></head>
 <body>
 <div class="layout">
     <div class="sidebar">
@@ -445,7 +443,7 @@ async function addClient(){
 loadAgency();
 </script>
 
-<script src="/support.js?v=cms23"></script>
+<script src="/support.js?v=cms28"></script>
 <script>
 // PWA: register service worker + Install App button
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("/sw.js").catch(function(){}); }
@@ -548,5 +546,5 @@ b.dataset.cmsBusy="1";b.disabled=true;b.setAttribute("aria-busy","true");
 setTimeout(function(){delete b.dataset.cmsBusy;b.disabled=false;b.removeAttribute("aria-busy");},2500);},true);
 document.addEventListener("submit",function(e){var f=e.target;if(f.dataset.cmsBusy){e.preventDefault();return;}f.dataset.cmsBusy="1";setTimeout(function(){delete f.dataset.cmsBusy;},2500);},true);})();
 </script>
-<script src="branleash-hub.js?v=cms23" defer></script><script src="/cms17.js?v=cms23" defer></script><script src="/cms-top5.js?v=cms23" defer></script><script src="/cms-audit-v23.js?v=cms23" defer></script></body>
+<script src="branleash-hub.js?v=cms28" defer></script><script src="/cms17.js?v=cms28" defer></script><script src="/cms-top5.js?v=cms28" defer></script><script src="/cms-audit-v27.js?v=cms28" defer></script><script src="/sidebar-fix.js?v=cms28" defer></script></body>
 </html>

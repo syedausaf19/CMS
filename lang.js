@@ -10110,6 +10110,7 @@ const LM_NAV = {
   "/faq.html": "nav_faq",
   "/cart.html": "nav_services"
 };
+function lmStripIcon(t){return String(t==null?"":t).replace(/^[\s\uFE0F]*(?:[\u{1F000}-\u{1FAFF}\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D]+)\s*/u,"");}
 function applyInnerLang(){
   let l = "en";
   try { l = localStorage.getItem("lang") || "en"; } catch(e){}
@@ -10125,7 +10126,7 @@ function applyDataI18n(){
     var dict = (LM_LANG[l] || LM_LANG.en || {});
     document.querySelectorAll("[data-i18n]").forEach(function(el){
       var v = dict[el.getAttribute("data-i18n")];
-      if (v && el.children.length === 0) el.textContent = v;
+      if (v && el.children.length === 0) el.textContent = lmStripIcon(v);
     });
     document.querySelectorAll("[data-i18n-ph]").forEach(function(el){
       var v = dict[el.getAttribute("data-i18n-ph")];
@@ -10161,11 +10162,11 @@ function lmTranslateNode(root){
   nodes.forEach(function(n){
     const key = n.nodeValue.trim();
     const arr = LM_PHRASES[key];
-    if (arr && arr[idx]) n.nodeValue = n.nodeValue.replace(key, arr[idx]);
+    if (arr && arr[idx]) n.nodeValue = n.nodeValue.replace(key, lmStripIcon(arr[idx]));
   });
   root.querySelectorAll && root.querySelectorAll("input[placeholder]").forEach(function(el){
     const arr = LM_PHRASES[el.placeholder.trim()];
-    if (arr && arr[idx]) el.placeholder = arr[idx];
+    if (arr && arr[idx]) el.placeholder = lmStripIcon(arr[idx]);
   });
 }
 function lmStartPhraseTranslator(){
@@ -10218,12 +10219,12 @@ function lmGuidedBar(){
   if (!step || document.getElementById("lmGuideBar")) return;
   const bar = document.createElement("div");
   bar.id = "lmGuideBar";
-  bar.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:9998;background:#0b2a4a;color:#fff;border-radius:14px;padding:10px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:94vw;flex-wrap:wrap;justify-content:center;font-size:14px;";
-  bar.innerHTML = '<a href="/guide.html" style="color:#fff;text-decoration:none;font-weight:600;">📖 Page Guide</a>' +
+  bar.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:9998;background:var(--cms-sidebar,#571423);color:var(--cms-on-sidebar,#fff);border-radius:14px;padding:10px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:94vw;flex-wrap:wrap;justify-content:center;font-size:14px;";
+  bar.innerHTML = '<a href="/guide.html" style="color:#fff;text-decoration:none;font-weight:600;">Page Guide</a>' +
     '<span style="opacity:.6;">|</span><span>Next step:</span>' +
-    '<a href="' + step[0] + '" style="background:var(--cms-btn,#0a7d4f);color:#fff;text-decoration:none;font-weight:700;padding:8px 16px;border-radius:10px;animation:lmBlink 1.6s infinite;">' + step[1] + ' →</a>' +
+    '<a href="' + step[0] + '" style="background:var(--cms-btn,#7a1f2b);color:#fff;text-decoration:none;font-weight:700;padding:8px 16px;border-radius:10px;animation:lmBlink 1.6s infinite;">' + step[1] + ' →</a>' +
     '<button onclick="document.getElementById(\'lmGuideBar\').remove()" style="background:none;border:none;color:#fff;cursor:pointer;font-size:16px;">✕</button>' +
-    '<style>@keyframes lmBlink{0%,100%{box-shadow:0 0 0 0 rgba(10,125,79,.7)}50%{box-shadow:0 0 0 8px rgba(10,125,79,0)}}</style>';
+    '<style>@keyframes lmBlink{0%,100%{box-shadow:0 0 0 0 rgba(87,20,35,.7)}50%{box-shadow:0 0 0 8px rgba(87,20,35,0)}}</style>';
   document.body.appendChild(bar);
   if (typeof lmTranslateNode === "function") lmTranslateNode(bar);
 }
@@ -10243,7 +10244,10 @@ window.LM_KEY = "sb_publishable_X6wRW5Z4zvMg-bndKplOcA_s9CcRtIa";
 (function(){
   var lang = "en";
   try { lang = localStorage.getItem("lang") || "en"; } catch(e){}
-  if (lang === "en") return;
+  /* Default English: unknown/stale saved values never load a missing
+     dictionary or flip direction — they fall back to English. */
+  if (["en","ur","ar","fa","hi","bn","es","fr","pt","tr","id","zh","ru","de","ja"].indexOf(lang) < 0) lang = "en";
+  if (lang === "en") { document.documentElement.lang = "en"; document.documentElement.dir = "ltr"; return; }
   var RTL = ["ur","ar","fa"].indexOf(lang) >= 0;
 
   /* Dates/numbers follow the selected language, not the browser locale. */
@@ -10333,7 +10337,7 @@ window.LM_KEY = "sb_publishable_X6wRW5Z4zvMg-bndKplOcA_s9CcRtIa";
       while ((n = walker.nextNode())) nodes.push(n);
       nodes.forEach(function(node){
         if (seen && seen.get(node) === node.nodeValue) return;
-        var tr = translateString(node.nodeValue);
+        var tr = translateString(node.nodeValue).replace(/^[\s\uFE0F]*(?:[\u{1F000}-\u{1FAFF}\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D]+)\s*/u,"");
         if (tr !== node.nodeValue) node.nodeValue = tr;
         if (seen) seen.set(node, node.nodeValue);
       });
@@ -10379,7 +10383,7 @@ window.LM_KEY = "sb_publishable_X6wRW5Z4zvMg-bndKplOcA_s9CcRtIa";
     else document.addEventListener("DOMContentLoaded", run);
   }
   var sc = document.createElement("script");
-  sc.src = "dict-" + lang + ".js?v=cms23";
+  sc.src = "/dict-" + lang + ".js?v=cms28";
   sc.onload = start;
   document.head.appendChild(sc);
 

@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#571423"><title>E-Sign — CMS by Branleash</title>
 <link rel="manifest" href="/manifest.json"><link rel="icon" href="/favicon.ico" sizes="any">
-<style>:root{--brand:var(--cms-primary,#0a7d4f);--brand-soft:var(--cms-soft,#f2f7f4)}</style><style>
+<style>:root{--brand:var(--cms-primary,#7a1f2b);--brand-soft:var(--cms-soft,#f2f7f4)}</style><style>
 *{box-sizing:border-box}body{font-family:Arial,sans-serif;background:var(--brand-soft,#f2f7f4);margin:0;color:var(--cms-text,#17251e)}
 .wrap{max-width:980px;margin:0 auto;padding:22px 16px 60px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
@@ -22,9 +22,9 @@ button.ghost,.btn.ghost{background:var(--cms-card,#fff);color:var(--brand,#0a7d4
 </style><style id="cms17-theme-css">
 /* CMS v16 shared theme — identical on every page. Owner theme (lm_theme/settings)
    + dark mode (lm_dark) drive every surface; semantic colours stay semantic. */
-:root{--cms-primary:#0a7d4f;--cms-sidebar:#0a7d4f;--cms-btn:#0a7d4f;--cms-heading:#0a7d4f;
---cms-bg1:#e8f5ee;--cms-bg2:#ffffff;--cms-card:#ffffff;--cms-soft:#e8f5ee;--cms-input:#ffffff;
---cms-text:#1c2b24;--cms-body-text:#1c2b24;--cms-muted:#4d5a53;--cms-border:#cfdcd3;
+:root{--cms-primary:#7a1f2b;--cms-sidebar:#571423;--cms-btn:#7a1f2b;--cms-heading:#641726;
+--cms-bg1:#faf3f4;--cms-bg2:#ffffff;--cms-card:#ffffff;--cms-soft:#f7e8eb;--cms-input:#ffffff;
+--cms-text:#24161a;--cms-body-text:#24161a;--cms-muted:#5a454b;--cms-border:#e3ccd1;
 --cms-on-primary:#ffffff;--cms-on-sidebar:#ffffff;--cms-on-btn:#ffffff;
 --cms-danger:#b71c1c;--cms-info:#1565c0;--cms-warn:#9a5b00;--cms-ok:#0a7d4f}
 html,body{overflow-x:hidden}
@@ -118,8 +118,6 @@ select option{background:#ffffff!important;color:#14201a!important}
 .hero .btn.white,.cta .btn.white{background:var(--cms-card)!important;color:var(--cms-heading)!important}
 .sidebar a.active{background:var(--cms-card)!important;color:var(--cms-heading)!important}
 .panel h1,.panel h2,.panel h3,.card h1,.card h2,.card h3{color:var(--cms-heading)!important}
-body.bl-logged-out .sidebar{display:none!important}
-body.bl-logged-out .layout{grid-template-columns:1fr!important}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style><script id="cms17-theme">
 /* CMS v16 shared theme: same key (lm_theme) + dark key (lm_dark) on 100% pages,
@@ -152,8 +150,8 @@ body.bl-logged-out .layout{grid-template-columns:1fr!important}
     }else{
       v['--cms-bg1']=bg1;v['--cms-bg2']=bg2;v['--cms-card']=card;v['--cms-soft']=bg1;v['--cms-input']=card;
       v['--cms-text']=on(card);v['--cms-body-text']=on(bg1);
-      v['--cms-muted']=lum(card)>0.25?'#4d5a53':'#b7c4bd';
-      v['--cms-border']=lum(card)>0.25?'#cfdcd3':'#3a4744';
+      v['--cms-muted']=lum(card)>0.25?'#5a454b':'#d8c3c9';
+      v['--cms-border']=lum(card)>0.25?'#e3ccd1':'#4a343b';
       v['--cms-heading']=ink(heading,card);
       v['--cms-danger']='#b71c1c';v['--cms-info']='#1565c0';v['--cms-warn']='#9a5b00';v['--cms-ok']='#0a7d4f';
     }
@@ -189,7 +187,7 @@ body.bl-logged-out .layout{grid-template-columns:1fr!important}
     }catch(e){if(tries>20)clearInterval(iv);}
   },250);
 })();
-</script><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/cms-audit-v23.css?v=cms23"></head>
+</script><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/cms-audit-v27.css?v=cms28"></head>
 <body><main class="wrap"><p style="text-align:right;margin:0 0 10px"><label>🌐 <select id="hubLang" aria-label="Language" onchange="localStorage.setItem('lang',this.value);location.reload()" style="width:auto;padding:9px;border-radius:8px"><option value="en">English</option><option value="ur">اردو (Urdu)</option><option value="ar">العربية (Arabic)</option><option value="fa">فارسی (Persian)</option><option value="hi">हिन्दी (Hindi)</option><option value="bn">বাংলা (Bengali)</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="id">Bahasa Indonesia</option><option value="zh">中文 (Mandarin)</option><option value="ru">Русский</option><option value="de">Deutsch</option><option value="ja">日本語</option></select></label></p><script>try{document.getElementById("hubLang").value=localStorage.getItem("lang")||"en"}catch(e){}</script>
 <div class="top"><a class="btn ghost" href="/dashboard.html">← Dashboard</a><b>CMS by Branleash</b></div>
 <h1>E-Sign</h1>
@@ -227,8 +225,8 @@ function draw(){$('docs').innerHTML=docs.map(function(d,i){return '<div class="i
 function signDoc(){if(!$('dt').value.trim()||!$('sn').value.trim()){msg('Title / Signer name');return}
 docs.push({title:$('dt').value.trim(),doc:$('dc').value,signer:$('sn').value.trim(),date:new Date().toISOString(),sig:pad.toDataURL()});
 save('bl_esign',docs);draw();msg('Saved.')}
-function dlDoc(i){var d=docs[i];download('signed-document.html','<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+esc(d.title)+'</title></head><body style="font-family:Arial;padding:32px"><h1>'+esc(d.title)+'</h1><p>'+esc(d.doc)+'</p><p><b>'+esc(d.signer)+'</b> · '+esc(d.date)+'</p><img src="'+d.sig+'" style="max-width:320px"><script src="/cms-audit-v23.js?v=cms23" defer></script></body></html>')}
+function dlDoc(i){var d=docs[i];download('signed-document.html','<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+esc(d.title)+'</title></head><body style="font-family:Arial;padding:32px"><h1>'+esc(d.title)+'</h1><p>'+esc(d.doc)+'</p><p><b>'+esc(d.signer)+'</b> · '+esc(d.date)+'</p><img src="'+d.sig+'" style="max-width:320px"></body></html>')}
 function delDoc(i){docs.splice(i,1);save('bl_esign',docs);draw()}
 draw();
 
-</script><script src="/lang.js?v=cms23"></script><script src="branleash-hub.js?v=cms23"></script><script src="/conn.js?v=cms23"></script><script src="/support.js?v=cms23"></script><script src="/cms17.js?v=cms23" defer></script></body></html>
+</script><script src="/lang.js?v=cms28"></script><script src="branleash-hub.js?v=cms28"></script><script src="/conn.js?v=cms28"></script><script src="/support.js?v=cms28"></script><script src="/cms17.js?v=cms28" defer></script><script src="/cms-audit-v27.js?v=cms28" defer></script><script src="/sidebar-fix.js?v=cms28" defer></script></body></html>

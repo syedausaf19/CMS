@@ -1,4 +1,4 @@
-/* CMS top-5 controls v23 — small / medium / large business parameters plus the
+/* CMS top-5 controls v24 — small / medium / large business parameters plus the
    professional checks the professional (HubSpot / Salesforce / Zoho CRM / Pipedrive /
    GoHighLevel) are judged on, calculated live from this device's CMS data:
    pipeline health + stale deals, forecast scenarios, follow-up escalation,
@@ -327,14 +327,14 @@
   function stat(label, value) {
     return '<div style="background:var(--cms-soft,#e8f5ee);border:1px solid var(--cms-border,#cfdcd3);' +
       'border-radius:12px;padding:10px 12px;min-width:130px;flex:1">' +
-      '<div style="font-size:20px;font-weight:700;color:var(--cms-heading,#0a7d4f)">' + esc(value) + "</div>" +
+      '<div style="font-size:20px;font-weight:700;color:var(--cms-heading,#641726)">' + esc(value) + "</div>" +
       '<div style="font-size:12px;color:var(--cms-muted,#4d5a53)">' + esc(label) + "</div></div>";
   }
   function row(cells) { return "<tr>" + cells.map(function (c) {
     return '<td style="padding:6px 8px;border-bottom:1px solid var(--cms-border,#cfdcd3);color:var(--cms-text,#1c2b24)">' + c + "</td>"; }).join("") + "</tr>"; }
   function table(head, rows) {
     return '<div style="overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><tr>' +
-      head.map(function (h) { return '<th style="text-align:start;padding:6px 8px;color:var(--cms-heading,#0a7d4f)">' + esc(h) + "</th>"; }).join("") +
+      head.map(function (h) { return '<th style="text-align:start;padding:6px 8px;color:var(--cms-heading,#641726)">' + esc(h) + "</th>"; }).join("") +
       "</tr>" + rows.join("") + "</table></div>";
   }
   function sizeHtml(service) {
@@ -342,9 +342,9 @@
     var btns = ["small", "medium", "large"].map(function (k) {
       var on = k === s;
       return '<button type="button" data-cms-size="' + k + '" style="padding:7px 14px;border-radius:999px;cursor:pointer;' +
-        "border:1px solid var(--cms-primary,#0a7d4f);font-weight:700;" +
-        (on ? "background:var(--cms-primary,#0a7d4f);color:var(--cms-on-primary,#fff)"
-            : "background:var(--cms-card,#fff);color:var(--cms-heading,#0a7d4f)") + '">' +
+        "border:1px solid var(--cms-primary,#7a1f2b);font-weight:700;" +
+        (on ? "background:var(--cms-primary,#7a1f2b);color:var(--cms-on-primary,#fff)"
+            : "background:var(--cms-card,#fff);color:var(--cms-heading,#641726)") + '">' +
         esc(T("cms_size_" + k, k)) + "</button>";
     }).join(" ");
     return '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0">' + btns + "</div>" +
@@ -472,11 +472,11 @@
         esc(T("cms_roles_soon", "Server role enforcement: Coming Soon (connection phase). This matrix is the agreed rule.")) + "</p>";
     }
     body += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">' +
-      '<button type="button" id="cmsT5Pack" style="padding:9px 16px;border-radius:10px;cursor:pointer;border:0;font-weight:700;background:var(--cms-btn,#0a7d4f);color:var(--cms-on-btn,#fff)">' +
+      '<button type="button" id="cmsT5Pack" style="padding:9px 16px;border-radius:10px;cursor:pointer;border:0;font-weight:700;background:var(--cms-btn,#7a1f2b);color:var(--cms-on-btn,#fff)">' +
         esc(T("cms_manager_pack", "Manager pack (CSV)")) + "</button>" +
-      '<button type="button" id="cmsT5Backup" style="padding:9px 16px;border-radius:10px;cursor:pointer;font-weight:700;border:1px solid var(--cms-primary,#0a7d4f);background:var(--cms-card,#fff);color:var(--cms-heading,#0a7d4f)">' +
+      '<button type="button" id="cmsT5Backup" style="padding:9px 16px;border-radius:10px;cursor:pointer;font-weight:700;border:1px solid var(--cms-primary,#7a1f2b);background:var(--cms-card,#fff);color:var(--cms-heading,#641726)">' +
         esc(T("cms_backup", "Backup (JSON)")) + "</button>" +
-      '<label style="padding:9px 16px;border-radius:10px;cursor:pointer;font-weight:700;border:1px solid var(--cms-primary,#0a7d4f);background:var(--cms-card,#fff);color:var(--cms-heading,#0a7d4f)">' +
+      '<label style="padding:9px 16px;border-radius:10px;cursor:pointer;font-weight:700;border:1px solid var(--cms-primary,#7a1f2b);background:var(--cms-card,#fff);color:var(--cms-heading,#641726)">' +
         esc(T("cms_restore", "Restore backup")) +
         '<input type="file" id="cmsT5Restore" accept=".json,application/json" style="display:none"></label>' +
       '<span id="cmsT5Msg" style="font-size:13px;color:var(--cms-muted,#4d5a53)"></span></div>' +

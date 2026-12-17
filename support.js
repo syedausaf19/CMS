@@ -1125,19 +1125,19 @@ window.SUPPORT_KB = [
       window.speechSynthesis.speak(u);
     } catch(e){}
   };
-  var themeBtn = "#0a7d4f";
+  var themeBtn = "#7a1f2b";
   try { var _lt = JSON.parse(localStorage.getItem("lm_theme") || "{}"); if (_lt.button) themeBtn = _lt.button; } catch(e){}
   var css = ".sb-btn{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:'+themeBtn+';color:#fff;border:none;font-size:26px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3);z-index:9999}"
   + ".sb-panel{position:fixed;right:18px;bottom:86px;z-index:100000;width:360px;max-width:92vw;height:480px;max-height:75vh;background:var(--cms-card,#fff);color:var(--cms-text,#14201a);border:1px solid var(--cms-border,#d8e2dc);border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:9999;display:flex;flex-direction:column;overflow:hidden;font-family:inherit}"
   + ".sb-head{background:'+themeBtn+';color:#fff;padding:12px 14px;font-weight:700;display:flex;justify-content:space-between;align-items:center}"
   + ".sb-head a{color:#fff;font-size:13px;margin-right:10px;text-decoration:underline}"
   + ".sb-head button{background:none;border:none;color:#fff;font-size:16px;cursor:pointer}"
-  + ".sb-msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:#f4f7f5}"
+  + ".sb-msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--cms-soft,#f7e8eb)}"
   + ".sb-m{max-width:85%;padding:9px 12px;border-radius:12px;font-size:14px;line-height:1.5;white-space:pre-wrap}"
-  + ".sb-bot{background:#fff;border:1px solid #d8e2dc;align-self:flex-start}"
+  + ".sb-bot{background:#fff;border:1px solid var(--cms-border,#e3ccd1);align-self:flex-start}"
   + ".sb-user{background:'+themeBtn+';color:#fff;align-self:flex-end}"
   + ".sb-chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;background:#fff;border-top:1px solid #eee}"
-  + ".sb-chips button{background:#e8f5ee;border:1px solid '+themeBtn+';color:'+themeBtn+';border-radius:16px;padding:5px 10px;font-size:12px;cursor:pointer}"
+  + ".sb-chips button{background:var(--cms-soft,#f7e8eb);border:1px solid '+themeBtn+';color:'+themeBtn+';border-radius:16px;padding:5px 10px;font-size:12px;cursor:pointer}"
   + ".sb-input{display:flex;border-top:1px solid #eee;padding:8px}"
   + ".sb-input input{flex:1;border:1px solid #ccc;border-radius:8px;padding:9px 10px;font-size:14px}"
   + ".sb-input button{background:'+themeBtn+';color:#fff;border:none;border-radius:8px;padding:0 14px;margin-left:8px;font-size:16px;cursor:pointer}"
@@ -1146,7 +1146,7 @@ window.SUPPORT_KB = [
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
   var btn = document.createElement("button"); btn.id = "sbBtn"; btn.className = "sb-btn"; btn.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>'; btn.title = "Support AI";
   var panel = document.createElement("div"); panel.id = "sbPanel"; panel.className = "sb-panel"; panel.style.display = "none";
-  panel.innerHTML = '<div class="sb-head"><span>🤖 <span id="sbTitle"></span></span><span><a href="/faq.html">FAQs</a><button id="sbSpeak" title="Voice on/off">🔊</button><button id="sbClose">✕</button></span></div><div id="sbMsgs" class="sb-msgs"></div><div id="sbChips" class="sb-chips"></div><div class="sb-input"><input id="sbText" type="text"><button id="sbMic" title="Speak">🎙️</button><button id="sbSend">➤</button></div>';
+  panel.innerHTML = '<div class="sb-head"><span><span id="sbTitle"></span></span><span><a href="/faq.html">FAQs</a><button id="sbSpeak" title="Voice on/off" aria-label="Voice on/off">Voice</button><button id="sbClose">✕</button></span></div><div id="sbMsgs" class="sb-msgs"></div><div id="sbChips" class="sb-chips"></div><div class="sb-input"><input id="sbText" type="text"><button id="sbMic" title="Speak" aria-label="Speak">Mic</button><button id="sbSend" aria-label="Send">Send</button></div>';
   document.body.appendChild(btn); document.body.appendChild(panel);
   var msgs = panel.querySelector("#sbMsgs"), input = panel.querySelector("#sbText");
   var CHIP_IDS = ["start","contacts_add","segments","subscription","support"];
@@ -1651,12 +1651,12 @@ window.SUPPORT_KB = [
         + ".rail-label{min-width:0;overflow-wrap:anywhere}"
         + "button .btn-ic,.btn .btn-ic,a .btn-ic{width:18px!important;height:18px!important;max-width:18px!important;max-height:18px!important;flex:0 0 18px!important;vertical-align:-3px;margin-inline-end:7px}"
         + "button:has(>.btn-ic),.btn:has(>.btn-ic){display:inline-flex!important;align-items:center!important;justify-content:center!important}"
-        + ".h-ic{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:36px!important;height:36px!important;border-radius:10px;background:rgba(10,125,79,.12);margin-inline-end:10px;vertical-align:middle;flex:0 0 36px}"
+        + ".h-ic{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:36px!important;height:36px!important;border-radius:10px;background:rgba(87,20,35,.12);margin-inline-end:10px;vertical-align:middle;flex:0 0 36px}"
         + ".h-ic svg{width:20px!important;height:20px!important;margin:0!important}"
-        + ".stat-ic{display:flex!important;justify-content:center!important;margin-bottom:6px;color:var(--cms-heading,#0a7d4f)}.stat-ic svg{width:24px!important;height:24px!important;margin:0!important}"
-        + ".empty-ic{display:flex!important;justify-content:center!important;margin-bottom:8px;color:var(--cms-heading,#0a7d4f)}.empty-ic svg{width:36px!important;height:36px!important;margin:0!important}"
+        + ".stat-ic{display:flex!important;justify-content:center!important;margin-bottom:6px;color:var(--cms-heading,#641726)}.stat-ic svg{width:24px!important;height:24px!important;margin:0!important}"
+        + ".empty-ic{display:flex!important;justify-content:center!important;margin-bottom:8px;color:var(--cms-heading,#641726)}.empty-ic svg{width:36px!important;height:36px!important;margin:0!important}"
         + ".lang-wrap{display:inline-flex!important;align-items:center!important;gap:6px!important}.lang-wrap>svg{width:18px!important;height:18px!important;flex:0 0 18px!important}"
-        + "#railTip{position:fixed;z-index:9999;background:var(--cms-sidebar,#123528);color:#fff;padding:6px 10px;border-radius:8px;font:600 13px system-ui,sans-serif;pointer-events:none;opacity:0;transition:opacity .15s;box-shadow:0 6px 18px rgba(0,0,0,.25)}#railTip.on{opacity:1}";
+        + "#railTip{position:fixed;z-index:9999;background:var(--cms-sidebar,#571423);color:#fff;padding:6px 10px;border-radius:8px;font:600 13px system-ui,sans-serif;pointer-events:none;opacity:0;transition:opacity .15s;box-shadow:0 6px 18px rgba(0,0,0,.25)}#railTip.on{opacity:1}";
       (document.head || document.documentElement).appendChild(_ic);
     }
   } catch(e){}
