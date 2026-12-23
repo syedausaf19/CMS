@@ -1,4 +1,36 @@
-/* CMS v31 — CDN-failure guard. If the Supabase library cannot load
+/* CMS v32 — fail-closed sign-in guard (audit 23 Dec: dashboard/customers
+   opened signed-out and showed Logout). Runs in <head> via conn.js on every
+   page, before body render. Protected app pages need a real Supabase session
+   token in this browser; no token (or CDN/backend failure) = login page,
+   never the inside. Public pages stay public; Logout is hidden signed-out. */
+(function(){
+  var PROTECTED={"dashboard.html":1,"customers.html":1,"segments.html":1,"tasks.html":1,"deals.html":1,"tickets.html":1,"timeline.html":1,"templates.html":1,"automation.html":1,"reports.html":1,"sources.html":1,"team.html":1,"inbox.html":1,"social_inbox.html":1,"approvals.html":1,"assistant.html":1,"command.html":1,"integrations.html":1,"subscription.html":1,"channels.html":1,"contacts.html":1,"folder.html":1,"esign.html":1,"agency.html":1,"cart.html":1,"checkout.html":1};
+  var page=(location.pathname.split("/").pop()||"index.html").toLowerCase();
+  if(page&&page.indexOf(".")===-1)page+=".html";
+  if(!page)page="index.html";
+  function signedIn(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i)||"";
+    if(/^sb-.*-auth-token(\.\d+)?$/.test(k)){var v=localStorage.getItem(k)||"";
+      try{var o=JSON.parse(v);var t=o&&(o.access_token||(o.currentSession&&o.currentSession.access_token));
+        if(t&&String(t).length>20)return true;}catch(e){
+        if(v.length>40&&v.indexOf("access_token")>-1)return true;}}}}catch(e){}return false;}
+  window.__cmsSignedIn=signedIn();
+  if(PROTECTED[page]&&!window.__cmsSignedIn){
+    var lang="";try{lang=new URLSearchParams(location.search).get("lang")||localStorage.getItem("lang")||"";}catch(e){}
+    location.replace("/login.html?next="+encodeURIComponent(page)+(lang?"&lang="+encodeURIComponent(lang):""));
+    return;
+  }
+  if(!window.__cmsSignedIn){
+    var st=document.createElement("style");st.id="cms32SignedOut";
+    st.textContent=".logout,[data-cms-logout]{display:none!important}";
+    (document.head||document.documentElement).appendChild(st);
+    document.addEventListener("DOMContentLoaded",function(){
+      document.querySelectorAll("button,a").forEach(function(b){
+        var t=(b.textContent||"").replace(/\s+/g," ").trim();
+        if(/^(🚪\s*)?(Logout|Log out|لاگ آؤٹ)$/i.test(t))b.style.display="none";});
+    });
+  }
+})();
+/* CMS v32 — CDN-failure guard. If the Supabase library cannot load
    (offline / CDN blocked), pages used to die at createClient and every
    button threw. This stub keeps the page alive: the local workspace
    (Customer 360, pipeline, tasks…) keeps working in this browser, cloud
@@ -41,12 +73,12 @@
  }
  window.supabase={createClient:client};
  document.addEventListener("DOMContentLoaded",function(){
-   if(document.getElementById("cms31Retry"))return;
-   var b=document.createElement("div");b.id="cms31Retry";
-   b.style.cssText="position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:100001;max-width:min(560px,94vw);background:#fff8e1;color:#5d4037;border:1px solid #f57f17;border-radius:12px;padding:12px 16px;font:600 14px system-ui;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;gap:10px;align-items:center";
-   b.innerHTML="<span>Connection library could not load. Your local workspace in this browser still works; cloud and sign-in are paused.</span>";
+   if(document.getElementById("cms32Retry"))return;
+   var b=document.createElement("div");b.id="cms32Retry";
+   b.style.cssText="position:fixed;left:10px;right:78px;bottom:14px;z-index:100001;max-width:520px;background:#fff8e1;color:#5d4037;border:1px solid #f57f17;border-radius:12px;padding:8px 10px;font:600 12.5px system-ui;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;gap:8px;align-items:center";
+   b.innerHTML="<span>Connection paused — local workspace still works.</span>";
    var r=document.createElement("button");r.type="button";r.textContent="Retry";
-   r.style.cssText="padding:9px 16px;border:0;border-radius:9px;background:#f57f17;color:#fff;font-weight:700;cursor:pointer";
+   r.style.cssText="white-space:nowrap;padding:9px 14px;border:0;border-radius:9px;background:#f57f17;color:#fff;font-weight:700;cursor:pointer";
    r.onclick=function(){location.reload();};
    var x=document.createElement("button");x.type="button";x.textContent="×";x.setAttribute("aria-label","Close");
    x.style.cssText="border:0;background:none;font-size:18px;cursor:pointer;color:inherit";

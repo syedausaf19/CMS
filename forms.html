@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="en"><head><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://knobvpnvbvdgogkmldby.supabase.co" crossorigin><link rel="manifest" href="/manifest.json?v=cms31"><link rel="icon" href="/favicon.ico?v=cms31" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=cms31"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=cms31"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=cms31">
+<html lang="en"><head><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://knobvpnvbvdgogkmldby.supabase.co" crossorigin><link rel="manifest" href="/manifest.json?v=cms32"><link rel="icon" href="/favicon.ico?v=cms32" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=cms32"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=cms32"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=cms32">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Lead Forms — CMS by Branleash — CMS by Branleash by HiFive Matrix. Customers, pipeline, follow-ups, tickets and reports in your own language.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#571423">
 
 <title>Lead Forms — CMS by Branleash</title>
-<script src="/lang.js?v=cms31"></script>
-<script src="/conn.js?v=cms31"></script>
-<script src="/media.js?v=cms31"></script>
-<script src="/world-channels.js?v=cms31"></script>
-<script src="/cms.js?v=cms31"></script>
+<script src="/lang.js?v=cms32"></script>
+<script src="/conn.js?v=cms32"></script>
+<script src="/media.js?v=cms32"></script>
+<script src="/world-channels.js?v=cms32"></script>
+<script src="/cms.js?v=cms32"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:var(--cms-bg1);margin:0}.layout{display:flex;min-height:100vh}
 .sidebar{width:230px;background:var(--cms-primary);color:#fff;padding:20px 14px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto}
@@ -218,7 +218,7 @@ select option{background:#ffffff!important;color:#14201a!important}
   },250);
 })();
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/cms-audit-v27.css?v=cms31"></head>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/cms-audit-v27.css?v=cms32"></head>
 <body><div class="layout"><div class="sidebar">
     <div class="brand">🌿 Branleash</div>
     <div class="brandsub">CMS — Customer Management<br>Business, On Your Command.</div>
@@ -322,15 +322,15 @@ loadForms();
 loadForms();
 
 </script>
-<script src="/support.js?v=cms31"></script>
+<script src="/support.js?v=cms32"></script>
 <script>/* CMS v12 double-submit guard: one tap = one action on mutating buttons. */
 (function(){var FNS=/^(?:CMS4\.(?:addCustomer|delCustomer|addNote|toggleOptin|addDeal|moveDeal|delDeal|addSegment|delSegment|approveSegment|decide|addForm|addField|delForm|submitForm|addRule|toggleRule|delRule|runRule|addTask|doneTask|snoozeTask|delTask|addTicket|cycleTicket|delTicket|addTimeline|addTemplate|delTemplate|importCsv|confirmImport|cancelImport|mergeDuplicates|recalcScores)|confirmOrder|placeOrder|signIn|signUp|saveKyc|submitReview|registerPartner|loginPartner|sendReply|sendSiReply|saveCustomer|createDeal|createTask|addTicket|addForm|addSegment|addRule|addTemplate|addStage|inviteMember|addClient|addContact|saveContact|createSegment|saveTemplate|decidePost|decideAi|deleteMyAccount|addBusiness|generateApiKey|saveAiKey|testAiKey|saveItem|saveMonthlyReport|selectPlan|joinTeam|saveRecovery|verify2FA|importContacts|saveAsCustomerDeal|createTicketFromChat|assignChat|addInternalNote|removeDuplicates|seedSector|applySector|disconnectChannel|disconnectAiProvider|revokeApiKey|changeRole|removeMember|completeTask|missTask|deleteTask|deleteDeal|deleteCustomer|markWon|markLost|saveDealEdit|closeDealWon|moveDeal|toggleRule|deleteRule|deleteTemplate|deleteStage|resolveTicket|addEntry|addRecordNote|aiSummary|submit|saveBio|publishBio)$/;
 document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("button"):null;if(!b||b.disabled)return;
 var oc=b.getAttribute("onclick")||"";var m=oc.match(/^\s*([A-Za-z_$][\w$.]*)\s*\(/);if(!m||!FNS.test(m[1]))return;
 if(b.dataset.cmsBusy){e.preventDefault();e.stopImmediatePropagation();return;}
-b.dataset.cmsBusy="1";b.disabled=true;b.setAttribute("aria-busy","true");
+b.dataset.cmsBusy="1";b.setAttribute("aria-busy","true");setTimeout(function(){b.disabled=true;},0);
 setTimeout(function(){delete b.dataset.cmsBusy;b.disabled=false;b.removeAttribute("aria-busy");},2500);},true);
 document.addEventListener("submit",function(e){var f=e.target;if(f.dataset.cmsBusy){e.preventDefault();return;}f.dataset.cmsBusy="1";setTimeout(function(){delete f.dataset.cmsBusy;},2500);},true);})();
 </script>
-<script src="branleash-hub.js?v=cms31" defer></script><script>if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js").catch(function(){});}</script>
-<script src="/cms17.js?v=cms31" defer></script><script src="/cms-top5.js?v=cms31" defer></script><script src="/cms-audit-v27.js?v=cms31" defer></script><script src="/sidebar-fix.js?v=cms31" defer></script><script src="/cms31.js?v=cms31" defer></script></body></html>
+<script src="branleash-hub.js?v=cms32" defer></script><script>if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js").catch(function(){});}</script>
+<script src="/cms17.js?v=cms32" defer></script><script src="/cms-top5.js?v=cms32" defer></script><script src="/cms-audit-v27.js?v=cms32" defer></script><script src="/sidebar-fix.js?v=cms32" defer></script><script src="/cms32.js?v=cms32" defer></script></body></html>

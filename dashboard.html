@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><link rel="manifest" href="/manifest.json?v=cms31"><link rel="icon" href="/favicon.ico?v=cms31" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=cms31"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=cms31"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=cms31">
+<head><link rel="manifest" href="/manifest.json?v=cms32"><link rel="icon" href="/favicon.ico?v=cms32" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=cms32"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=cms32"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=cms32">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Dashboard — CMS by Branleash — CMS by Branleash by HiFive Matrix. Customers, pipeline, follow-ups, tickets and reports in your own language.">
@@ -9,11 +9,11 @@
   <meta name="theme-color" content="#571423">
   
 <title>Dashboard — CMS by Branleash</title>
-<script src="/lang.js?v=cms31"></script>
-<script src="/conn.js?v=cms31"></script>
-<script src="/media.js?v=cms31"></script>
-<script src="/world-channels.js?v=cms31"></script>
-<script src="/cms.js?v=cms31"></script>
+<script src="/lang.js?v=cms32"></script>
+<script src="/conn.js?v=cms32"></script>
+<script src="/media.js?v=cms32"></script>
+<script src="/world-channels.js?v=cms32"></script>
+<script src="/cms.js?v=cms32"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   * { box-sizing: border-box; }
@@ -294,7 +294,7 @@ select option{background:#ffffff!important;color:#14201a!important}
   },250);
 })();
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/cms-audit-v27.css?v=cms31"></head>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/cms-audit-v27.css?v=cms32"></head>
 <body><div data-identity-banner style="background:#7a1f2b;color:#fff;padding:10px 16px;font:600 15px system-ui,sans-serif;text-align:center">🤝 CMS = your customers: 👥 Customer 360 · 📊 pipeline · ✅ follow-ups · 🎫 tickets &nbsp;|&nbsp; 🏢 Staff, accounts &amp; stock = BMS</div>
 <div class="layout">
     <div class="sidebar">
@@ -627,27 +627,44 @@ async function verify2FA(factorId){
   } catch(e) { msg.textContent = "❌ Wrong code, please try again."; }
 }
 async function downloadMyData(){
-  const tables = ["contacts","campaigns","segments","templates","social_posts","billing"];
-  const out = { business: myBusiness, exported_at: new Date().toISOString() };
-  for (const t of tables){ try { const { data } = await sb.from(t).select("*").eq("business_id", myBusiness.id); out[t] = data || []; } catch(e) { out[t] = []; } }
+  const out = { business: myBusiness || null, exported_at: new Date().toISOString(), workspace_this_browser: {} };
+  try { const raw = localStorage.getItem("cms4_db"); if (raw) out.workspace_this_browser = JSON.parse(raw); } catch(e) {}
+  if (myBusiness && myBusiness.id){
+    const tables = ["contacts","campaigns","segments","templates","social_posts","billing"];
+    for (const t of tables){ try { const { data } = await sb.from(t).select("*").eq("business_id", myBusiness.id); out[t] = data || []; } catch(e) { out[t] = []; } }
+  }
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 2)], { type: "application/json" }));
-  a.download = "my-data-" + new Date().toISOString().slice(0,10) + ".json"; a.click(); URL.revokeObjectURL(a.href);
+  a.download = "my-data-" + new Date().toISOString().slice(0,10) + ".json";
+  document.body.appendChild(a); a.click(); a.remove();
+  const m = document.getElementById("acctMsg"); if (m) m.textContent = "✅ Downloaded: " + a.download;
 }
 async function logoutAll(){
   if (!confirm("Log out of all devices?")) return;
   try { await sb.auth.signOut({ scope: "global" }); } catch(e) { await sb.auth.signOut(); }
   location.href = "/login.html";
 }
-async function saveNotifs(){ if(!myBusiness){say("Sign in first — the cloud workspace is not connected yet. Your local workspace on this page still works in this browser. Cloud sync: Coming Soon.");return;}
+async function saveNotifs(){
   const prefs = { email: document.getElementById("notifEmail").checked, whatsapp: document.getElementById("notifWhats").checked, low_balance: document.getElementById("notifLow").checked };
-  const { error } = await sb.from("businesses").update({ notification_prefs: prefs }).eq("id", myBusiness.id);
-  document.getElementById("acctMsg").textContent = error ? "❌ " + error.message : "✅ Notification preferences saved.";
+  try { localStorage.setItem("cms_notif_prefs", JSON.stringify(prefs)); } catch(e) {}
+  let note = "✅ Notification preferences saved on this device.";
+  if (myBusiness && myBusiness.id){
+    try { const { error } = await sb.from("businesses").update({ notification_prefs: prefs }).eq("id", myBusiness.id);
+      note = error ? "✅ Saved on this device. Cloud save: " + error.message : "✅ Notification preferences saved.";
+    } catch(e) { note = "✅ Saved on this device. Cloud sync: Coming Soon."; }
+  }
+  document.getElementById("acctMsg").textContent = note;
 }
-async function saveAutoRecharge(){ if(!myBusiness){say("Sign in first — the cloud workspace is not connected yet. Your local workspace on this page still works in this browser. Cloud sync: Coming Soon.");return;}
+async function saveAutoRecharge(){
   const cfg = { enabled: document.getElementById("autoRechargeOn").checked, threshold: parseFloat(document.getElementById("autoThreshold").value) || 5, amount: parseFloat(document.getElementById("autoAmount").value) || 20 };
-  const { error } = await sb.from("businesses").update({ auto_recharge: cfg }).eq("id", myBusiness.id);
-  document.getElementById("acctMsg").textContent = error ? "❌ " + error.message : "✅ Auto-recharge setting saved — it becomes active when the payment processor is connected. Real payment: Coming Soon.";
+  try { localStorage.setItem("cms_auto_recharge", JSON.stringify(cfg)); } catch(e) {}
+  let note = "✅ Auto-recharge setting saved on this device — it becomes active when the payment processor is connected. Real payment: Coming Soon.";
+  if (myBusiness && myBusiness.id){
+    try { const { error } = await sb.from("businesses").update({ auto_recharge: cfg }).eq("id", myBusiness.id);
+      if (!error) note = "✅ Auto-recharge setting saved — it becomes active when the payment processor is connected. Real payment: Coming Soon.";
+    } catch(e) {}
+  }
+  document.getElementById("acctMsg").textContent = note;
 }
 async function deleteMyAccount(){ if(!myBusiness){say("Sign in first — the cloud workspace is not connected yet. Your local workspace on this page still works in this browser. Cloud sync: Coming Soon.");return;}
   if (!confirm("Delete your account permanently? All data (contacts, campaigns, everything) will be removed.")) return;
@@ -659,6 +676,15 @@ async function deleteMyAccount(){ if(!myBusiness){say("Sign in first — the clo
   await sb.auth.signOut();
   location.href = "/index.html";
 }
+function restoreLocalPrefs(){ try{
+  const p=JSON.parse(localStorage.getItem("cms_notif_prefs")||"null");
+  if(p){const a=document.getElementById("notifEmail"),b=document.getElementById("notifWhats"),c=document.getElementById("notifLow");
+    if(a)a.checked=!!p.email; if(b)b.checked=!!p.whatsapp; if(c)c.checked=!!p.low_balance;}
+  const r=JSON.parse(localStorage.getItem("cms_auto_recharge")||"null");
+  if(r){const a=document.getElementById("autoRechargeOn"),b=document.getElementById("autoThreshold"),c=document.getElementById("autoAmount");
+    if(a)a.checked=!!r.enabled; if(b)b.value=r.threshold; if(c)c.value=r.amount;}
+}catch(e){} }
+document.addEventListener("DOMContentLoaded",restoreLocalPrefs);
 async function initAccountExtras(){
   try {
     document.getElementById("refLink").value = location.origin + "/login.html?ref=" + String(myBusiness.id).slice(0,8).toUpperCase();
@@ -790,7 +816,7 @@ async function loadCmsDashboard(){
 })();
 </script>
 
-<script src="/support.js?v=cms31"></script>
+<script src="/support.js?v=cms32"></script>
 <script>
 // PWA: register service worker + Install App button
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("/sw.js").catch(function(){}); }
@@ -988,9 +1014,9 @@ document.addEventListener("DOMContentLoaded", function(){
 document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("button"):null;if(!b||b.disabled)return;
 var oc=b.getAttribute("onclick")||"";var m=oc.match(/^\s*([A-Za-z_$][\w$.]*)\s*\(/);if(!m||!FNS.test(m[1]))return;
 if(b.dataset.cmsBusy){e.preventDefault();e.stopImmediatePropagation();return;}
-b.dataset.cmsBusy="1";b.disabled=true;b.setAttribute("aria-busy","true");
+b.dataset.cmsBusy="1";b.setAttribute("aria-busy","true");setTimeout(function(){b.disabled=true;},0);
 setTimeout(function(){delete b.dataset.cmsBusy;b.disabled=false;b.removeAttribute("aria-busy");},2500);},true);
 document.addEventListener("submit",function(e){var f=e.target;if(f.dataset.cmsBusy){e.preventDefault();return;}f.dataset.cmsBusy="1";setTimeout(function(){delete f.dataset.cmsBusy;},2500);},true);})();
 </script>
-<script src="branleash-hub.js?v=cms31" defer></script><script src="/cms17.js?v=cms31" defer></script><script src="/cms-top5.js?v=cms31" defer></script><script src="/cms-audit-v27.js?v=cms31" defer></script><script src="/sidebar-fix.js?v=cms31" defer></script><script src="/cms31.js?v=cms31" defer></script></body>
+<script src="branleash-hub.js?v=cms32" defer></script><script src="/cms17.js?v=cms32" defer></script><script src="/cms-top5.js?v=cms32" defer></script><script src="/cms-audit-v27.js?v=cms32" defer></script><script src="/sidebar-fix.js?v=cms32" defer></script><script src="/cms32.js?v=cms32" defer></script></body>
 </html>

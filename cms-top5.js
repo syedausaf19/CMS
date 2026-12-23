@@ -513,6 +513,7 @@
       segmentAudience(d).forEach(function (x) {
         lines.push("segment," + String(x.name).replace(/,/g, " ") + ",matched " + x.matched + " sendable " + x.sendable); });
       download("cms-manager-pack.csv", lines.join("\n"), "text/csv");
+      var m1 = sec.querySelector("#cmsT5Msg"); if (m1) m1.textContent = "✅ Downloaded: cms-manager-pack.csv";
       audit("Manager pack", "CSV");
     };
     var backup = sec.querySelector("#cmsT5Backup");
@@ -523,6 +524,7 @@
       download("cms-backup-" + today(0) + ".json", JSON.stringify(
         { app: "branleash-cms-backup", version: 22, at: new Date().toISOString(), data: data }, null, 2),
         "application/json");
+      var m2 = sec.querySelector("#cmsT5Msg"); if (m2) m2.textContent = "✅ Downloaded: cms-backup-" + today(0) + ".json";
       audit("Backup downloaded", Object.keys(data).length + " keys");
     };
     var restore = sec.querySelector("#cmsT5Restore");

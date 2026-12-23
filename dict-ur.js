@@ -29,3 +29,5 @@ Object.assign(window.LM_DICT.ur, {
 });
 
 Object.assign(window.LM_DICT.ur,{"Reminders, approvals and the next best action":"یاد دہانیاں، منظوریاں اور اگلا بہترین قدم","Coming Soon":"جلد آ رہا ہے","Honest limit":"ایماندارانہ حد","Service status":"خدمت کی حالت","Terms":"شرائط","Support":"معاونت"});
+
+Object.assign(window.LM_DICT.ur,{"CMS by Branleash — v32":"بران لیش کا CMS — v32","Branleash Hub":"بران لیش مرکز","Retry":"دوبارہ کوشش کریں","Everything in Base":"بیس میں سب کچھ","Everything in Advance":"ایڈوانس میں سب کچھ","Step-by-Step User Guide":"قدم بہ قدم صارف رہنما","Open the User Guide →":"صارف رہنما کھولیں ←"});

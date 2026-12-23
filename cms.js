@@ -816,9 +816,10 @@ window.CMS = {
       t.due = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
       save(); render(); say("Snoozed " + days + (days === 1 ? " day: " : " days: ") + t.title + " → " + t.due);
     },
-    globalSearch: function () { window._cms10q = val("g9q"); render(); },
+    globalSearch: function () { window._cms10q = val("g9q"); if (!window._cms10q) { say("Type a name, phone or word first — then Global search shows matching customers, deals, tasks and tickets."); } render(); },
     enableReminders: function () {
       if (!window.Notification) { say("Reminders work while this app is open on this device."); return; }
+      say("Asking this browser for reminder permission…");
       Notification.requestPermission().then(function (perm) {
         if (perm === "granted") {
           var due = reminderTasks().filter(function (t) { return t.due <= today(0); }).length;
