@@ -23,17 +23,18 @@ function css(){
   if(document.getElementById("bl-sidebar-fix-css"))return;
   var s=document.createElement("style");s.id="bl-sidebar-fix-css";
   s.textContent=
-   "html body .sidebar,html body .pro-rail{visibility:visible!important;opacity:1!important}"+
+   "html body .sidebar,html body .pro-rail{visibility:visible!important;opacity:1!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;grid-template-columns:none!important}"+
+   "html[lang=ur] body .sidebar a,html[lang=ur] body .sidebar .rail-label,html[lang=ur] body .sidebar .bl-nav-label{white-space:normal!important;word-break:keep-all!important}"+
    /* Owner screenshot fix: sidebar sirf icons nahi — icon + naam har page */
-   "html:root{--rail-w:248px!important}"+
-   "html body .sidebar .rail-label,html body .pro-rail .rail-label,html body .side .rail-label,html body .sidebar .bl-nav-label,html body .pro-rail .bl-nav-label{position:static!important;width:auto!important;height:auto!important;clip:auto!important;clip-path:none!important;overflow:visible!important;opacity:1!important;visibility:visible!important;font-size:14.5px!important;line-height:1.3!important;max-width:none!important;text-align:start!important;white-space:normal!important;flex:1 1 auto!important;min-width:0!important}"+
-   "html body .sidebar a,html body .sidebar .logout,html body .pro-rail a{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:11px!important;width:auto!important;height:auto!important;min-height:42px!important;padding:9px 12px!important;text-align:start!important;white-space:normal!important;border-radius:10px!important}"+
+   "html:root{--rail-w:264px!important}"+
+   "html body .sidebar .rail-label,html body .pro-rail .rail-label,html body .side .rail-label,html body .sidebar .bl-nav-label,html body .pro-rail .bl-nav-label{position:static!important;width:auto!important;height:auto!important;clip:auto!important;clip-path:none!important;overflow:visible!important;opacity:1!important;visibility:visible!important;font-size:14.5px!important;line-height:1.3!important;max-width:none!important;text-align:start!important;white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;hyphens:none!important;flex:1 1 auto!important;min-width:0!important}"+
+   "html body .sidebar a,html body .sidebar .logout,html body .pro-rail a{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:11px!important;width:auto!important;height:auto!important;min-height:42px!important;padding:9px 12px!important;text-align:start!important;white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;border-radius:10px!important}"+
    "html body .sidebar a svg,html body .sidebar .logout svg,html body .pro-rail a svg{flex:0 0 auto!important;width:22px!important;height:22px!important}"+
    "html body .sidebar .brand{display:flex!important;align-items:center!important;gap:10px!important;text-align:start!important}"+
    "html body .sidebar .brandsub{display:block!important;visibility:visible!important;opacity:.9!important}"+
-   "@media(min-width:901px){html body .sidebar,html body .pro-rail{width:248px!important;min-width:248px!important;flex:0 0 248px!important;align-items:stretch!important;overflow-y:auto!important;overflow-x:hidden!important;padding:16px 12px!important}"+
-   "html body.pro-has-rail{padding-left:248px!important}"+
-   "html[dir=rtl] body.pro-has-rail{padding-left:0!important;padding-right:248px!important}}"+
+   "@media(min-width:901px){html body .sidebar,html body .pro-rail{width:264px!important;min-width:264px!important;flex:0 0 264px!important;align-items:stretch!important;overflow-y:auto!important;overflow-x:hidden!important;padding:16px 12px!important}"+
+   "html body.pro-has-rail{padding-left:264px!important}"+
+   "html[dir=rtl] body.pro-has-rail{padding-left:0!important;padding-right:264px!important}}"+
    "@media(max-width:900px){html body .sidebar,html body .pro-rail{width:min(300px,88vw)!important;min-width:0!important;max-width:88vw!important;align-items:stretch!important;overflow-y:auto!important;overflow-x:hidden!important;padding:16px 12px!important}}"+
 
    "html.bl-public-hide body .sidebar{display:none!important}"+

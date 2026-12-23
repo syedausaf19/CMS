@@ -1,3 +1,4 @@
+try{var _ql=new URLSearchParams(location.search).get("lang");if(_ql&&/^(en|ur|ar|fa|hi|bn|es|fr|pt|tr|id|zh|ru|de|ja)$/.test(_ql))localStorage.setItem("lang",_ql);}catch(e){}
 // Shared inner-page translations (sidebar nav + page titles + content strings), 15 languages.
 // Loads the saved language from localStorage ("lang") and applies it on DOMContentLoaded.
 // Pages include this file with: <script src="/lang.js"></script>

@@ -42,19 +42,23 @@ footer a,footer p,footer h2,footer h3{color:var(--cms-on-sidebar)!important}
 #sbBtn{color:#fff!important}
 @media(min-width:761px){
  .layout{align-items:stretch}
- .sidebar{position:sticky;top:0;height:100dvh;width:292px;flex:0 0 292px;padding:12px 10px;overflow:hidden;
-  display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:2px 6px}
- .sidebar .brand,.sidebar .brandsub,.sidebar .sb-group,.sidebar .logout{grid-column:1/-1}
- .sidebar .brand{font-size:18px;margin:0;text-align:center}
- .sidebar .brandsub{font-size:11.5px;margin:0 0 6px;text-align:center;line-height:1.45}
- .sidebar .sb-group{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#f3cdd4;margin:7px 4px 1px}
- .sidebar a{display:flex;align-items:center;gap:7px;padding:5px 7px;margin:0;font-size:12.5px;line-height:1.3;border-radius:8px;min-height:30px}
- .sidebar a .cms-ic{width:17px;height:17px}.sidebar a .cms-ic svg{width:17px;height:17px}
+ /* v30 owner screenshot: ONE wide column, icon+name on one line, no mid-word wrap */
+ .sidebar{position:sticky;top:0;height:100dvh;width:264px;flex:0 0 264px;padding:16px 12px;overflow-y:auto;overflow-x:hidden;
+  display:flex;flex-direction:column;align-items:stretch;gap:2px;scrollbar-width:thin}
+ .sidebar .brand{font-size:20px;margin:0;text-align:start;white-space:nowrap}
+ .sidebar .brandsub{font-size:12px;margin:2px 0 10px;text-align:start;line-height:1.5}
+ .sidebar .sb-group{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin:14px 10px 4px;white-space:nowrap}
+ .sidebar a{display:flex;align-items:center;gap:11px;padding:9px 12px;margin:0;font-size:14.5px;font-weight:600;line-height:1.35;border-radius:10px;min-height:42px;white-space:nowrap;word-break:normal;overflow-wrap:normal;hyphens:none}
+ .sidebar a .cms-ic,.sidebar a svg{flex:0 0 auto;width:20px;height:20px}
+ .sidebar a .rail-label,.sidebar a .bl-nav-label{white-space:nowrap;word-break:normal;overflow-wrap:normal;hyphens:none;flex:1 1 auto;min-width:0}
  .sidebar .spacer{display:none}
  .sidebar .logout{padding:7px;margin-top:8px;font-size:13px}
 }
 @media(max-width:760px){
- .sidebar a{display:inline-flex;align-items:center;gap:6px}
+ .sidebar{position:fixed;top:0;bottom:0;inset-inline-start:0;z-index:9990;width:min(300px,88vw);flex-direction:column;align-items:stretch;overflow-y:auto;overflow-x:hidden;transform:translateX(-110%);transition:transform .22s ease;box-shadow:4px 0 24px rgba(0,0,0,.25)}
+ [dir="rtl"] .sidebar{transform:translateX(110%)}
+ .sidebar.bl-open,.sidebar.af-open,.sidebar.pro-open{transform:translateX(0)!important}
+ .sidebar a{display:flex;align-items:center;gap:11px;white-space:nowrap;word-break:normal;overflow-wrap:normal;min-height:44px;font-size:15px}
  .hero h1{font-size:28px}
 }
 /* Urdu: proper Nastaliq, generous leading, no clipping, RTL punctuation */
@@ -96,7 +100,8 @@ html[lang="ur"] .price,html[lang="ur"] .bigprice{direction:ltr;unicode-bidi:isol
 html[lang="ur"] .sidebar a,html[lang="ur"] .rail-label,html[lang="ur"] button,
 html[lang="ur"] .btn,html[lang="ur"] summary,html[lang="ur"] .sb-group{
  line-height:2!important;overflow:visible!important;white-space:normal!important}
-html[lang="ur"] .sidebar a{min-height:46px}
+html[lang="ur"] .sidebar a{min-height:48px;white-space:normal;word-break:keep-all;overflow-wrap:normal}
+html[lang="ur"] .sidebar .rail-label,html[lang="ur"] .sidebar .bl-nav-label{white-space:normal;word-break:keep-all}
 html[lang="ur"] select,html[lang="ur"] input{line-height:1.9!important}
 html[lang="ur"] .bigprice,html[lang="ur"] [data-price-base],html[lang="ur"] [data-price-advance],
 html[lang="ur"] [data-price-pro]{direction:ltr;unicode-bidi:isolate}
