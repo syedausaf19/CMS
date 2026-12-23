@@ -9,7 +9,7 @@
 // never fake a send, prices owner-adjustable (badges are defaults).
 window.escHtml = function (s) { return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); };
 window.CMS = {
-  version: "cms30",
+  version: "cms31",
   branleashUrl: "https://cms-sigma-indol.vercel.app", scmsUrl: "https://marketing-outreach-lac.vercel.app",
   honest: function (live) { return live ? "Connected" : "Coming Soon"; },
   sources: ["consented", "extractor", "uploaded"],

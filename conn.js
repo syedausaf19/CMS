@@ -1,4 +1,4 @@
-/* CMS v30 — CDN-failure guard. If the Supabase library cannot load
+/* CMS v31 — CDN-failure guard. If the Supabase library cannot load
    (offline / CDN blocked), pages used to die at createClient and every
    button threw. This stub keeps the page alive: the local workspace
    (Customer 360, pipeline, tasks…) keeps working in this browser, cloud
@@ -41,8 +41,8 @@
  }
  window.supabase={createClient:client};
  document.addEventListener("DOMContentLoaded",function(){
-   if(document.getElementById("cms30Retry"))return;
-   var b=document.createElement("div");b.id="cms30Retry";
+   if(document.getElementById("cms31Retry"))return;
+   var b=document.createElement("div");b.id="cms31Retry";
    b.style.cssText="position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:100001;max-width:min(560px,94vw);background:#fff8e1;color:#5d4037;border:1px solid #f57f17;border-radius:12px;padding:12px 16px;font:600 14px system-ui;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;gap:10px;align-items:center";
    b.innerHTML="<span>Connection library could not load. Your local workspace in this browser still works; cloud and sign-in are paused.</span>";
    var r=document.createElement("button");r.type="button";r.textContent="Retry";

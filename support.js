@@ -1127,8 +1127,8 @@ window.SUPPORT_KB = [
   };
   var themeBtn = "#7a1f2b";
   try { var _lt = JSON.parse(localStorage.getItem("lm_theme") || "{}"); if (_lt.button) themeBtn = _lt.button; } catch(e){}
-  var css = ".sb-btn{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:'+themeBtn+';color:#fff;border:none;font-size:26px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3);z-index:9999}"
-  + ".sb-panel{position:fixed;right:18px;bottom:86px;z-index:100000;width:360px;max-width:92vw;height:480px;max-height:75vh;background:var(--cms-card,#fff);color:var(--cms-text,#14201a);border:1px solid var(--cms-border,#d8e2dc);border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:9999;display:flex;flex-direction:column;overflow:hidden;font-family:inherit}"
+  var css = ".sb-btn{position:fixed;right:14px!important;left:auto!important;bottom:18px;width:58px;height:58px;border-radius:50%;background:'+themeBtn+';color:#fff;border:none;font-size:26px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3);z-index:9999}"
+  + ".sb-panel{position:fixed;right:14px!important;left:auto!important;bottom:86px;z-index:100000;width:360px;max-width:92vw;height:480px;max-height:75vh;background:var(--cms-card,#fff);color:var(--cms-text,#14201a);border:1px solid var(--cms-border,#d8e2dc);border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:9999;display:flex;flex-direction:column;overflow:hidden;font-family:inherit}"
   + ".sb-head{background:'+themeBtn+';color:#fff;padding:12px 14px;font-weight:700;display:flex;justify-content:space-between;align-items:center}"
   + ".sb-head a{color:#fff;font-size:13px;margin-right:10px;text-decoration:underline}"
   + ".sb-head button{background:none;border:none;color:#fff;font-size:16px;cursor:pointer}"
@@ -1141,8 +1141,8 @@ window.SUPPORT_KB = [
   + ".sb-input{display:flex;border-top:1px solid #eee;padding:8px}"
   + ".sb-input input{flex:1;border:1px solid #ccc;border-radius:8px;padding:9px 10px;font-size:14px}"
   + ".sb-input button{background:'+themeBtn+';color:#fff;border:none;border-radius:8px;padding:0 14px;margin-left:8px;font-size:16px;cursor:pointer}"
-  + 'html[dir="rtl"] .sb-btn{right:auto;left:18px}'
-  + 'html[dir="rtl"] .sb-panel{right:auto;left:18px}';
+  + 'html[dir="rtl"] .sb-btn{right:18px!important;left:auto!important}'
+  + 'html[dir="rtl"] .sb-panel{right:18px!important;left:auto!important}';
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
   var btn = document.createElement("button"); btn.id = "sbBtn"; btn.className = "sb-btn"; btn.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>'; btn.title = "Support AI";
   var panel = document.createElement("div"); panel.id = "sbPanel"; panel.className = "sb-panel"; panel.style.display = "none";
