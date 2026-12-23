@@ -1,3 +1,59 @@
+/* CMS v29 — CDN-failure guard. If the Supabase library cannot load
+   (offline / CDN blocked), pages used to die at createClient and every
+   button threw. This stub keeps the page alive: the local workspace
+   (Customer 360, pipeline, tasks…) keeps working in this browser, cloud
+   and sign-in calls return an honest error, and a Retry banner shows.
+   When the library loads normally this file changes nothing. */
+(function(){
+ if(window.supabase&&window.supabase.createClient)return;
+ window.__cmsOfflineLib=true;
+ function err(){return{data:null,error:{message:"Connection library could not load — cloud and sign-in are paused. Your local workspace in this browser still works. Press Retry when you are back online."}};}
+ function chain(){
+   var c={};
+   ["select","insert","update","delete","upsert","eq","neq","gt","gte","lt","lte","in","is","or","order","limit","range","match","filter","contains","ilike","like","not","textSearch"].forEach(function(m){c[m]=function(){return c;};});
+   c.single=function(){return Promise.resolve(err());};
+   c.maybeSingle=function(){return Promise.resolve({data:null,error:null});};
+   c.then=function(res,rej){return Promise.resolve({data:[],error:err().error}).then(res,rej);};
+   c.catch=function(rej){return Promise.resolve({data:[],error:err().error}).catch(rej);};
+   return c;
+ }
+ function client(){
+   return{
+     auth:{
+       getSession:function(){return Promise.resolve({data:{session:null},error:null});},
+       getUser:function(){return Promise.resolve({data:{user:null},error:err().error});},
+       onAuthStateChange:function(){return{data:{subscription:{unsubscribe:function(){}}}};},
+       signInWithPassword:function(){return Promise.resolve(err());},
+       signInWithOAuth:function(){return Promise.resolve(err());},
+       signUp:function(){return Promise.resolve(err());},
+       signOut:function(){return Promise.resolve({error:null});},
+       resetPasswordForEmail:function(){return Promise.resolve(err());},
+       updateUser:function(){return Promise.resolve(err());},
+       mfa:{enroll:function(){return Promise.resolve(err());},challenge:function(){return Promise.resolve(err());},verify:function(){return Promise.resolve(err());},listFactors:function(){return Promise.resolve({data:{totp:[]},error:null});}}
+     },
+     from:function(){return chain();},
+     rpc:function(){return Promise.resolve(err());},
+     functions:{invoke:function(){return Promise.resolve(err());}},
+     storage:{from:function(){return{upload:function(){return Promise.resolve(err());},download:function(){return Promise.resolve(err());},getPublicUrl:function(){return{data:{publicUrl:""}};},list:function(){return Promise.resolve({data:[],error:null});},remove:function(){return Promise.resolve(err());}};}},
+     channel:function(){var ch={on:function(){return ch;},subscribe:function(){return ch;},unsubscribe:function(){}};return ch;},
+     removeChannel:function(){}
+   };
+ }
+ window.supabase={createClient:client};
+ document.addEventListener("DOMContentLoaded",function(){
+   if(document.getElementById("cms29Retry"))return;
+   var b=document.createElement("div");b.id="cms29Retry";
+   b.style.cssText="position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:100001;max-width:min(560px,94vw);background:#fff8e1;color:#5d4037;border:1px solid #f57f17;border-radius:12px;padding:12px 16px;font:600 14px system-ui;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;gap:10px;align-items:center";
+   b.innerHTML="<span>Connection library could not load. Your local workspace in this browser still works; cloud and sign-in are paused.</span>";
+   var r=document.createElement("button");r.type="button";r.textContent="Retry";
+   r.style.cssText="padding:9px 16px;border:0;border-radius:9px;background:#f57f17;color:#fff;font-weight:700;cursor:pointer";
+   r.onclick=function(){location.reload();};
+   var x=document.createElement("button");x.type="button";x.textContent="×";x.setAttribute("aria-label","Close");
+   x.style.cssText="border:0;background:none;font-size:18px;cursor:pointer;color:inherit";
+   x.onclick=function(){b.remove();};
+   b.appendChild(r);b.appendChild(x);document.body.appendChild(b);
+ });
+})();
 /* Branleash v112 — ONE connected-status source for every page.
    Root cause of the 12 Dec TikTok bug: Integrations/Command Center read the
    real connections (oauth-connect + meta-connect Edge Functions, which read

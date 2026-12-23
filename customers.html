@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><link rel="manifest" href="/manifest.json?v=cms28"><link rel="icon" href="/favicon.ico?v=cms28" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=cms28"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=cms28"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=cms28">
+<head><link rel="manifest" href="/manifest.json?v=cms29"><link rel="icon" href="/favicon.ico?v=cms29" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-cms-32.png?v=cms29"><link rel="icon" type="image/png" sizes="192x192" href="/icon-cms-192.png?v=cms29"><link rel="apple-touch-icon" sizes="180x180" href="/icon-cms-180.png?v=cms29">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Customers — CMS by Branleash — CMS by Branleash by HiFive Matrix. Customers, pipeline, follow-ups, tickets and reports in your own language.">
@@ -9,11 +9,11 @@
   <meta name="theme-color" content="#571423">
   
 <title>Customers — CMS by Branleash</title>
-<script src="/lang.js?v=cms28"></script>
-<script src="/conn.js?v=cms28"></script>
-<script src="/media.js?v=cms28"></script>
-<script src="/world-channels.js?v=cms28"></script>
-<script src="/cms.js?v=cms28"></script>
+<script src="/lang.js?v=cms29"></script>
+<script src="/conn.js?v=cms29"></script>
+<script src="/media.js?v=cms29"></script>
+<script src="/world-channels.js?v=cms29"></script>
+<script src="/cms.js?v=cms29"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
 <style>
@@ -300,7 +300,7 @@ select option{background:#ffffff!important;color:#14201a!important}
   },250);
 })();
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/cms-audit-v27.css?v=cms28"></head>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/cms-audit-v27.css?v=cms29"></head>
 <body>
 <div class="layout">
     <div class="sidebar">
@@ -577,7 +577,7 @@ function renderCustomers(){
       '<div id="edit_' + c.id + '"></div></div>';
   }).join("");
 }
-async function saveCustomer(){
+async function saveCustomer(){ if(!myBusiness){say("Sign in first — the cloud workspace is not connected yet. Your local workspace on this page still works in this browser. Cloud sync: Coming Soon.");return;}
   const name = document.getElementById("cName").value.trim();
   const phone = normPhone(document.getElementById("cPhone").value.trim());
   if (!name){ say("Customer name is needed."); return; }
@@ -677,7 +677,7 @@ async function deleteCustomer(id){
   if (recordId === id) closeRecord();
   loadCustomers();
 }
-async function removeDuplicates(){
+async function removeDuplicates(){ if(!myBusiness){say("Sign in first — the cloud workspace is not connected yet. Your local workspace on this page still works in this browser. Cloud sync: Coming Soon.");return;}
   const seen = {};
   let merged = 0;
   for (const c of allCustomers){
@@ -696,7 +696,7 @@ async function removeDuplicates(){
   say(merged ? ("Merged " + merged + " duplicate(s). ✅") : "No duplicates found. ✅");
   loadCustomers();
 }
-async function importContacts(){
+async function importContacts(){ if(!myBusiness){say("Sign in first — the cloud workspace is not connected yet. Your local workspace on this page still works in this browser. Cloud sync: Coming Soon.");return;}
   const { data: contacts, error } = await sb.from("contacts").select("*").eq("business_id", myBusiness.id);
   if (error){ say("Error: " + error.message); return; }
   let added = 0, skipped = 0;
@@ -814,7 +814,7 @@ function exportExcel(){
     if(p.get("q")) document.getElementById("searchBox").value=p.get("q");
     if(p.get("queue")||p.get("source")||p.get("segment")||p.get("q")){ setSocialQueue(socialQueue||""); }
   },600); }); }catch(e){} })();</script>
-<script src="/support.js?v=cms28"></script>
+<script src="/support.js?v=cms29"></script>
 <script>
 // PWA: register service worker + Install App button
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("/sw.js").catch(function(){}); }
@@ -917,5 +917,5 @@ b.dataset.cmsBusy="1";b.disabled=true;b.setAttribute("aria-busy","true");
 setTimeout(function(){delete b.dataset.cmsBusy;b.disabled=false;b.removeAttribute("aria-busy");},2500);},true);
 document.addEventListener("submit",function(e){var f=e.target;if(f.dataset.cmsBusy){e.preventDefault();return;}f.dataset.cmsBusy="1";setTimeout(function(){delete f.dataset.cmsBusy;},2500);},true);})();
 </script>
-<script src="branleash-hub.js?v=cms28" defer></script><script src="/cms17.js?v=cms28" defer></script><script src="/cms-top5.js?v=cms28" defer></script><script src="/cms-audit-v27.js?v=cms28" defer></script><script src="/sidebar-fix.js?v=cms28" defer></script></body>
+<script src="branleash-hub.js?v=cms29" defer></script><script src="/cms17.js?v=cms29" defer></script><script src="/cms-top5.js?v=cms29" defer></script><script src="/cms-audit-v27.js?v=cms29" defer></script><script src="/sidebar-fix.js?v=cms29" defer></script><script src="/cms29.js?v=cms29" defer></script></body>
 </html>

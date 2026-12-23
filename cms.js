@@ -9,7 +9,7 @@
 // never fake a send, prices owner-adjustable (badges are defaults).
 window.escHtml = function (s) { return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); };
 window.CMS = {
-  version: "cms17",
+  version: "cms29",
   branleashUrl: "https://cms-sigma-indol.vercel.app", scmsUrl: "https://marketing-outreach-lac.vercel.app",
   honest: function (live) { return live ? "Connected" : "Coming Soon"; },
   sources: ["consented", "extractor", "uploaded"],
@@ -557,6 +557,13 @@ window.CMS = {
     } catch (e) {}
   }
   window.CMS4 = {
+    refresh: function () {
+      try { var d = JSON.parse(localStorage.getItem(KEY) || "null");
+        if (d && Array.isArray(d.customers)) { db = d;
+          ["deals","tasks","tickets","timeline","templates","forms","segments","rules","approvals","submissions","runs"].forEach(function (k) { if (!Array.isArray(db[k])) db[k] = []; });
+        } } catch (e) {}
+      render();
+    },
     search: function () { window._cms4q = val("c4q"); render(); },
     addCustomer: function () {
       if (!val("c4name")) { say("Write the customer name first."); return; }
